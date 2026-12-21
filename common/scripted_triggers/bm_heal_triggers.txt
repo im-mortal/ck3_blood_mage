@@ -22,9 +22,12 @@ bm_has_major_ailment_trigger = {
 		has_trait = one_eyed
 		has_trait = weak
 		has_trait = lunatic_1
+		has_trait = lunatic_genetic
 		has_trait = possessed_1
+		has_trait = possessed_genetic
 		has_trait = dull
 		has_trait = depressed_1
+		has_trait = depressed_genetic
 	}
 }
 
@@ -52,6 +55,11 @@ bm_has_deadly_ailment_trigger = {
 		has_trait = ergotism
 		has_trait = disfigured
 		has_trait = one_legged
+		has_trait = eunuch_1
+		has_trait = beardless_eunuch
+		has_trait = bleeder
+		has_trait = inbred
+		has_trait = infertile
 	}
 }
 
@@ -74,21 +82,64 @@ bm_has_any_ailment_trigger = {
 	}
 }
 
-bm_can_heal_character_trigger = {
-	is_alive = yes
+bm_actor_can_heal_target_ailments_trigger = {
+	# TARGET = target character
+	# Evaluated in actor scope
+	is_blood_mage_any_tier_trigger = yes
+	$TARGET$ = { bm_has_any_ailment_trigger = yes }
+}
+
+bm_actor_has_lifeforce_to_heal_target_trigger = {
+	# TARGET = target character
+	# Evaluated in actor scope
 	OR = {
-		scope:actor = {
+		AND = {
+			$TARGET$ = { bm_has_minor_ailment_trigger = yes }
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		AND = {
+			$TARGET$ = { has_trait = wounded_2 }
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		AND = {
+			$TARGET$ = { bm_has_major_ailment_trigger = yes }
+			has_character_modifier = lifeforce_modifier_major
+		}
+		AND = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			$TARGET$ = { has_trait = wounded_3 }
+			has_character_modifier = lifeforce_modifier_major
+		}
+		AND = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			$TARGET$ = { bm_has_deadly_ailment_trigger = yes }
+			has_character_modifier = lifeforce_modifier_superior
+		}
+		AND = {
+			$TARGET$ = { bm_has_old_age_ailment_trigger = yes }
 			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
+				has_character_modifier = lifeforce_modifier_minor
+				has_character_modifier = lifeforce_modifier_major
 			}
 		}
-		root = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+		AND = {
+			$TARGET$ = { bm_has_stress_coping_trait_trigger = yes }
+			has_character_modifier = lifeforce_modifier_major
 		}
 	}
-	bm_has_any_ailment_trigger = yes
+}
+
+bm_can_heal_character_trigger = {
+	is_alive = yes
+	trigger_if = {
+		limit = { exists = scope:actor }
+		scope:actor = {
+			bm_actor_can_heal_target_ailments_trigger = { TARGET = prev }
+		}
+	}
+	trigger_else = {
+		root = {
+			bm_actor_can_heal_target_ailments_trigger = { TARGET = prev }
+		}
+	}
 }

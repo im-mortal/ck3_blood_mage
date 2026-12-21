@@ -1,0 +1,30 @@
+﻿l_english:
+
+  bm_spar_honed_modifier: "Honed by Blood Sparring"
+  bm_spar_honed_modifier_desc: "Sharpened through ritual duels with a master of blood magic, enhancing combat efficiency and tactical poise."
+
+  bm_ritual_spar_decision: "Blood Sparring Ring"
+  bm_ritual_spar_decision_desc: "Convene your sworn blood mage knights into the courtyard ring for a ritual practice duel, testing instincts and martial mastery in non-lethal combat."
+  bm_ritual_spar_decision_tooltip: "Enter the sparring ring against one of your blood mage knights to hone blademaster skills and condense Major Lifeforce."
+  bm_ritual_spar_decision_confirm: "Begin Sparring"
+  bm_need_minor_lifeforce_spar_req: "Requires at least 1 stack of Minor Lifeforce."
+  bm_no_knights_available_req: "Requires at least one eligible sworn knight who is a Blood Mage."
+
+  bm_ritual_spar_events.0001.t: "The Blood Sparring Ring"
+  bm_ritual_spar_events.0001.desc: "A wide chalk-and-blood ring is marked out across the courtyard stones. My sworn blood mage knights stand ready with blunted steel, eager to test their edge against mine.\n\nWho shall I step into the ring with?"
+  bm_ritual_spar_events.0001.opt_spar_1: "Spar [spar_partner_1.GetShortUIName] ([spar_partner_1.GetProwess] Prowess)"
+  bm_ritual_spar_events.0001.opt_spar_2: "Spar [spar_partner_2.GetShortUIName] ([spar_partner_2.GetProwess] Prowess)"
+  bm_ritual_spar_events.0001.opt_spar_3: "Spar [spar_partner_3.GetShortUIName] ([spar_partner_3.GetProwess] Prowess)"
+  bm_ritual_spar_events.0001.opt_cancel: "Back"
+
+  bm_ritual_spar_events.0002.t: "The Sparring Concluded"
+  bm_ritual_spar_events.0002.victor_desc: "Blunted steel rings off the flagstones until I catch [sc_defender.GetShortUIName] off-balance and put [sc_defender.GetHerHim] in the dirt. Bruised, sweating, and grinning, I draw the condensed Major Lifeforce out of the bout."
+  bm_ritual_spar_events.0002.loser_desc: "[sc_defender.GetShortUIName] slips inside my guard and drops me hard onto the courtyard stones. My ribs will ache till next week, and [sc_defender.GetFirstNameNoTooltip] walks away with the Major Lifeforce from the bout. Still, better to learn that flaw here than on a battlefield."
+  bm_ritual_spar_events.0002.opt: "Continue"
+  bm_ritual_spar_victor_toast: "@bm_ancient_discipline_icon! Sparring Victory"
+  bm_ritual_spar_loser_toast: "@bm_ancient_discipline_icon! Sparring Defeat"
+
+  bm_ritual_spar_events.0003.t: "Sparring Interrupted"
+  bm_ritual_spar_events.0003.desc: "The sparring bout was cut short before either of us could finish it. My spent Lifeforce settles back into my blood."
+  bm_ritual_spar_events.0003.opt: "Back"
+  bm_ritual_spar_invalidated_toast: "@bm_ancient_discipline_icon! Sparring Bout Interrupted"

@@ -4,45 +4,11 @@
     }
 }
 
-quarterly_playable_pulse = {
-    on_actions = {
-        bm_quarterly_blood_power_xp_pulse
-        bm_quarterly_channel_skill_xp_pulse
-    }
-}
-
-bm_quarterly_blood_power_xp_pulse = {
-    trigger = {
-        has_trait = lifestyle_blood_power
-        bm_has_blood_power_xp_trigger = { VALUE = 10 }
-    }
-    effect = {
-        trigger_event = blood_mage_yearly_events.005
-    }
-}
-
-bm_quarterly_channel_skill_xp_pulse = {
-    trigger = {
-        OR = {
-            has_character_modifier = diplomacy_lifeforce_modifier
-            has_character_modifier = martial_lifeforce_modifier
-            has_character_modifier = stewardship_lifeforce_modifier
-            has_character_modifier = intrigue_lifeforce_modifier
-            has_character_modifier = learning_lifeforce_modifier
-            has_character_modifier = prowess_lifeforce_modifier
-            has_character_modifier = exp_lifeforce_modifier
-        }
-    }
-    effect = {
-        trigger_event = blood_mage_yearly_events.006
-    }
-}
-
 random_yearly_everyone_pulse = {
     on_actions = {
         bm_yearly_pulse_everyone
+        bm_blood_golem_yearly_decay
         bm_review_unmarked_blood_mage_prevalence
-        bm_review_unmarked_blood_knight_prevalence
         bm_yearly_interpersonal_pulse
     }
 }
@@ -50,8 +16,7 @@ random_yearly_everyone_pulse = {
 bm_yearly_pulse_playable = {
     trigger = {
         OR = {
-            has_trait = lifestyle_blood_mage
-            has_trait = lifestyle_blood_knight
+            is_blood_mage_any_tier_trigger = yes
             bm_has_blood_rune_trigger = yes
         }
     }
@@ -59,7 +24,24 @@ bm_yearly_pulse_playable = {
         trigger_event = blood_mage_yearly_events.001
         trigger_event = blood_mage_yearly_events.002
         trigger_event = blood_mage_yearly_events.003
-        trigger_event = blood_mage_yearly_events.004
+        if = {
+            limit = {
+                is_ai = no
+                is_blood_mage_any_tier_trigger = yes
+                age >= 85
+                NOT = { has_character_flag = bm_age_85_milestone_done }
+            }
+            trigger_event = bm_interpersonal_events.0007
+        }
+        if = {
+            limit = {
+                is_ai = no
+                is_blood_mage_any_tier_trigger = yes
+                age >= 100
+                NOT = { has_character_flag = bm_age_100_milestone_done }
+            }
+            trigger_event = bm_interpersonal_events.0011
+        }
     }
 }
 
@@ -67,8 +49,7 @@ bm_yearly_pulse_everyone = {
     trigger = {
         is_playable_character = no
         OR = {
-            has_trait = lifestyle_blood_mage
-            has_trait = lifestyle_blood_knight
+            is_blood_mage_any_tier_trigger = yes
             bm_has_blood_rune_trigger = yes
         }
     }
@@ -76,7 +57,30 @@ bm_yearly_pulse_everyone = {
         trigger_event = blood_mage_yearly_events.001
         trigger_event = blood_mage_yearly_events.002
         trigger_event = blood_mage_yearly_events.003
-        trigger_event = blood_mage_yearly_events.004
+    }
+}
+
+bm_blood_golem_yearly_decay = {
+    trigger = {
+        has_trait = bm_blood_golem
+    }
+    effect = {
+        add_trait_xp = {
+            trait = bm_blood_golem
+            value = -2
+        }
+        if = {
+            limit = {
+                NOT = { has_game_rule = bm_physical_alteration_off }
+                NOT = { has_character_flag = bald_head }
+            }
+            add_character_flag = bald_head
+        }
+        save_scope_as = bm_golem_self
+        every_character_trait = {
+            limit = { has_trait_category = commander }
+            scope:bm_golem_self = { remove_trait = prev }
+        }
     }
 }
 
@@ -84,7 +88,7 @@ bm_yearly_pulse_everyone = {
 bm_review_unmarked_blood_mage_prevalence = {
     trigger = {
         is_ai = yes
-        has_trait = lifestyle_blood_mage
+        is_blood_mage_any_tier_trigger = yes
         NOT = { has_character_flag = bm_blood_mage_prevalence_reviewed }
         OR = {
             has_game_rule = bm_prevalence_player_only
@@ -97,29 +101,10 @@ bm_review_unmarked_blood_mage_prevalence = {
     }
 }
 
-bm_review_unmarked_blood_knight_prevalence = {
-    trigger = {
-        is_ai = yes
-        has_trait = lifestyle_blood_knight
-        NOT = { has_character_flag = bm_blood_knight_prevalence_reviewed }
-        OR = {
-            has_game_rule = bm_blood_knight_prevalence_player_only
-            has_game_rule = bm_blood_knight_prevalence_one_in_10000
-            has_game_rule = bm_blood_knight_prevalence_one_in_1000
-        }
-    }
-    effect = {
-        bm_apply_blood_knight_prevalence_retention_effect = yes
-    }
-}
-
 bm_yearly_interpersonal_pulse = {
     trigger = {
         is_ai = no
-        OR = {
-            has_trait = lifestyle_blood_mage
-            has_trait = lifestyle_blood_knight
-        }
+        is_blood_mage_any_tier_trigger = yes
         NOT = { has_character_flag = bm_interpersonal_event_cooldown }
     }
     effect = {
@@ -157,7 +142,7 @@ bm_yearly_interpersonal_pulse = {
                 trigger = {
                     any_courtier = {
                         is_alive = yes
-                        house ?= house:bm_house_golem
+                        bm_is_blood_golem_trigger = yes
                     }
                 }
                 trigger_event = bm_interpersonal_events.0004
@@ -167,12 +152,102 @@ bm_yearly_interpersonal_pulse = {
                     any_courtier = {
                         is_alive = yes
                         is_adult = yes
-                        NOT = { has_trait = lifestyle_blood_mage }
-                        NOT = { has_trait = lifestyle_blood_knight }
-                        NOT = { house ?= house:bm_house_golem }
+                        NOT = { is_blood_mage_any_tier_trigger = yes }
+                        NOT = { bm_is_blood_golem_trigger = yes }
                     }
                 }
                 trigger_event = bm_interpersonal_events.0005
+            }
+            100 = {
+                trigger = {
+                    OR = {
+                        has_character_modifier = bm_overdrained_modifier
+                        has_character_modifier = lifeforce_modifier_negative_minor
+                        has_character_modifier = lifeforce_modifier_negative_major
+                        has_character_modifier = lifeforce_modifier_negative_superior
+                    }
+                    any_courtier = {
+                        is_alive = yes
+                        is_adult = yes
+                        NOT = { is_close_family_of = root }
+                        NOT = { bm_is_blood_golem_trigger = yes }
+                    }
+                }
+                modifier = {
+                    add = 50
+                    has_character_modifier = bm_overdrained_modifier
+                }
+                trigger_event = bm_interpersonal_events.0006
+            }
+            100 = {
+                trigger = {
+                    is_blood_mage_tier_2_or_higher_trigger = yes
+                    is_imprisoned = no
+                    is_incapable = no
+                }
+                trigger_event = bm_interpersonal_events.0008
+            }
+            100 = {
+                trigger = {
+                    any_courtier = {
+                        is_alive = yes
+                        bm_is_blood_golem_trigger = yes
+                    }
+                }
+                trigger_event = bm_interpersonal_events.0009
+            }
+            100 = {
+                trigger = {
+                    is_blood_mage_tier_2_or_higher_trigger = yes
+                    any_courtier = {
+                        is_alive = yes
+                        age >= 12
+                        has_trait = lifestyle_bm_acolyte
+                        NOT = { this = root }
+                    }
+                }
+                trigger_event = bm_interpersonal_events.0010
+            }
+            100 = {
+                trigger = {
+                    is_imprisoned = no
+                    is_incapable = no
+                    OR = {
+                        any_vassal = {
+                            is_alive = yes
+                            is_adult = yes
+                            is_imprisoned = no
+                            NOT = { this = root }
+                            NOT = { bm_is_blood_golem_trigger = yes }
+                        }
+                        any_courtier_or_guest = {
+                            is_alive = yes
+                            is_adult = yes
+                            is_imprisoned = no
+                            NOT = { this = root }
+                            NOT = { bm_is_blood_golem_trigger = yes }
+                        }
+                    }
+                }
+                trigger_event = bm_interpersonal_events.0012
+            }
+            100 = {
+                trigger = {
+                    NOT = { bm_is_blood_cult_faith_trigger = yes }
+                    is_imprisoned = no
+                    is_incapable = no
+                }
+                trigger_event = bm_interpersonal_events.0013
+            }
+            100 = {
+                trigger = {
+                    is_imprisoned = no
+                    is_incapable = no
+                    is_travelling = no
+                    is_at_war = no
+                    NOT = { has_character_flag = bm_expedition_active }
+                }
+                trigger_event = bm_interpersonal_events.0014
             }
         }
     }

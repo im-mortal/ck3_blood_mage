@@ -1,0 +1,38 @@
+﻿bm_buy_captives_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = bm_decision_group
+
+	desc = bm_buy_captives_decision_desc
+	selection_tooltip = bm_buy_captives_decision_tooltip
+	confirm_text = bm_buy_captives_decision_confirm
+
+	is_shown = {
+		is_blood_mage_any_tier_trigger = yes
+	}
+
+	is_valid = {
+		short_term_gold >= bm_captive_base_price_value
+	}
+
+	is_valid_showing_failures_only = {
+		NOT = { exists = involved_activity }
+		is_travelling = no
+		is_imprisoned = no
+		is_incapable = no
+		custom_description = {
+			text = bm_buy_captives_cooldown_tt
+			NOT = { has_character_flag = bm_buy_captives_cooldown }
+		}
+	}
+
+	effect = {
+		debug_log = "BloodMageDecision: buy_captives"
+		debug_log_scopes = yes
+		custom_tooltip = bm_buy_captives_decision_effect_tooltip
+		hidden_effect = {
+			trigger_event = { id = bm_buy_captives.0001 }
+		}
+	}
+
+	ai_check_interval = 0
+}

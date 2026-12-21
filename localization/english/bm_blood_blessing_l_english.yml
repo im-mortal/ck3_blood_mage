@@ -1,0 +1,72 @@
+﻿l_english:
+  # Modifiers
+  bm_blessing_radiance_minor_modifier: "Blessing of Radiance (Minor)"
+  bm_blessing_radiance_minor_modifier_desc: "Permanent blood blessing that sharpens diplomacy and accelerates Diplomacy lifestyle mastery."
+  bm_blessing_radiance_major_modifier: "Blessing of Radiance (Major)"
+  bm_blessing_radiance_major_modifier_desc: "Permanent blood blessing that deepens diplomacy and accelerates Diplomacy lifestyle mastery."
+  bm_blessing_radiance_superior_modifier: "Blessing of Radiance (Superior)"
+  bm_blessing_radiance_superior_modifier_desc: "Permanent blood blessing that grants commanding diplomacy and rapid Diplomacy lifestyle mastery."
+
+  bm_blessing_fortune_minor_modifier: "Blessing of Fortune (Minor)"
+  bm_blessing_fortune_minor_modifier_desc: "Permanent blood blessing that sharpens stewardship and accelerates Stewardship lifestyle mastery."
+  bm_blessing_fortune_major_modifier: "Blessing of Fortune (Major)"
+  bm_blessing_fortune_major_modifier_desc: "Permanent blood blessing that deepens stewardship and accelerates Stewardship lifestyle mastery."
+  bm_blessing_fortune_superior_modifier: "Blessing of Fortune (Superior)"
+  bm_blessing_fortune_superior_modifier_desc: "Permanent blood blessing that grants commanding stewardship and rapid Stewardship lifestyle mastery."
+
+  bm_blessing_fury_minor_modifier: "Blessing of Fury (Minor)"
+  bm_blessing_fury_minor_modifier_desc: "Permanent blood blessing that sharpens martial skill and accelerates Martial lifestyle mastery."
+  bm_blessing_fury_major_modifier: "Blessing of Fury (Major)"
+  bm_blessing_fury_major_modifier_desc: "Permanent blood blessing that deepens martial skill and accelerates Martial lifestyle mastery."
+  bm_blessing_fury_superior_modifier: "Blessing of Fury (Superior)"
+  bm_blessing_fury_superior_modifier_desc: "Permanent blood blessing that grants commanding martial skill and rapid Martial lifestyle mastery."
+
+  bm_blessing_cunning_minor_modifier: "Blessing of Cunning (Minor)"
+  bm_blessing_cunning_minor_modifier_desc: "Permanent blood blessing that sharpens intrigue and accelerates Intrigue lifestyle mastery."
+  bm_blessing_cunning_major_modifier: "Blessing of Cunning (Major)"
+  bm_blessing_cunning_major_modifier_desc: "Permanent blood blessing that deepens intrigue and accelerates Intrigue lifestyle mastery."
+  bm_blessing_cunning_superior_modifier: "Blessing of Cunning (Superior)"
+  bm_blessing_cunning_superior_modifier_desc: "Permanent blood blessing that grants commanding intrigue and rapid Intrigue lifestyle mastery."
+
+  bm_blessing_wisdom_minor_modifier: "Blessing of Wisdom (Minor)"
+  bm_blessing_wisdom_minor_modifier_desc: "Permanent blood blessing that sharpens learning and accelerates Learning lifestyle mastery."
+  bm_blessing_wisdom_major_modifier: "Blessing of Wisdom (Major)"
+  bm_blessing_wisdom_major_modifier_desc: "Permanent blood blessing that deepens learning and accelerates Learning lifestyle mastery."
+  bm_blessing_wisdom_superior_modifier: "Blessing of Wisdom (Superior)"
+  bm_blessing_wisdom_superior_modifier_desc: "Permanent blood blessing that grants commanding learning and rapid Learning lifestyle mastery."
+
+  bm_blessing_ancient_minor_modifier: "Blessing of Ancient (Minor)"
+  bm_blessing_ancient_minor_modifier_desc: "Permanent blood blessing that accelerates all lifestyle mastery and boosts fertility."
+  bm_blessing_ancient_major_modifier: "Blessing of Ancient (Major)"
+  bm_blessing_ancient_major_modifier_desc: "Permanent blood blessing that further accelerates all lifestyle mastery and boosts fertility."
+  bm_blessing_ancient_superior_modifier: "Blessing of Ancient (Superior)"
+  bm_blessing_ancient_superior_modifier_desc: "Permanent blood blessing that greatly accelerates all lifestyle mastery and fertility."
+
+  # Cooldown
+  bm_blessing_cooldown_tt: "Has not received a Blood Blessing in the last 1 year"
+  NOT_bm_blessing_cooldown_tt: "Has not received a Blood Blessing in the last 1 year"
+
+  # Blood Blessing Line Labels
+  bm_blessing_radiance_label_minor: "Blessing of Radiance (Minor)"
+  bm_blessing_radiance_label_major: "Blessing of Radiance (Major)"
+  bm_blessing_radiance_label_superior: "Blessing of Radiance (Superior)"
+
+  bm_blessing_fortune_label_minor: "Blessing of Fortune (Minor)"
+  bm_blessing_fortune_label_major: "Blessing of Fortune (Major)"
+  bm_blessing_fortune_label_superior: "Blessing of Fortune (Superior)"
+
+  bm_blessing_fury_label_minor: "Blessing of Fury (Minor)"
+  bm_blessing_fury_label_major: "Blessing of Fury (Major)"
+  bm_blessing_fury_label_superior: "Blessing of Fury (Superior)"
+
+  bm_blessing_cunning_label_minor: "Blessing of Cunning (Minor)"
+  bm_blessing_cunning_label_major: "Blessing of Cunning (Major)"
+  bm_blessing_cunning_label_superior: "Blessing of Cunning (Superior)"
+
+  bm_blessing_wisdom_label_minor: "Blessing of Wisdom (Minor)"
+  bm_blessing_wisdom_label_major: "Blessing of Wisdom (Major)"
+  bm_blessing_wisdom_label_superior: "Blessing of Wisdom (Superior)"
+
+  bm_blessing_ancient_label_minor: "Blessing of Ancient (Minor)"
+  bm_blessing_ancient_label_major: "Blessing of Ancient (Major)"
+  bm_blessing_ancient_label_superior: "Blessing of Ancient (Superior)"

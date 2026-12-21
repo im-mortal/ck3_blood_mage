@@ -6,6 +6,9 @@ bm_education_enhancement.001 = {
     title = bm_education_enhancement.001.title
     desc = bm_education_enhancement.001.desc
     theme = witchcraft
+    override_icon = {
+        reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+    }
 
     left_portrait = {
         character = root
@@ -29,6 +32,7 @@ bm_education_enhancement.001 = {
             }
             trigger_else_if = {
                 limit = { has_trait = education_diplomacy_3 }
+                is_blood_mage_tier_2_or_higher_trigger = yes
                 piety_level >= 3
             }
             trigger_else = {
@@ -61,6 +65,7 @@ bm_education_enhancement.001 = {
             }
             trigger_else_if = {
                 limit = { has_trait = education_martial_3 }
+                is_blood_mage_tier_2_or_higher_trigger = yes
                 piety_level >= 3
             }
             trigger_else = {
@@ -93,6 +98,7 @@ bm_education_enhancement.001 = {
             }
             trigger_else_if = {
                 limit = { has_trait = education_stewardship_3 }
+                is_blood_mage_tier_2_or_higher_trigger = yes
                 piety_level >= 3
             }
             trigger_else = {
@@ -125,6 +131,7 @@ bm_education_enhancement.001 = {
             }
             trigger_else_if = {
                 limit = { has_trait = education_intrigue_3 }
+                is_blood_mage_tier_2_or_higher_trigger = yes
                 piety_level >= 3
             }
             trigger_else = {
@@ -157,6 +164,7 @@ bm_education_enhancement.001 = {
             }
             trigger_else_if = {
                 limit = { has_trait = education_learning_3 }
+                is_blood_mage_tier_2_or_higher_trigger = yes
                 piety_level >= 3
             }
             trigger_else = {

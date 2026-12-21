@@ -14,15 +14,8 @@
 
 bm_drain_leveled_trait_effect = {
     add_xp_bm_dynamic = {
-        TRACK = hematurgy
-        XP = 2
-    }
-    if = {
-        limit = { has_trait = lifestyle_blood_knight }
-        add_blood_knight_xp = {
-            TRACK = slaughter
-            XP = 2
-        }
+        TRACK = cunning
+        XP = 3
     }
     if = { limit = { has_trait = $TRAIT$_good_2 } add_piety_level = -1 }
     if = {
@@ -50,18 +43,413 @@ bm_drain_leveled_trait_effect = {
     }
 }
 
-intellect_drain_trait_effects = {
-    bm_drain_leveled_trait_effect = { TRAIT = intellect }
+bm_trait_drain_commit_cost_and_cooldown_effect = {
+    blood_magic_used_major = yes
+    add_character_flag = {
+        flag = bm_trait_drain_cooldown
+        days = 60
+    }
+    scope:recipient = {
+        add_character_flag = {
+            flag = bm_trait_drain_victim_cooldown
+            days = 180
+        }
+    }
 }
 
-physique_drain_trait_effects = {
-    bm_drain_leveled_trait_effect = { TRAIT = physique }
+bm_trait_drain_duel_fail_effects = {
+    scope:recipient = { temporary_negative_recently_trait_drained = yes }
+    send_interface_toast = {
+        type = bm_event_toast_effect_bad
+        title = bm_trait_drain.001.fail
+        left_icon = root
+        right_icon = scope:recipient
+    }
 }
 
-beauty_drain_trait_effects = {
-    bm_drain_leveled_trait_effect = { TRAIT = beauty }
+bm_trait_drain_duel_crit_fail_effects = {
+    scope:recipient = { temporary_negative_recently_trait_drained = yes }
+    send_interface_toast = {
+        type = bm_event_toast_effect_bad
+        title = bm_trait_drain.001.crit_fail
+        left_icon = root
+        right_icon = scope:recipient
+        increase_wounds_no_death_effect = { REASON = magic }
+        add_stress = 35
+    }
 }
 
-drain_trait_failed_effects = {
-    temporary_negative_lifeforce_effect_major = yes
+bm_trait_drain_execute_vanilla_leveled_effect = {
+    add_piety = $PIETY_COST$
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = bm_trait_drain.001.success
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                bm_drain_leveled_trait_effect = { TRAIT = $TRAIT$ }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_trait_drain_execute_single_effect = {
+    add_piety = $PIETY_COST$
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = $SUCCESS_DESC$
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            modifier = { add = $DUEL_PENALTY$ }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                add_trait = $TRAIT$
+                add_xp_bm_dynamic = {
+                    TRACK = cunning
+                    XP = $XP_CUNNING$
+                }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_trait_drain_execute_single_dual_xp_effect = {
+    add_piety = $PIETY_COST$
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = bm_trait_drain.001.success
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            modifier = { add = $DUEL_PENALTY$ }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                add_trait = $TRAIT$
+                add_xp_bm_dynamic = {
+                    TRACK = cunning
+                    XP = $XP_CUNNING$
+                }
+                add_xp_bm_dynamic = {
+                    TRACK = $EXTRA_TRACK$
+                    XP = $EXTRA_XP$
+                }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_trait_drain_execute_single_purge_effect = {
+    add_piety = $PIETY_COST$
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = bm_trait_drain.001.success
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                if = {
+                    limit = { has_trait = $PURGE_TRAIT$ }
+                    remove_trait = $PURGE_TRAIT$
+                }
+                add_trait = $TRAIT$
+                add_xp_bm_dynamic = {
+                    TRACK = cunning
+                    XP = $XP_CUNNING$
+                }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_trait_drain_execute_tier4_effect = {
+    if = {
+        limit = { has_trait_rank = { trait = $TRAIT$ rank >= 3 } }
+        add_piety = -500
+    }
+    else_if = {
+        limit = { has_trait_rank = { trait = $TRAIT$ rank >= 2 } }
+        add_piety = -350
+    }
+    else = {
+        add_piety = -200
+    }
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = bm_trait_drain.001.success
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            modifier = {
+                add = -40
+                NOT = { has_trait_rank = { trait = $TRAIT$ rank >= 3 } }
+            }
+            modifier = {
+                add = -70
+                has_trait_rank = { trait = $TRAIT$ rank >= 3 }
+            }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                if = {
+                    limit = { NOT = { has_trait = $TRAIT$ } }
+                    add_trait = $TRAIT$_1
+                }
+                else = {
+                    change_trait_rank = {
+                        trait = $TRAIT$
+                        rank = 1
+                        max = 4
+                    }
+                }
+                add_xp_bm_dynamic = {
+                    TRACK = cunning
+                    XP = 4
+                }
+                add_xp_bm_dynamic = {
+                    TRACK = ancient
+                    XP = 3
+                }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_trait_drain_execute_tier3_hist_effect = {
+    if = {
+        limit = { has_trait_rank = { trait = $TRAIT$ rank >= 2 } }
+        add_piety = -350
+    }
+    else_if = {
+        limit = { has_trait = $TRAIT$ }
+        add_piety = -250
+    }
+    else = {
+        add_piety = -150
+    }
+    bm_trait_drain_commit_cost_and_cooldown_effect = yes
+    temporary_trait_drain_attempted = yes
+    duel = {
+        skill = learning
+        target = scope:recipient
+        50 = {
+            desc = bm_trait_drain.001.success
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = 5
+                min = -40
+            }
+            modifier = { add = trait_drain_modifier }
+            modifier = {
+                add = -30
+                NOT = { has_trait_rank = { trait = $TRAIT$ rank >= 2 } }
+            }
+            modifier = {
+                add = -60
+                has_trait_rank = { trait = $TRAIT$ rank >= 2 }
+            }
+            send_interface_toast = {
+                type = bm_event_toast_effect_good
+                title = bm_trait_drain.001.success
+                left_icon = root
+                right_icon = scope:recipient
+                if = {
+                    limit = { NOT = { has_trait = $TRAIT$ } }
+                    add_trait = $TRAIT$_1
+                }
+                else = {
+                    change_trait_rank = {
+                        trait = $TRAIT$
+                        rank = 1
+                        max = 3
+                    }
+                }
+                add_xp_bm_dynamic = {
+                    TRACK = cunning
+                    XP = 4
+                }
+            }
+            sacrifice_prisoner_effect = {
+                VICTIM = scope:recipient
+                EXECUTIONER = root
+            }
+        }
+        35 = {
+            desc = bm_trait_drain.001.fail
+            modifier = { add = recipient_trait_drain_modifier_per_trait }
+            bm_trait_drain_duel_fail_effects = yes
+        }
+        15 = {
+            desc = bm_trait_drain.001.crit_fail
+            compare_modifier = {
+                value = scope:duel_value
+                multiplier = -1
+                min = -10
+                max = 15
+            }
+            bm_trait_drain_duel_crit_fail_effects = yes
+        }
+    }
+}
+
+bm_compat_open_trait_drain_event_effect = {
+    if = {
+        limit = { bm_compat_agot_can_drain_traits_from_target_trigger = yes }
+        trigger_event = bm_compat_agot_trait_drain.0001
+    }
+    else_if = {
+        limit = { bm_compat_lotr_can_drain_traits_from_target_trigger = yes }
+        trigger_event = bm_compat_lotr_trait_drain.0001
+    }
+    else_if = {
+        limit = { bm_compat_ek2_can_drain_traits_from_target_trigger = yes }
+        trigger_event = bm_compat_ek2_trait_drain.0001
+    }
 }

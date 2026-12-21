@@ -1,4 +1,5 @@
 ﻿bm_action_can_heal = {
+	icon = bm_blood_magic
 	combine_into_one = yes
 	priority = 350
 
@@ -6,10 +7,7 @@
 		if = {
 			limit = {
 				is_ai = no
-				OR = {
-					has_trait = lifestyle_blood_mage
-					has_trait = lifestyle_blood_knight
-				}
+				is_blood_mage_any_tier_trigger = yes
 			}
 			save_scope_as = actor
 
@@ -39,7 +37,16 @@
 				add_to_temporary_list = bm_heal_candidates
 			}
 
-			# 4. Lovers and Soulmates
+			# 4. Close Family
+			every_close_family_member = {
+				limit = {
+					bm_can_heal_character_trigger = yes
+					NOT = { is_in_list = bm_heal_candidates }
+				}
+				add_to_temporary_list = bm_heal_candidates
+			}
+
+			# 5. Lovers and Soulmates
 			every_relation = {
 				type = lover
 				limit = {
@@ -90,7 +97,7 @@
 				}
 			}
 
-			# 7. Councillors
+			# 8. Councillors
 			every_councillor = {
 				limit = {
 					bm_can_heal_character_trigger = yes
@@ -99,7 +106,16 @@
 				add_to_temporary_list = bm_heal_candidates
 			}
 
-			# 8. Knights
+			# 9. Court Positions
+			every_court_position_holder = {
+				limit = {
+					bm_can_heal_character_trigger = yes
+					NOT = { is_in_list = bm_heal_candidates }
+				}
+				add_to_temporary_list = bm_heal_candidates
+			}
+
+			# 10. Knights
 			every_knight = {
 				limit = {
 					bm_can_heal_character_trigger = yes
@@ -120,6 +136,14 @@
 		}
 	}
 
+	unimportant = {
+		NOT = {
+			root = {
+				bm_actor_has_lifeforce_to_heal_target_trigger = { TARGET = scope:recipient }
+			}
+		}
+	}
+
 	effect = {
 		open_interaction_window = {
 			interaction = bm_heal_ailment
@@ -130,6 +154,7 @@
 }
 
 bm_action_can_lifedrain_prisoner = {
+	icon = bm_blood_magic
 	combine_into_one = yes
 	priority = 340
 
@@ -137,10 +162,7 @@ bm_action_can_lifedrain_prisoner = {
 		if = {
 			limit = {
 				is_ai = no
-				OR = {
-					has_trait = lifestyle_blood_mage
-					has_trait = lifestyle_blood_knight
-				}
+				is_blood_mage_any_tier_trigger = yes
 			}
 			save_scope_as = actor
 
@@ -177,7 +199,8 @@ bm_action_can_lifedrain_prisoner = {
 	}
 }
 
-bm_action_can_cull_champion = {
+bm_action_can_blood_duel_prisoner = {
+	icon = bm_blood_magic
 	combine_into_one = yes
 	priority = 345
 
@@ -185,61 +208,26 @@ bm_action_can_cull_champion = {
 		if = {
 			limit = {
 				is_ai = no
-				OR = {
-					has_trait = lifestyle_blood_mage
-					has_trait = lifestyle_blood_knight
-				}
+				is_blood_mage_any_tier_trigger = yes
+				is_imprisoned = no
+				piety >= 50
+				can_start_single_combat_trigger = yes
 			}
 			save_scope_as = actor
 
-			# Check prisoners
 			every_prisoner = {
 				limit = {
-					save_temporary_scope_as = cull_target
-					scope:actor = {
-						is_character_interaction_valid = {
-							interaction = bm_cull_champion_interaction
-							recipient = scope:cull_target
-						}
-					}
+					is_alive = yes
+					prowess >= 20
+					can_start_single_combat_trigger = yes
 				}
-				add_to_temporary_list = bm_cull_candidates
-			}
-
-			# Check knights
-			every_knight = {
-				limit = {
-					NOT = { is_in_list = bm_cull_candidates }
-					save_temporary_scope_as = cull_target
-					scope:actor = {
-						is_character_interaction_valid = {
-							interaction = bm_cull_champion_interaction
-							recipient = scope:cull_target
-						}
-					}
-				}
-				add_to_temporary_list = bm_cull_candidates
-			}
-
-			# Check courtiers
-			every_courtier = {
-				limit = {
-					NOT = { is_in_list = bm_cull_candidates }
-					save_temporary_scope_as = cull_target
-					scope:actor = {
-						is_character_interaction_valid = {
-							interaction = bm_cull_champion_interaction
-							recipient = scope:cull_target
-						}
-					}
-				}
-				add_to_temporary_list = bm_cull_candidates
+				add_to_temporary_list = bm_blood_duel_candidates
 			}
 
 			every_in_list = {
-				list = bm_cull_candidates
+				list = bm_blood_duel_candidates
 				try_create_important_action = {
-					important_action_type = bm_action_can_cull_champion
+					important_action_type = bm_action_can_blood_duel_prisoner
 					actor = scope:actor
 					recipient = this
 				}
@@ -249,9 +237,197 @@ bm_action_can_cull_champion = {
 
 	effect = {
 		open_interaction_window = {
-			interaction = bm_cull_champion_interaction
+			interaction = bm_blood_drain_interaction
 			actor = scope:actor
 			recipient = scope:recipient
+		}
+	}
+}
+
+bm_action_can_attune_lifeforce = {
+	icon = bm_blood_magic
+	priority = 360
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_ai = no
+				is_blood_mage_any_tier_trigger = yes
+				bm_has_any_attunement_trigger = no
+				NOT = { has_character_flag = bm_attune_lifeforce_cooldown }
+				can_execute_decision = bm_cast_blood_magic_minor_decision
+			}
+			try_create_important_action = {
+				important_action_type = bm_action_can_attune_lifeforce
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		open_view_data = {
+			view = decision_detail
+			data = decision:bm_cast_blood_magic_minor_decision
+			player = scope:actor
+		}
+	}
+}
+
+bm_action_can_trait_drain_prisoner = {
+	icon = bm_blood_magic
+	combine_into_one = yes
+	priority = 335
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_ai = no
+				is_blood_mage_any_tier_trigger = yes
+			}
+			save_scope_as = actor
+
+			every_prisoner = {
+				limit = {
+					save_temporary_scope_as = recipient
+					scope:actor = {
+						bm_can_drain_traits_from_target_trigger = yes
+					}
+				}
+				add_to_temporary_list = bm_trait_drain_candidates
+			}
+
+			every_in_list = {
+				list = bm_trait_drain_candidates
+				try_create_important_action = {
+					important_action_type = bm_action_can_trait_drain_prisoner
+					actor = scope:actor
+					recipient = this
+				}
+			}
+		}
+	}
+
+	unimportant = {
+		OR = {
+			NOT = { scope:actor = { has_character_modifier = lifeforce_modifier_major } }
+			scope:actor = { has_character_flag = bm_trait_drain_cooldown }
+			scope:recipient = { has_character_flag = bm_trait_drain_victim_cooldown }
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = bm_blood_drain_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+bm_action_can_memory_drain_prisoner = {
+	icon = bm_blood_magic
+	combine_into_one = yes
+	priority = 334
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_ai = no
+				is_blood_mage_any_tier_trigger = yes
+			}
+			save_scope_as = actor
+
+			every_prisoner = {
+				limit = {
+					save_temporary_scope_as = recipient
+					scope:actor = {
+						bm_can_drain_memory_from_target_trigger = yes
+					}
+				}
+				add_to_temporary_list = bm_memory_drain_candidates
+			}
+
+			every_in_list = {
+				list = bm_memory_drain_candidates
+				try_create_important_action = {
+					important_action_type = bm_action_can_memory_drain_prisoner
+					actor = scope:actor
+					recipient = this
+				}
+			}
+		}
+	}
+
+	unimportant = {
+		OR = {
+			NOT = { scope:actor = { has_character_modifier = lifeforce_modifier_major } }
+			scope:actor = { piety < bm_memory_drain_min_piety_cost }
+			scope:actor = { has_character_flag = bm_memory_drain_cooldown }
+			scope:recipient = { has_character_flag = bm_memory_drain_victim_cooldown }
+			scope:recipient = { has_character_modifier = lifedrained_modifier }
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = bm_blood_drain_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+bm_action_can_ascend_tier = {
+	icon = bm_blood_magic
+	priority = 365
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_ai = no
+				can_execute_decision = bm_elevate_blood_mage_tier_decision
+			}
+			try_create_important_action = {
+				important_action_type = bm_action_can_ascend_tier
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		open_view_data = {
+			view = decision_detail
+			data = decision:bm_elevate_blood_mage_tier_decision
+			player = scope:actor
+		}
+	}
+}
+
+bm_action_can_carve_galdrastafir = {
+	icon = bm_blood_magic
+	priority = 355
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_ai = no
+				is_blood_mage_archmage_trigger = yes
+				has_character_modifier = superior_blood_rune_modifier
+				bm_has_any_stave_trigger = no
+				can_execute_decision = bm_carve_galdrastafir_decision
+			}
+			try_create_important_action = {
+				important_action_type = bm_action_can_carve_galdrastafir
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		open_view_data = {
+			view = decision_detail
+			data = decision:bm_carve_galdrastafir_decision
+			player = scope:actor
 		}
 	}
 }

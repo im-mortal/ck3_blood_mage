@@ -5,36 +5,18 @@ bm_manifest_grant_scaled_xp_effect = {
 		limit = {
 			has_trait_rank = { trait = $BRANCH$_good rank >= 5 }
 		}
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 8
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 8
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 8
 		}
 	}
 	else_if = {
 		limit = {
 			has_trait_rank = { trait = $BRANCH$_good rank = 4 }
 		}
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 7
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 7
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 7
 		}
 	}
 	else_if = {
@@ -44,18 +26,9 @@ bm_manifest_grant_scaled_xp_effect = {
 				has_trait_rank = { trait = $BRANCH$_good rank = 3 }
 			}
 		}
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 6
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 6
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 6
 		}
 	}
 	else_if = {
@@ -65,18 +38,9 @@ bm_manifest_grant_scaled_xp_effect = {
 				has_trait_rank = { trait = $BRANCH$_good rank = 2 }
 			}
 		}
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 5
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 5
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 5
 		}
 	}
 	else_if = {
@@ -86,33 +50,15 @@ bm_manifest_grant_scaled_xp_effect = {
 				has_trait_rank = { trait = $BRANCH$_good rank = 1 }
 			}
 		}
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 4
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 4
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 4
 		}
 	}
 	else = {
-		if = {
-			limit = { has_trait = lifestyle_blood_knight }
-			add_blood_knight_xp = {
-				TRACK = $KNIGHT_TRACK$
-				XP = 3
-			}
-		}
-		else = {
-			add_xp_bm_dynamic = {
-				TRACK = bloodline
-				XP = 3
-			}
+		add_xp_bm_dynamic = {
+			TRACK = fortune
+			XP = 3
 		}
 	}
 }
@@ -176,7 +122,6 @@ bm_manifest_intellect_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = intellect }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = intellect
-					KNIGHT_TRACK = enlightenment
 				}
 			}
 		}
@@ -191,9 +136,6 @@ bm_manifest_intellect_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_minor }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -207,7 +149,6 @@ bm_manifest_intellect_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_minor = yes
 			}
 		}
 	}
@@ -236,7 +177,6 @@ bm_manifest_physique_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = physique }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = physique
-					KNIGHT_TRACK = vanguard
 				}
 			}
 		}
@@ -251,9 +191,6 @@ bm_manifest_physique_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_minor }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -267,7 +204,6 @@ bm_manifest_physique_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_minor = yes
 			}
 		}
 	}
@@ -296,7 +232,6 @@ bm_manifest_beauty_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = beauty }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = beauty
-					KNIGHT_TRACK = enlightenment
 				}
 			}
 		}
@@ -311,9 +246,6 @@ bm_manifest_beauty_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_minor }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -327,7 +259,6 @@ bm_manifest_beauty_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_minor = yes
 			}
 		}
 	}
@@ -356,7 +287,6 @@ bm_manifest_superior_intellect_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = intellect }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = intellect
-					KNIGHT_TRACK = enlightenment
 				}
 			}
 		}
@@ -371,9 +301,6 @@ bm_manifest_superior_intellect_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_major }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -387,7 +314,6 @@ bm_manifest_superior_intellect_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_major = yes
 			}
 		}
 	}
@@ -416,7 +342,6 @@ bm_manifest_superior_physique_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = physique }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = physique
-					KNIGHT_TRACK = vanguard
 				}
 			}
 		}
@@ -431,9 +356,6 @@ bm_manifest_superior_physique_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_major }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -447,7 +369,6 @@ bm_manifest_superior_physique_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_major = yes
 			}
 		}
 	}
@@ -476,7 +397,6 @@ bm_manifest_superior_beauty_duel_effect = {
 				bm_manifest_upgrade_trait_step_effect = { BRANCH = beauty }
 				bm_manifest_grant_scaled_xp_effect = {
 					BRANCH = beauty
-					KNIGHT_TRACK = enlightenment
 				}
 			}
 		}
@@ -491,9 +411,6 @@ bm_manifest_superior_beauty_duel_effect = {
 				title = bm_manifest_traits.failure_title
 				left_icon = root
 				add_character_modifier = { modifier = lifeforce_modifier_major }
-				hidden_effect = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
 			}
 		}
 
@@ -507,7 +424,6 @@ bm_manifest_superior_beauty_duel_effect = {
 				left_icon = root
 				increase_wounds_effect = { REASON = magic }
 				add_stress = 50
-				temporary_negative_lifeforce_effect_major = yes
 			}
 		}
 	}

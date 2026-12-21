@@ -1,48 +1,23 @@
-﻿# General stats
-@bm_common_health = 0.1
-@bm_common_life_expectancy = 2
-@bm_common_years_of_fertility = 1
-@bm_common_epidemic_resistance = 1
+﻿# Canonical track order for all Blood Mage traits:
+# 1. radiance (Diplomacy)
+# 2. fury (Martial)
+# 3. fortune (Stewardship)
+# 4. cunning (Intrigue)
+# 5. wisdom (Learning)
+# 6. ancient (Ancient)
 
-# bloodline
-@bm_bloodline_domain_tax_mult = 0.03
-@bm_bloodline_inactive_inheritance = 0.10
-@bm_bloodline_stewardship_per_piety = 1
-@bm_bloodline_dynasty_prestige_mult = 0.25
+# General stats - baseline vitality step (10, 30, 50, 70, 100 XP)
+@bm_common_health = 0.2
+@bm_acolyte_life_expectancy = 2
+@bm_mage_life_expectancy = 3
+@bm_archmage_life_expectancy = 4
 
-# hematurgy
-@bm_hematurgy_scheme_success_chance = 4
-@bm_hematurgy_enemy_scheme_success = -8
-@bm_hematurgy_intrigue_per_piety = 1
-@bm_hematurgy_max_hostile_schemes = 1
-
-# benediction
-@bm_benediction_general_opinion = 1.5
-@bm_benediction_vassal_opinion = 1.5
-@bm_benediction_monthly_prestige = 0.2
-@bm_benediction_monthly_prestige_mult = 0.05
-@bm_benediction_diplomacy_per_piety_tier_50 = 1
-@bm_benediction_diplomacy_per_piety_tier_100 = 1
-
-# enlightenment
-@bm_enlightenment_monthly_piety = 0.2
-@bm_enlightenment_monthly_piety_mult = 0.05
-@bm_enlightenment_learning_per_piety_tier_50 = 1
-@bm_enlightenment_learning_per_piety_tier_100 = 1
-
-# ancient
-@bm_ancient_monthly_dynasty_prestige = 0.10
-@bm_ancient_monthly_lifestyle_xp_mult = 0.05
-@bm_ancient_personal_tenet_slot = 1
-@bm_ancient_piety_impact_tier_50 = 0.2
-@bm_ancient_piety_impact_tier_100 = 0.4
-
-lifestyle_blood_mage = {
-    category = lifestyle
-    flag = reweaving_lifestyle_trait
-    icon = bm_blood_mage.dds
-    desc = trait_blood_mage_desc
-    ruler_designer_cost = 100
+lifestyle_bm_acolyte = {
+	category = lifestyle
+	flag = reweaving_lifestyle_trait
+	icon = bm_blood_bronze_burnished.dds
+	desc = trait_lifestyle_bm_acolyte_desc
+	ruler_designer_cost = 50
 	potential = {
 		trigger_if = {
 			limit = { exists = this }
@@ -52,525 +27,795 @@ lifestyle_blood_mage = {
 			}
 		}
 	}
-    # Base trait benefit
-    same_opinion = 10
+	opposites = {
+		lifestyle_blood_mage
+		lifestyle_bm_archmage
+	}
 
-    tracks = {
-        bloodline = {
-            10 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	tracks = {
+		radiance = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+		}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-            }
-            20 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fury = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+		}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-                positive_inactive_inheritance_chance = @bm_bloodline_inactive_inheritance
-            }
-            30 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fortune = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+		}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-            }
-            40 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		cunning = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+		}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-                positive_inactive_inheritance_chance = @bm_bloodline_inactive_inheritance
-            }
-            50 = {
-                # specific
-                stewardship_per_piety_level = @bm_bloodline_stewardship_per_piety
-                monthly_dynasty_prestige_mult = @bm_bloodline_dynasty_prestige_mult
-            }
-            60 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		wisdom = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+		}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-                positive_inactive_inheritance_chance = @bm_bloodline_inactive_inheritance
-            }
-            70 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		ancient = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_acolyte_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+				character_max_piety_level_add = 1
+			}
+		}
+	}
+}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-            }
-            80 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+lifestyle_blood_mage = {
+	category = lifestyle
+	flag = reweaving_lifestyle_trait
+	icon = bm_blood_mage_silver.dds
+	desc = trait_blood_mage_desc
+	ruler_designer_cost = 100
+	potential = {
+		trigger_if = {
+			limit = { exists = this }
+			OR = {
+				is_ai = no
+				NOT = { has_game_rule = bm_prevalence_player_only }
+			}
+		}
+	}
+	opposites = {
+		lifestyle_bm_acolyte
+		lifestyle_bm_archmage
+	}
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-                positive_inactive_inheritance_chance = @bm_bloodline_inactive_inheritance
-            }
-            90 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	# Base trait benefits (Tier II - Promotion floor)
+	# Ancient & Lifeforce
+	health = 2
+	life_expectancy = 40
+	monthly_dynasty_prestige = 1.00
+	monthly_piety = 3.00
+	character_max_piety_level_add = 1
+	knight_effectiveness_per_learning = 0.01
+	no_prowess_loss_from_age = yes
 
-                # specific
-                domain_tax_mult = @bm_bloodline_domain_tax_mult
-            }
-            100 = {
-                # specific
-                stewardship_per_piety_level = @bm_bloodline_stewardship_per_piety
-                monthly_dynasty_prestige_mult = @bm_bloodline_dynasty_prestige_mult
-                no_prowess_loss_from_age = yes
-            }
-        }
+	# Attributes & Piety Scaling
+	diplomacy = 3
+	martial = 3
+	stewardship = 3
+	intrigue = 3
+	learning = 3
+	diplomacy_per_piety_level = 1
+	martial_per_piety_level = 1
+	stewardship_per_piety_level = 1
+	intrigue_per_piety_level = 1
+	learning_per_piety_level = 1
 
-        hematurgy = {
-            10 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	# Track Extras Baseline
+	monthly_income_mult = 0.10
+	max_personal_schemes_add = 1
+	max_hostile_schemes_add = 1
+	monthly_piety_gain_per_knight_add = 0.05
+	monthly_lifestyle_xp_gain_mult = 0.10
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-            }
-            20 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	tracks = {
+		radiance = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+		}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-                enemy_hostile_scheme_success_chance_add = @bm_hematurgy_enemy_scheme_success
-            }
-            30 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fury = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+		}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-            }
-            40 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fortune = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+		}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-                enemy_hostile_scheme_success_chance_add = @bm_hematurgy_enemy_scheme_success
-            }
-            50 = {
-                # specific
-                intrigue_per_piety_level = @bm_hematurgy_intrigue_per_piety
-                max_hostile_schemes_add = @bm_hematurgy_max_hostile_schemes
-            }
-            60 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		cunning = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+		}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-                enemy_hostile_scheme_success_chance_add = @bm_hematurgy_enemy_scheme_success
-            }
-            70 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		wisdom = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+		}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-            }
-            80 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		ancient = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_mage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+				character_max_piety_level_add = 1
+			}
+		}
+	}
+}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-                enemy_hostile_scheme_success_chance_add = @bm_hematurgy_enemy_scheme_success
-            }
-            90 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+lifestyle_bm_archmage = {
+	category = lifestyle
+	flag = reweaving_lifestyle_trait
+	icon = bm_blood_archmage.dds
+	desc = trait_lifestyle_bm_archmage_desc
+	ruler_designer_cost = 250
+	potential = {
+		trigger_if = {
+			limit = { exists = this }
+			OR = {
+				is_ai = no
+				NOT = { has_game_rule = bm_prevalence_player_only }
+			}
+		}
+	}
+	opposites = {
+		lifestyle_bm_acolyte
+		lifestyle_blood_mage
+	}
 
-                # specific
-                owned_hostile_scheme_success_chance_add = @bm_hematurgy_scheme_success_chance
-            }
-            100 = {
-                # specific
-                intrigue_per_piety_level = @bm_hematurgy_intrigue_per_piety
-                max_hostile_schemes_add = @bm_hematurgy_max_hostile_schemes
-                no_prowess_loss_from_age = yes
-            }
-        }
+	# Base trait benefits (Tier III - Promotion floor)
+	# Ancient & Lifeforce
+	health = 5
+	life_expectancy = 100
+	monthly_dynasty_prestige = 2.00
+	monthly_piety = 6.00
+	character_max_piety_level_add = 2
+	knight_effectiveness_per_learning = 0.02
+	no_prowess_loss_from_age = yes
 
-        benediction = {
-            10 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	# Attributes & Piety Scaling
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	diplomacy_per_piety_level = 2
+	martial_per_piety_level = 2
+	stewardship_per_piety_level = 2
+	intrigue_per_piety_level = 2
+	learning_per_piety_level = 2
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            20 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	# Track Extras Baseline
+	monthly_income_mult = 0.20
+	max_personal_schemes_add = 2
+	max_hostile_schemes_add = 2
+	monthly_piety_gain_per_knight_add = 0.10
+	monthly_lifestyle_xp_gain_mult = 0.20
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            30 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+	tracks = {
+		radiance = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				diplomacy_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				diplomacy = 1
+				max_personal_schemes_add = 1
+			}
+		}
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            40 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fury = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				martial_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				martial = 1
+				knight_effectiveness_per_learning = 0.01
+			}
+		}
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            50 = {
-                # specific
-                diplomacy_per_piety_level = @bm_benediction_diplomacy_per_piety_tier_50
-            }
-            60 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		fortune = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				stewardship_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				stewardship = 1
+				monthly_income_mult = 0.10
+			}
+		}
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            70 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		cunning = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				intrigue_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				intrigue = 1
+				max_hostile_schemes_add = 1
+			}
+		}
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            80 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
+		wisdom = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+				learning_per_piety_level = 1
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.1
+				learning = 1
+			}
+		}
 
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            90 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                general_opinion = @bm_benediction_general_opinion
-                vassal_opinion = @bm_benediction_vassal_opinion
-                monthly_prestige = @bm_benediction_monthly_prestige
-                monthly_prestige_gain_mult = @bm_benediction_monthly_prestige_mult
-            }
-            100 = {
-                # specific
-                diplomacy_per_piety_level = @bm_benediction_diplomacy_per_piety_tier_100
-                no_prowess_loss_from_age = yes
-            }
-        }
-
-        enlightenment = {
-            10 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            20 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            30 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            40 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            50 = {
-                # specific
-                learning_per_piety_level = @bm_enlightenment_learning_per_piety_tier_50
-            }
-            60 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            70 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            80 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            90 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_piety = @bm_enlightenment_monthly_piety
-                monthly_piety_gain_mult = @bm_enlightenment_monthly_piety_mult
-            }
-            100 = {
-                # specific
-                learning_per_piety_level = @bm_enlightenment_learning_per_piety_tier_100
-                no_prowess_loss_from_age = yes
-            }
-        }
-
-        ancient = {
-            10 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-            }
-            20 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-                personal_tenet_slot_add = @bm_ancient_personal_tenet_slot
-            }
-            30 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-            }
-            40 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-                personal_tenet_slot_add = @bm_ancient_personal_tenet_slot
-            }
-            50 = {
-                # specific
-                piety_level_impact_mult = @bm_ancient_piety_impact_tier_50
-            }
-            60 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-                personal_tenet_slot_add = @bm_ancient_personal_tenet_slot
-            }
-            70 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-            }
-            80 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-                personal_tenet_slot_add = @bm_ancient_personal_tenet_slot
-            }
-            90 = {
-                # common
-                health = @bm_common_health
-                life_expectancy = @bm_common_life_expectancy
-                years_of_fertility = @bm_common_years_of_fertility
-                epidemic_resistance = @bm_common_epidemic_resistance
-
-                # specific
-                monthly_dynasty_prestige = @bm_ancient_monthly_dynasty_prestige
-                monthly_lifestyle_xp_gain_mult = @bm_ancient_monthly_lifestyle_xp_mult
-            }
-            100 = {
-                # specific
-                piety_level_impact_mult = @bm_ancient_piety_impact_tier_100
-                no_prowess_loss_from_age = yes
-                personal_tenet_slot_add = @bm_ancient_personal_tenet_slot
-            }
-        }
-    }
+		ancient = {
+			10 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			30 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			50 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			70 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+			}
+			100 = {
+				health = @bm_common_health
+				life_expectancy = @bm_archmage_life_expectancy
+				monthly_piety = 0.2
+				monthly_dynasty_prestige = 0.20
+				monthly_piety_gain_per_knight_add = 0.01
+				monthly_lifestyle_xp_gain_mult = 0.02
+				character_max_piety_level_add = 1
+			}
+		}
+	}
 }

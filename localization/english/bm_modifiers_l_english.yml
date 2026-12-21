@@ -1,26 +1,47 @@
 ﻿l_english:
   lifedrained_modifier: "Lifedrained"
-  lifedrained_modifier_desc: "This character's lifeforce was drained by a Blood Mage."
+  lifedrained_modifier_desc: "This character's Lifeforce was drained by a Blood Mage."
   recently_lifedrained_modifier: "Recently Lifedrained"
   recently_lifedrained_modifier_desc: "This character was recently drained by a Blood Mage, leaving them critically drained and unable to withstand another drain for a time."
 
   lifeforce_modifier_superior: "Superior Lifeforce"
-  lifeforce_modifier_superior_desc: "A highly condensed reservoir of vital essence distilled by harmonizing minor and major lifeforce."
+  lifeforce_modifier_superior_desc: "A large reservoir of Lifeforce."
 
   lifeforce_modifier_minor: "Minor Lifeforce"
-  lifeforce_modifier_minor_desc: "A modest reservoir of vital essence gathered through minor blood rites, ready to be channeled or condensed."
+  lifeforce_modifier_minor_desc: "A small reservoir of Lifeforce."
 
   lifeforce_modifier_major: "Major Lifeforce"
-  lifeforce_modifier_major_desc: "A potent reservoir of concentrated lifeforce harvested from mortal blood, ready to empower rites of education and lineage."
+  lifeforce_modifier_major_desc: "A reservoir of Lifeforce."
+
+  lifeforce_modifier_radiant: "Radiant Blood"
+  lifeforce_modifier_radiant_desc: "A concentrated diplomatic reservoir strengthening reign stability, legitimacy, prestige, vassal opinion, personal schemes, and Diplomacy lifestyle experience."
+
+  lifeforce_modifier_furious: "Furious Blood"
+  lifeforce_modifier_furious_desc: "A concentrated combat reservoir fueling prowess, army speed and damage, siege speed, counter efficiency, knightly prowess scaling, and Martial lifestyle experience."
+
+  lifeforce_modifier_fortunate: "Fortunate Blood"
+  lifeforce_modifier_fortunate_desc: "A concentrated economic reservoir increasing domain taxes, reducing construction costs and build times, accelerating prosperity, lowering Men-at-Arms upkeep, and granting Stewardship lifestyle experience."
+
+  lifeforce_modifier_cunning: "Cunning Blood"
+  lifeforce_modifier_cunning_desc: "A concentrated intrigue reservoir accelerating hostile schemes, raising scheme secrecy and caps, uncovering enemy plots, radiating dread, and granting Intrigue lifestyle experience."
+
+  lifeforce_modifier_wise: "Wise Blood"
+  lifeforce_modifier_wise_desc: "A concentrated intellectual reservoir amplifying piety, steadying stress, speeding language study, deepening lifestyle progress, and granting Learning lifestyle experience."
+
+  lifeforce_modifier_ancient: "Ancient Blood"
+  lifeforce_modifier_ancient_desc: "A concentrated lineage reservoir quickening fertility, extending fertile years, favoring hereditary traits, warding against inbreeding, boosting dynasty renown, and granting active lifestyle experience."
 
   lifeforce_modifier_negative_superior: "Cast Superior Blood Magic"
   lifeforce_modifier_negative_superior_desc: "The immense strain of channeling Superior Lifeforce has left this character profoundly exhausted."
 
   lifeforce_modifier_negative_minor: "Cast Minor Blood Magic"
-  lifeforce_modifier_negative_minor_desc: "The lingering strain of channeling minor lifeforce has temporarily sapped this character's vitality, prowess, and vigor."
+  lifeforce_modifier_negative_minor_desc: "The lingering strain of channeling Minor Lifeforce has temporarily sapped this character's strength, prowess, and vigor."
 
   lifeforce_modifier_negative_major: "Cast Major Blood Magic"
-  lifeforce_modifier_negative_major_desc: "The taxing strain of executing major blood rites has temporarily sapped this character's vitality, prowess, and vigor."
+  lifeforce_modifier_negative_major_desc: "The taxing strain of executing major blood rites has temporarily sapped this character's strength, prowess, and vigor."
+
+  bm_overdrained_modifier: "Overdrained"
+  bm_overdrained_modifier_desc: "Forcing a lethal lifedrain without spiritual grounding has strained this character's body and soul, sapping health and piety."
 
   # Dynasty
   blood_mage_coven_modifier: "Enhanced dynasty blood potency"
@@ -29,28 +50,6 @@
   # Grant / Receive blood magic
   granted_blood_magic_modifier: "Granted Blood Magic"
   granted_blood_magic_modifier_desc: "This character was recently granted Blood Magic by another"
-
-  # Spend lifeforce on skills
-  diplomacy_lifeforce_modifier: "Channel Diplomacy"
-  diplomacy_lifeforce_modifier_desc: "Blood Magic temporarily improving Diplomacy and granting +10 monthly Diplomacy Lifestyle XP (+30 per quarter)"
-
-  martial_lifeforce_modifier: "Channel Martial"
-  martial_lifeforce_modifier_desc: "Blood Magic temporarily improving Martial and granting +10 monthly Martial Lifestyle XP (+30 per quarter)"
-
-  stewardship_lifeforce_modifier: "Channel Stewardship"
-  stewardship_lifeforce_modifier_desc: "Blood Magic temporarily improving Stewardship and granting +10 monthly Stewardship Lifestyle XP (+30 per quarter)"
-
-  intrigue_lifeforce_modifier: "Channel Intrigue"
-  intrigue_lifeforce_modifier_desc: "Blood Magic temporarily improving Intrigue and granting +10 monthly Intrigue Lifestyle XP (+30 per quarter)"
-
-  learning_lifeforce_modifier: "Channel Learning"
-  learning_lifeforce_modifier_desc: "Blood Magic temporarily improving Learning and granting +10 monthly Learning Lifestyle XP (+30 per quarter)"
-
-  prowess_lifeforce_modifier: "Channel Prowess"
-  prowess_lifeforce_modifier_desc: "Blood Magic temporarily improving Prowess and granting +10 monthly Martial Lifestyle XP (+30 per quarter)"
-
-  exp_lifeforce_modifier: "Channel Experience Gain"
-  exp_lifeforce_modifier_desc: "Blood Magic temporarily improving all experience gain and granting +5 monthly Lifestyle XP (+15 per quarter) to your active lifestyle focus"
 
   # Event modifiers
   drained_beggar_personal: "Drained beggar"
@@ -89,67 +88,63 @@
   lifedrained_me: "Lifedrained me"
   lifedrained_me_desc: "Lifedrained me"
 
-  # Dynasty modifiers (3-Tier Covenants & Surges)
-  dynasty_blood_charisma_modifier_1: "Covenant of Majesty (Minor)"
-  dynasty_blood_charisma_modifier_1_desc: "Tier I (Minor): Blood magic enhances diplomacy, opinion, prestige, and personal schemes across your house."
-  dynasty_blood_charisma_modifier_2: "Covenant of Majesty (Major)"
-  dynasty_blood_charisma_modifier_2_desc: "Tier II (Major): Blood magic significantly strengthens diplomacy, renown, opinion, and personal scheme phase speed across your house."
-  dynasty_blood_charisma_modifier_3: "Covenant of Majesty (Superior)"
-  dynasty_blood_charisma_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Majesty grants peerless diplomatic influence, personal scheme capacity, and dynastic renown."
+  # Dynasty modifiers (3-Tier Covenants)
+  bm_covenant_radiance_minor_modifier: "Covenant of Radiance (Minor)"
+  bm_covenant_radiance_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, monthly Prestige, diplomacy, opinion, legitimacy, and personal scheme success across your house."
+  bm_covenant_radiance_major_modifier: "Covenant of Radiance (Major)"
+  bm_covenant_radiance_major_modifier_desc: "Tier II (Major): Blood magic strengthens diplomacy, monthly Prestige, opinion, legitimacy, personal schemes, and short reign reduction across your house."
+  bm_covenant_radiance_superior_modifier: "Covenant of Radiance (Superior)"
+  bm_covenant_radiance_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of Radiance grants diplomacy per Devotion level, legitimacy gain, monthly Prestige, and a personal tenet slot."
 
-  dynasty_blood_fury_modifier_1: "Covenant of Warband (Minor)"
-  dynasty_blood_fury_modifier_1_desc: "Tier I (Minor): Blood magic empowers warriors, knights, and travel safety across your house."
-  dynasty_blood_fury_modifier_2: "Covenant of Warband (Major)"
-  dynasty_blood_fury_modifier_2_desc: "Tier II (Major): Blood magic enhances martial prowess, advantage, army speed, and travel velocity across your house."
-  dynasty_blood_fury_modifier_3: "Covenant of Warband (Superior)"
-  dynasty_blood_fury_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Warband grants Men-at-Arms regiment size, lethal prowess, and battlefield dominance."
+  bm_covenant_fury_minor_modifier: "Covenant of Fury (Minor)"
+  bm_covenant_fury_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, martial prowess, an additional knight, army damage, monthly Piety per knight, and knight effectiveness per prowess across your house."
+  bm_covenant_fury_major_modifier: "Covenant of Fury (Major)"
+  bm_covenant_fury_major_modifier_desc: "Tier II (Major): Blood magic enhances martial prowess, army damage, additional knights, monthly Piety per knight, and knight effectiveness per prowess across your house."
+  bm_covenant_fury_superior_modifier: "Covenant of Fury (Superior)"
+  bm_covenant_fury_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of Fury grants martial per Devotion level, Men-at-Arms capacity and regiment size, additional knights, lethal army damage, monthly Piety per knight, and knight effectiveness per prowess."
 
-  dynasty_blood_prosperity_modifier_1: "Covenant of Prosperity (Minor)"
-  dynasty_blood_prosperity_modifier_1_desc: "Tier I (Minor): Blood-infused stewardship increases wealth, reduces army maintenance, and cuts construction costs for your house."
-  dynasty_blood_prosperity_modifier_2: "Covenant of Prosperity (Major)"
-  dynasty_blood_prosperity_modifier_2_desc: "Tier II (Major): Blood-infused stewardship bolsters income, holding and camp development, and building speed across your house."
-  dynasty_blood_prosperity_modifier_3: "Covenant of Prosperity (Superior)"
-  dynasty_blood_prosperity_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Prosperity expands domain capacity, holding wealth, and logistic mastery."
+  bm_covenant_fortune_minor_modifier: "Covenant of Fortune (Minor)"
+  bm_covenant_fortune_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, income, stewardship, prosperity growth, and build cost reductions for your house."
+  bm_covenant_fortune_major_modifier: "Covenant of Fortune (Major)"
+  bm_covenant_fortune_major_modifier_desc: "Tier II (Major): Blood magic bolsters income, prosperity growth, build cost reductions, and Men-at-Arms maintenance."
+  bm_covenant_fortune_superior_modifier: "Covenant of Fortune (Superior)"
+  bm_covenant_fortune_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of Fortune expands domain capacity, holding wealth, and stewardship per Devotion level."
 
-  dynasty_blood_shadows_modifier_1: "Covenant of Shadow (Minor)"
-  dynasty_blood_shadows_modifier_1_desc: "Tier I (Minor): Blood magic accelerates hostile schemes and shields your house in protective shadows."
-  dynasty_blood_shadows_modifier_2: "Covenant of Shadow (Major)"
-  dynasty_blood_shadows_modifier_2_desc: "Tier II (Major): Blood magic bolsters intrigue, scheme speed, dread, and caps enemy plot success against your house."
-  dynasty_blood_shadows_modifier_3: "Covenant of Shadow (Superior)"
-  dynasty_blood_shadows_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Shadow grants hostile scheme capacity, impenetrable secrecy, and dark mastery."
+  bm_covenant_cunning_minor_modifier: "Covenant of Cunning (Minor)"
+  bm_covenant_cunning_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, intrigue, and hostile scheme success across your house."
+  bm_covenant_cunning_major_modifier: "Covenant of Cunning (Major)"
+  bm_covenant_cunning_major_modifier_desc: "Tier II (Major): Blood magic bolsters intrigue, scheme secrecy, and caps enemy plot success against your house."
+  bm_covenant_cunning_superior_modifier: "Covenant of Cunning (Superior)"
+  bm_covenant_cunning_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of Cunning grants intrigue per Devotion level, hostile scheme success, and defensive secrecy against enemy plots."
 
-  dynasty_blood_insight_modifier_1: "Covenant of Insight (Minor)"
-  dynasty_blood_insight_modifier_1_desc: "Tier I (Minor): Blood magic bestows arcane knowledge, piety, stress resilience, and cultural acceptance upon your house."
-  dynasty_blood_insight_modifier_2: "Covenant of Insight (Major)"
-  dynasty_blood_insight_modifier_2_desc: "Tier II (Major): Blood magic accelerates learning, piety generation, stress composure, and devotion impact across your house."
-  dynasty_blood_insight_modifier_3: "Covenant of Insight (Superior)"
-  dynasty_blood_insight_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Insight grants learning per devotion level, deep piety, and spiritual transcendence."
+  bm_covenant_wisdom_minor_modifier: "Covenant of Wisdom (Minor)"
+  bm_covenant_wisdom_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, learning, lifestyle experience, stress resilience, monthly Piety mult per knight, and knight effectiveness per learning across your house."
+  bm_covenant_wisdom_major_modifier: "Covenant of Wisdom (Major)"
+  bm_covenant_wisdom_major_modifier_desc: "Tier II (Major): Blood magic accelerates lifestyle experience, piety gain, health, stress composure, monthly Piety mult per knight, and knight effectiveness per learning."
+  bm_covenant_wisdom_superior_modifier: "Covenant of Wisdom (Superior)"
+  bm_covenant_wisdom_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of Wisdom grants a personal tenet slot, learning per Devotion level, lifestyle experience, monthly Piety mult per knight, knight effectiveness per learning, and eliminates cultural friction."
 
-  dynasty_blood_legacy_modifier_1: "Covenant of Legacy (Minor)"
-  dynasty_blood_legacy_modifier_1_desc: "Tier I (Minor): Blood magic fortifies your bloodline with fertility, longevity, health, and positive congenital trait inheritance."
-  dynasty_blood_legacy_modifier_2: "Covenant of Legacy (Major)"
-  dynasty_blood_legacy_modifier_2_desc: "Tier II (Major): Blood magic deeply strengthens genetic potential, health, life expectancy, and wards against inbreeding."
-  dynasty_blood_legacy_modifier_3: "Covenant of Legacy (Superior)"
-  dynasty_blood_legacy_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Legacy bestows superhuman genetic perfection, longevity, and severe inbreeding reduction."
+  bm_covenant_ancient_minor_modifier: "Covenant of the Ancient (Minor)"
+  bm_covenant_ancient_minor_modifier_desc: "Tier I (Minor): Blood magic grants monthly Piety, health, life expectancy, fertility, and genetic potential across your house."
+  bm_covenant_ancient_major_modifier: "Covenant of the Ancient (Major)"
+  bm_covenant_ancient_major_modifier_desc: "Tier II (Major): Blood magic strengthens genetic potential, health, life expectancy, and wards against inbreeding."
+  bm_covenant_ancient_superior_modifier: "Covenant of the Ancient (Superior)"
+  bm_covenant_ancient_superior_modifier_desc: "Tier III (Superior): The perfected Covenant of the Ancient bestows prowess per Devotion level, genetic perfection, monthly lifestyle XP, and severe inbreeding reduction."
 
-  dynasty_blood_expertise_modifier_1: "Covenant of Mastery (Minor)"
-  dynasty_blood_expertise_modifier_1_desc: "Tier I (Minor): Blood magic accelerates lifestyle experience and language learning across your house."
-  dynasty_blood_expertise_modifier_2: "Covenant of Mastery (Major)"
-  dynasty_blood_expertise_modifier_2_desc: "Tier II (Major): Blood magic bolsters lifestyle mastery, language capacity, and imperial fame scaling across your house."
-  dynasty_blood_expertise_modifier_3: "Covenant of Mastery (Superior)"
-  dynasty_blood_expertise_modifier_3_desc: "Tier III (Superior): The perfected Covenant of Mastery grants lifestyle experience, fame impact, and eliminates cultural friction."
+  bm_covenant_acolyte_modifier: "Covenant of Initiation"
+  bm_covenant_acolyte_modifier_desc: "Blood magic grants +1 monthly Piety across your house and allows uninitiated house members of Devotion Level 3 or higher to become Blood Mage Acolytes."
 
   # Personal modifiers
   blood_charisma_modifier: "Blood Charisma"
   blood_charisma_modifier_desc: "Your words and presence are enhanced by blood magic."
 
-  blood_fury_modifier: "Blood Fury"
+  blood_fury_modifier: "Furious Blood"
   blood_fury_modifier_desc: "Blood magic fuels your martial prowess and command of knights."
 
-  blood_prosperity_modifier: "Blood Prosperity"
+  blood_prosperity_modifier: "Fortunate Blood"
   blood_prosperity_modifier_desc: "Your administration is empowered by blood magic."
 
-  blood_shadows_modifier: "Blood Shadows"
+  blood_shadows_modifier: "Cunning Blood"
   blood_shadows_modifier_desc: "Blood magic enhances your schemes and plots."
 
   blood_insight_modifier: "Blood Insight"
@@ -168,62 +163,72 @@
   trait_drained_attempted_modifier: "A Blood Mage tried to drain me"
   trait_drained_attempted_modifier_desc: "My body is weak from the recently attempted drain"
 
-  # Major, temporary buffs (fallback so you can always get something)
-  temporary_buff_self: "Blood Empowered"
-  temporary_buff_self_desc: "Blood Empowered"
-
   # Attunement modifiers
   ancient_attuned: "Attuned to Ancient"
   ancient_attuned_desc: "Grants +1 yearly exp in Ancient."
 
-  enlightenment_attuned: "Attuned to Enlightenment"
-  enlightenment_attuned_desc: "Grants +1 yearly exp in Enlightenment."
+  wisdom_attuned: "Attuned to Wisdom"
+  wisdom_attuned_desc: "Grants +1 yearly exp in Wisdom."
 
-  bloodline_attuned: "Attuned to Bloodline"
-  bloodline_attuned_desc: "Grants +1 yearly exp in Bloodline."
+  fortune_attuned: "Attuned to Fortune"
+  fortune_attuned_desc: "Grants +1 yearly exp in Fortune."
 
-  benediction_attuned: "Attuned to Benediction"
-  benediction_attuned_desc: "Grants +1 yearly exp in Benediction."
+  radiance_attuned: "Attuned to Radiance"
+  radiance_attuned_desc: "Grants +1 yearly exp in Radiance."
 
-  hematurgy_attuned: "Attuned to Hematurgy"
-  hematurgy_attuned_desc: "Grants +1 yearly exp in Hematurgy."
+  cunning_attuned: "Attuned to Cunning"
+  cunning_attuned_desc: "Grants +1 yearly exp in Cunning."
 
-  vanguard_attuned: "Attuned to Vanguard"
-  vanguard_attuned_desc: "Grants +1 yearly exp in Vanguard."
-
-  slaughter_attuned: "Attuned to Slaughter"
-  slaughter_attuned_desc: "Grants +1 yearly exp in Slaughter."
+  fury_attuned: "Attuned to Fury"
+  fury_attuned_desc: "Grants +1 yearly exp in Fury."
 
   # Bloodline buffs
   bm_blessed_blood_modifier: "Blessed Blood"
-  bm_blessed_blood_modifier_desc: "This character's blood has been infused with vital blood magic, granting vigor, clarity, and enhanced fertility."
+  bm_blessed_blood_modifier_desc: "This character's blood has been infused with vital blood magic, granting vigor, clarity, and physical resilience."
 
-  # Hematurgy Blood Curse
+  # Cunning Blood Curse
   bm_blood_curse_modifier: "Blood Curse"
-  bm_blood_curse_modifier_desc: "This character has been afflicted by a malefic hemomantic curse, sapping their vitality, prowess, and cognitive faculties."
+  bm_blood_curse_modifier_desc: "This character suffers under a blood curse, sapping their health, prowess, and wits."
 
   # 1. Vegvisir (The Wayfinder)
   bm_stave_vegvisir: "Vegvísir"
-  bm_stave_vegvisir_desc: "The wayfinder stave etched into flesh. Increases travel speed, travel safety, and movement speed.\n\n#bold Superior Capstone — Storm-Walker#!: Halves the cooldown of Blood Hunt (6 months landed, 1.5 years wanderer or knight) and guarantees completely safe harvest outcomes without negative hazards."
+  bm_stave_vegvisir_desc: "The wayfinder stave etched into flesh. Increases travel speed, travel safety, and movement speed.\n\n#bold Superior Capstone - Storm-Walker#!: Halves the cooldown of Blood Hunt (6 months) and guarantees completely safe harvest outcomes without negative hazards."
 
   # 2. Aegishjalmur (Helm of Awe)
   bm_stave_aegishjalmur: "Ægishjálmur"
-  bm_stave_aegishjalmur_desc: "The helm of awe stave etched across the brow and chest. Increases prowess, advantage, and knight effectiveness.\n\n#bold Superior Capstone — Terror of the Slain#!: In battles and single combat duels, strikes fear into the hearts of enemy commanders and champions, inflicting severe terror and reducing their prowess and health."
+  bm_stave_aegishjalmur_desc: "The helm of awe stave etched across the brow and chest. Increases prowess, advantage, and knight effectiveness.\n\n#bold Superior Capstone - Terror of the Slain#!: In battles and single combat duels, strikes fear into the hearts of enemy commanders and champions, inflicting severe terror and reducing their prowess and health."
 
   bm_aegishjalmur_terror_modifier: "Struck by Terror"
   bm_aegishjalmur_terror_modifier_desc: "This warrior has faced the bearer of the perfected Helm of Awe, breaking their spirit and severely degrading their combat prowess and constitution."
 
   # 3. Feingur (Awakened Seed)
   bm_stave_feingur: "Feingur"
-  bm_stave_feingur_desc: "The fertility and lineage stave etched into flesh. Increases fertility, fertile years, congenital trait inheritance, character health, and epidemic resistance.\n\n#bold Superior Capstone — Awakened Seed#!: Doubles discipline XP gained on childbirth (+4 base, +8 if inherited; Bloodline for Mages, Vanguard for Knights). Unlocks an interaction to bestow a permanent runic blessing upon dynasty kin."
-
-  bm_feingur_blessed_blood_modifier: "Awakened Runic Bloodline"
-  bm_feingur_blessed_blood_modifier_desc: "The vital currents of Feingur have been permanently woven into this character's flesh, granting permanent physical perfection, cognitive sharpness, and high fertility."
+  bm_stave_feingur_desc: "The fertility and lineage stave etched into flesh. Increases fertility, fertile years, congenital trait inheritance, character health, and epidemic resistance.\n\n#bold Superior Capstone - Awakened Seed#!: Doubles discipline XP gained on childbirth (+4 base, +8 if inherited; Bloodline). Unlocks an interaction to bestow a permanent runic blessing upon dynasty kin."
 
   # 4. Nabrokarstafur (Flayed Tithe)
   bm_stave_nabrokarstafur: "Nábrókarstafur"
-  bm_stave_nabrokarstafur_desc: "The flayed tithe stave etched into flesh. Increases domain tax and lowers Men-at-Arms maintenance at the expense of general opinion.\n\n#bold Superior Capstone — Flayed Tithe#!: Yields #P +20 Gold#! per Point of Interest visited during travel, and claims #P 10%#! of enemy fatal casualties as gold (25–250 Gold) upon winning any battle."
+  bm_stave_nabrokarstafur_desc: "The flayed tithe stave etched into flesh. Increases monthly income and lowers Men-at-Arms maintenance at the expense of general opinion.\n\n#bold Superior Capstone - Flayed Tithe#!: Yields #P +20 Gold#! per Point of Interest visited during travel, and claims #P 10%#! of enemy fatal casualties as gold (25–250 Gold) upon winning any battle."
 
   # 5. Hulinhjalmur (Unseen Shroud)
   bm_stave_hulinhjalmur: "Hulinhjálmur"
-  bm_stave_hulinhjalmur_desc: "The unseen shroud stave etched into flesh. Increases hostile scheme success chance, reduces enemy scheme success, and boosts monthly lifestyle experience.\n\n#bold Superior Capstone — Unseen Shroud#!: Doubles yearly discipline Attunement experience gain to #P +2 XP#! per year, and successfully executing a Murder scheme harvests #P 1 Major Lifeforce#!."
+  bm_stave_hulinhjalmur_desc: "The unseen shroud stave etched into flesh. Increases hostile scheme success chance, reduces enemy scheme success, and boosts monthly lifestyle experience.\n\n#bold Superior Capstone - Unseen Shroud#!: Doubles yearly discipline Attunement experience gain to #P +2 XP#! per year, and successfully executing a Murder scheme harvests #P 1 Major Lifeforce#!."
+
+  bm_casting_exhaustion_modifier: "Casting Exhaustion"
+  bm_casting_exhaustion_modifier_desc: "Weakened by defeat in the Blood Mirror duel."
+
+  # Channel Minor Lifeforce (5-Year Blood Focus)
+  bm_channel_focus_radiance: "Blood Focus: Radiance"
+  bm_channel_focus_radiance_desc: "Channeled Minor Lifeforce heightens personal charm, persuasion, and standing at court."
+  bm_channel_focus_fury: "Blood Focus: Fury"
+  bm_channel_focus_fury_desc: "Channeled Minor Lifeforce sharpens martial reflexes, prowess, and battlefield command."
+  bm_channel_focus_fortune: "Blood Focus: Fortune"
+  bm_channel_focus_fortune_desc: "Channeled Minor Lifeforce steadies stewardship, health, and bodily vigor."
+  bm_channel_focus_cunning: "Blood Focus: Cunning"
+  bm_channel_focus_cunning_desc: "Channeled Minor Lifeforce masks covert plots and quickens shadowy schemes."
+  bm_channel_focus_wisdom: "Blood Focus: Wisdom"
+  bm_channel_focus_wisdom_desc: "Channeled Minor Lifeforce deepens arcane study and quiets mental strain."
+  bm_channel_focus_ancient: "Blood Focus: Ancient"
+  bm_channel_focus_ancient_desc: "Channeled Minor Lifeforce accelerates bloodline mastery, devotion, and renown."
+
+  bm_vindicated_scholar_modifier: "Vindicated Scholar"
+  bm_vindicated_scholar_modifier_desc: "Framed blood study as natural philosophy, quieting clerical suspicion."

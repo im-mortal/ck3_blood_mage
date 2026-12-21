@@ -1,0 +1,238 @@
+﻿# Scripted triggers for Drain Blood Memory (curated lifestyle, commander, and martial fame traits)
+
+bm_can_drain_memory_no_track_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	NOT = { has_trait = $TRAIT$ }
+}
+
+bm_can_drain_memory_single_track_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	OR = {
+		NOT = { has_trait = $TRAIT$ }
+		has_trait_xp = {
+			trait = $TRAIT$
+			value < 100
+		}
+	}
+}
+
+bm_can_drain_memory_multi_track_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	OR = {
+		NOT = { has_trait = $TRAIT$ }
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_A$
+			value < 100
+		}
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_B$
+			value < 100
+		}
+	}
+}
+
+bm_can_drain_memory_quad_track_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	OR = {
+		NOT = { has_trait = $TRAIT$ }
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_A$
+			value < 100
+		}
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_B$
+			value < 100
+		}
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_C$
+			value < 100
+		}
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_D$
+			value < 100
+		}
+	}
+}
+
+bm_can_drain_memory_lifestyle_trigger = {
+	OR = {
+		bm_can_drain_memory_single_track_trigger = { TRAIT = lifestyle_blademaster }
+		bm_can_drain_memory_multi_track_trigger = { TRAIT = lifestyle_hunter TRACK_A = hunter TRACK_B = falconer }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = lifestyle_poet }
+		bm_can_drain_memory_no_track_trigger = { TRAIT = lifestyle_gardener }
+		bm_can_drain_memory_no_track_trigger = { TRAIT = lifestyle_herbalist }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = lifestyle_physician }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = lifestyle_mystic }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = lifestyle_reveler }
+		bm_can_drain_memory_multi_track_trigger = { TRAIT = lifestyle_traveler TRACK_A = travel TRACK_B = danger }
+		bm_can_drain_memory_quad_track_trigger = { TRAIT = tourney_participant TRACK_A = foot TRACK_B = bow TRACK_C = horse TRACK_D = wit }
+	}
+}
+
+bm_can_drain_memory_commander_trigger = {
+	OR = {
+		bm_can_drain_memory_single_track_trigger = { TRAIT = logistician }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = military_engineer }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = aggressive_attacker }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = unyielding_defender }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = forder }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = flexible_leader }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = desert_warrior }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = jungle_stalker }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = reaver }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = reckless }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = holy_warrior }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = open_terrain_expert }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = rough_terrain_expert }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = forest_fighter }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = cautious_leader }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = organizer }
+		bm_can_drain_memory_single_track_trigger = { TRAIT = winter_soldier }
+	}
+}
+
+bm_can_drain_memory_fame_trigger = {
+	OR = {
+		bm_can_drain_memory_no_track_trigger = { TRAIT = berserker }
+		bm_can_drain_memory_no_track_trigger = { TRAIT = viking }
+		bm_can_drain_memory_no_track_trigger = { TRAIT = shieldmaiden }
+		bm_can_drain_memory_no_track_trigger = { TRAIT = athletic }
+		AND = {
+			NOT = { has_global_variable = AGOT_is_loaded }
+			bm_can_drain_memory_no_track_trigger = { TRAIT = varangian }
+		}
+	}
+}
+
+bm_can_drain_memory_from_target_trigger = {
+	custom_description = {
+		text = bm_can_drain_memory_from_target_trigger_tt
+		subject = scope:recipient
+		OR = {
+			bm_can_drain_memory_lifestyle_trigger = yes
+			bm_can_drain_memory_commander_trigger = yes
+			bm_can_drain_memory_fame_trigger = yes
+			bm_compat_can_drain_memory_from_target_trigger = yes
+		}
+	}
+}
+
+bm_has_multiple_memory_drain_categories_trigger = {
+	calc_true_if = {
+		amount >= 2
+		bm_can_drain_memory_lifestyle_trigger = yes
+		bm_can_drain_memory_commander_trigger = yes
+		bm_can_drain_memory_fame_trigger = yes
+		bm_compat_agot_can_drain_memory_trigger = yes
+		bm_compat_lotr_can_drain_memory_trigger = yes
+		bm_compat_ek2_can_drain_memory_trigger = yes
+		bm_compat_commander_plus_can_drain_memory_trigger = yes
+	}
+}
+
+bm_can_drain_memory_single_track_xp_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	has_trait = $TRAIT$
+	has_trait_xp = {
+		trait = $TRAIT$
+		value < 100
+	}
+}
+
+bm_can_drain_memory_multi_track_xp_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	has_trait = $TRAIT$
+	OR = {
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_A$
+			value < 100
+		}
+		has_trait_xp = {
+			trait = $TRAIT$
+			track = $TRACK_B$
+			value < 100
+		}
+	}
+}
+
+bm_can_drain_memory_quad_track_xp_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	has_trait = $TRAIT$
+	OR = {
+		has_trait_xp = { trait = $TRAIT$ track = $TRACK_A$ value < 100 }
+		has_trait_xp = { trait = $TRAIT$ track = $TRACK_B$ value < 100 }
+		has_trait_xp = { trait = $TRAIT$ track = $TRACK_C$ value < 100 }
+		has_trait_xp = { trait = $TRAIT$ track = $TRACK_D$ value < 100 }
+	}
+}
+
+bm_has_xp_drainable_memory_trait_trigger = {
+	OR = {
+		# Lifestyle & Craft
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = lifestyle_blademaster }
+		bm_can_drain_memory_multi_track_xp_trigger = { TRAIT = lifestyle_hunter TRACK_A = hunter TRACK_B = falconer }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = lifestyle_poet }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = lifestyle_physician }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = lifestyle_mystic }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = lifestyle_reveler }
+		bm_can_drain_memory_multi_track_xp_trigger = { TRAIT = lifestyle_traveler TRACK_A = travel TRACK_B = danger }
+		bm_can_drain_memory_quad_track_xp_trigger = { TRAIT = tourney_participant TRACK_A = foot TRACK_B = bow TRACK_C = horse TRACK_D = wit }
+		# Commander Tactics
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = logistician }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = military_engineer }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = aggressive_attacker }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = unyielding_defender }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = forder }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = flexible_leader }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = desert_warrior }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = jungle_stalker }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = reaver }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = reckless }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = holy_warrior }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = open_terrain_expert }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = rough_terrain_expert }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = forest_fighter }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = cautious_leader }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = organizer }
+		bm_can_drain_memory_single_track_xp_trigger = { TRAIT = winter_soldier }
+		# Overhaul & Modded Compat
+		bm_compat_has_xp_drainable_memory_trait_trigger = yes
+	}
+}
+
+bm_can_afford_memory_drain_no_track_trigger = {
+	bm_can_drain_memory_no_track_trigger = { TRAIT = $TRAIT$ }
+	piety >= bm_memory_drain_piety_cost
+}
+
+bm_can_afford_memory_drain_tracked_piety_trigger = {
+	OR = {
+		AND = {
+			has_trait = $TRAIT$
+			piety >= bm_memory_drain_xp_piety_cost
+		}
+		piety >= bm_memory_drain_piety_cost
+	}
+}
+
+bm_can_afford_memory_drain_single_track_trigger = {
+	bm_can_drain_memory_single_track_trigger = { TRAIT = $TRAIT$ }
+	bm_can_afford_memory_drain_tracked_piety_trigger = { TRAIT = $TRAIT$ }
+}
+
+bm_can_afford_memory_drain_multi_track_trigger = {
+	bm_can_drain_memory_multi_track_trigger = { TRAIT = $TRAIT$ TRACK_A = $TRACK_A$ TRACK_B = $TRACK_B$ }
+	bm_can_afford_memory_drain_tracked_piety_trigger = { TRAIT = $TRAIT$ }
+}
+
+bm_can_afford_memory_drain_quad_track_trigger = {
+	bm_can_drain_memory_quad_track_trigger = { TRAIT = $TRAIT$ TRACK_A = $TRACK_A$ TRACK_B = $TRACK_B$ TRACK_C = $TRACK_C$ TRACK_D = $TRACK_D$ }
+	bm_can_afford_memory_drain_tracked_piety_trigger = { TRAIT = $TRAIT$ }
+}

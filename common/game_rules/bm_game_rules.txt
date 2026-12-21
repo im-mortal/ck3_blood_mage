@@ -43,24 +43,14 @@ bm_blood_mage_prevalence = {
 	}
 }
 
-bm_blood_knight_prevalence = {
+bm_prevalence_landed_only = {
 	categories = {
 		blood_mages game_modes tweaks
 	}
-	default = bm_blood_knight_prevalence_default
-	bm_blood_knight_prevalence_player_only = {
+	default = bm_prevalence_landed_only_off
+	bm_prevalence_landed_only_off = {
 	}
-	bm_blood_knight_prevalence_one_in_10000 = {
-	}
-	bm_blood_knight_prevalence_one_in_1000 = {
-	}
-	bm_blood_knight_prevalence_default = {
-	}
-	bm_blood_knight_prevalence_one_in_100 = {
-	}
-	bm_blood_knight_prevalence_one_in_10 = {
-	}
-	bm_blood_knight_prevalence_everyone = {
+	bm_prevalence_landed_only_on = {
 	}
 }
 
@@ -115,5 +105,87 @@ bm_starting_holders_blood_mage = {
 	bm_starting_holders_blood_mage_tsushima = {
 	}
 	bm_starting_holders_blood_mage_both = {
+	}
+}
+
+bm_starting_archmages = {
+	categories = {
+		blood_mages game_modes tweaks
+	}
+	default = bm_starting_archmages_0
+	bm_starting_archmages_0 = {
+	}
+	bm_starting_archmages_1 = {
+	}
+	bm_starting_archmages_5 = {
+	}
+	bm_starting_archmages_10 = {
+	}
+	bm_starting_archmages_25 = {
+	}
+	bm_starting_archmages_50 = {
+	}
+	bm_starting_archmages_100 = {
+	}
+}
+
+bm_player_start_acolyte = {
+	categories = {
+		blood_mages game_modes tweaks
+	}
+	default = bm_player_start_acolyte_off
+	bm_player_start_acolyte_off = {
+	}
+	bm_player_start_acolyte_on = {
+	}
+}
+
+bm_icelandic_culture = {
+	categories = {
+		blood_mages culture tweaks
+	}
+	default = bm_icelandic_culture_enabled
+	bm_icelandic_culture_enabled = {
+	}
+	bm_icelandic_culture_disabled = {
+	}
+}
+
+bm_ai_trait_drain = {
+	categories = {
+		blood_mages game_modes tweaks
+	}
+	default = bm_ai_trait_drain_yes
+	bm_ai_trait_drain_yes = {
+	}
+	bm_ai_trait_drain_landed_only = {
+	}
+	bm_ai_trait_drain_no = {
+	}
+}
+
+bm_ai_memory_drain = {
+	categories = {
+		blood_mages game_modes tweaks
+	}
+	default = bm_ai_memory_drain_yes
+	bm_ai_memory_drain_yes = {
+	}
+	bm_ai_memory_drain_landed_only = {
+	}
+	bm_ai_memory_drain_no = {
+	}
+}
+
+bm_ai_grant_blood_mage = {
+	categories = {
+		blood_mages game_modes tweaks
+	}
+	default = bm_ai_grant_blood_mage_yes
+	bm_ai_grant_blood_mage_yes = {
+	}
+	bm_ai_grant_blood_mage_landed_only = {
+	}
+	bm_ai_grant_blood_mage_no = {
 	}
 }

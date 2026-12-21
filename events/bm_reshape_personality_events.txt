@@ -5,6 +5,9 @@ bm_reshape_personality.0001 = {
 	title = bm_reshape_personality.0001.title
 	desc = bm_reshape_personality.0001.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -99,8 +102,8 @@ bm_reshape_personality.0001 = {
 		show_as_unavailable = {
 			always = yes
 		}
-		remove_character_modifier = lifeforce_modifier_major
-		hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
+		add_piety = -250
+		blood_magic_used_major = yes
 		duel = {
 			skill = learning
 			target = scope:recipient
@@ -112,6 +115,13 @@ bm_reshape_personality.0001 = {
 					min = -45
 					max = 45
 				}
+				opinion_modifier = {
+					who = scope:recipient
+					opinion_target = root
+					multiplier = 0.5
+					min = 0
+					max = 50
+				}
 				scope:recipient = {
 					set_culture_same_as = root
 				}
@@ -121,39 +131,35 @@ bm_reshape_personality.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 4
+						TRACK = wisdom
+						XP = 5
 					}
 				}
 			}
-			50 = {
+			35 = {
 				desc = bm_reshape_personality.duel.culture_failure
 				compare_modifier = {
 					value = scope:duel_value
-					multiplier = -2.25
-					min = -45
-					max = 45
+					multiplier = -1.65
+					min = -33
+					max = 33
 				}
-				remove_interaction_cooldown_against = {
-					interaction = bm_reshape_personality_interaction
-					target = scope:recipient
+				bm_reshape_personality_failure_effect = {
+					TITLE = bm_reshape_personality.toast.culture_failure.title
+					DESC = bm_reshape_personality.toast.culture_failure.desc
 				}
-				scope:recipient = {
-					set_variable = {
-						name = bm_influence_personality_failed_actor
-						value = root
-						years = 1
-					}
+			}
+			15 = {
+				desc = bm_reshape_personality.duel.culture_crit_failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.6
+					min = -12
+					max = 12
 				}
-				send_interface_toast = {
-					title = bm_reshape_personality.toast.culture_failure.title
-					desc = bm_reshape_personality.toast.culture_failure.desc
-					left_icon = root
-					right_icon = scope:recipient
-					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 1
-					}
+				bm_reshape_personality_crit_failure_effect = {
+					TITLE = bm_reshape_personality.toast.culture_crit_failure.title
+					DESC = bm_reshape_personality.toast.culture_crit_failure.desc
 				}
 			}
 		}
@@ -168,11 +174,7 @@ bm_reshape_personality.0001 = {
 
 	option = {
 		name = bm_reshape_personality.0001.cancel
-		add_piety = 250
-		remove_interaction_cooldown_against = {
-			interaction = bm_reshape_personality_interaction
-			target = scope:recipient
-		}
+		trigger_event = bm_blood_shaping.0001
 		ai_chance = { base = 0 }
 	}
 }
@@ -182,6 +184,9 @@ bm_reshape_personality.0002 = {
 	title = bm_reshape_personality.0002.title
 	desc = bm_reshape_personality.0002.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -238,8 +243,8 @@ bm_reshape_personality.0002 = {
 		name = bm_reshape_personality.0002.option_1
 		trigger = { exists = scope:actor_ptrait_1 }
 		scope:actor_ptrait_1 = { save_scope_as = trait_to_add }
-		remove_character_modifier = lifeforce_modifier_major
-		hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
+		add_piety = -250
+		blood_magic_used_major = yes
 		duel = {
 			skill = learning
 			target = scope:recipient
@@ -250,6 +255,13 @@ bm_reshape_personality.0002 = {
 					multiplier = 2.25
 					min = -45
 					max = 45
+				}
+				opinion_modifier = {
+					who = scope:recipient
+					opinion_target = root
+					multiplier = 0.5
+					min = 0
+					max = 50
 				}
 				send_interface_toast = {
 					title = bm_reshape_personality.toast.title
@@ -267,39 +279,35 @@ bm_reshape_personality.0002 = {
 						add_trait = scope:trait_to_add
 					}
 					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 4
+						TRACK = wisdom
+						XP = 5
 					}
 				}
 			}
-			50 = {
+			35 = {
 				desc = bm_reshape_personality.duel.failure
 				compare_modifier = {
 					value = scope:duel_value
-					multiplier = -2.25
-					min = -45
-					max = 45
+					multiplier = -1.65
+					min = -33
+					max = 33
 				}
-				remove_interaction_cooldown_against = {
-					interaction = bm_reshape_personality_interaction
-					target = scope:recipient
+				bm_reshape_personality_failure_effect = {
+					TITLE = bm_reshape_personality.toast.failure.title
+					DESC = bm_reshape_personality.toast.failure.desc
 				}
-				scope:recipient = {
-					set_variable = {
-						name = bm_influence_personality_failed_actor
-						value = root
-						years = 1
-					}
+			}
+			15 = {
+				desc = bm_reshape_personality.duel.crit_failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.6
+					min = -12
+					max = 12
 				}
-				send_interface_toast = {
-					title = bm_reshape_personality.toast.failure.title
-					desc = bm_reshape_personality.toast.failure.desc
-					left_icon = root
-					right_icon = scope:recipient
-					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 1
-					}
+				bm_reshape_personality_crit_failure_effect = {
+					TITLE = bm_reshape_personality.toast.crit_failure.title
+					DESC = bm_reshape_personality.toast.crit_failure.desc
 				}
 			}
 		}
@@ -310,8 +318,8 @@ bm_reshape_personality.0002 = {
 		name = bm_reshape_personality.0002.option_2
 		trigger = { exists = scope:actor_ptrait_2 }
 		scope:actor_ptrait_2 = { save_scope_as = trait_to_add }
-		remove_character_modifier = lifeforce_modifier_major
-		hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
+		add_piety = -250
+		blood_magic_used_major = yes
 		duel = {
 			skill = learning
 			target = scope:recipient
@@ -322,6 +330,13 @@ bm_reshape_personality.0002 = {
 					multiplier = 2.25
 					min = -45
 					max = 45
+				}
+				opinion_modifier = {
+					who = scope:recipient
+					opinion_target = root
+					multiplier = 0.5
+					min = 0
+					max = 50
 				}
 				send_interface_toast = {
 					title = bm_reshape_personality.toast.title
@@ -339,39 +354,35 @@ bm_reshape_personality.0002 = {
 						add_trait = scope:trait_to_add
 					}
 					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 4
+						TRACK = wisdom
+						XP = 5
 					}
 				}
 			}
-			50 = {
+			35 = {
 				desc = bm_reshape_personality.duel.failure
 				compare_modifier = {
 					value = scope:duel_value
-					multiplier = -2.25
-					min = -45
-					max = 45
+					multiplier = -1.65
+					min = -33
+					max = 33
 				}
-				remove_interaction_cooldown_against = {
-					interaction = bm_reshape_personality_interaction
-					target = scope:recipient
+				bm_reshape_personality_failure_effect = {
+					TITLE = bm_reshape_personality.toast.failure.title
+					DESC = bm_reshape_personality.toast.failure.desc
 				}
-				scope:recipient = {
-					set_variable = {
-						name = bm_influence_personality_failed_actor
-						value = root
-						years = 1
-					}
+			}
+			15 = {
+				desc = bm_reshape_personality.duel.crit_failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.6
+					min = -12
+					max = 12
 				}
-				send_interface_toast = {
-					title = bm_reshape_personality.toast.failure.title
-					desc = bm_reshape_personality.toast.failure.desc
-					left_icon = root
-					right_icon = scope:recipient
-					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 1
-					}
+				bm_reshape_personality_crit_failure_effect = {
+					TITLE = bm_reshape_personality.toast.crit_failure.title
+					DESC = bm_reshape_personality.toast.crit_failure.desc
 				}
 			}
 		}
@@ -382,8 +393,8 @@ bm_reshape_personality.0002 = {
 		name = bm_reshape_personality.0002.option_3
 		trigger = { exists = scope:actor_ptrait_3 }
 		scope:actor_ptrait_3 = { save_scope_as = trait_to_add }
-		remove_character_modifier = lifeforce_modifier_major
-		hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
+		add_piety = -250
+		blood_magic_used_major = yes
 		duel = {
 			skill = learning
 			target = scope:recipient
@@ -394,6 +405,13 @@ bm_reshape_personality.0002 = {
 					multiplier = 2.25
 					min = -45
 					max = 45
+				}
+				opinion_modifier = {
+					who = scope:recipient
+					opinion_target = root
+					multiplier = 0.5
+					min = 0
+					max = 50
 				}
 				send_interface_toast = {
 					title = bm_reshape_personality.toast.title
@@ -411,39 +429,35 @@ bm_reshape_personality.0002 = {
 						add_trait = scope:trait_to_add
 					}
 					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 4
+						TRACK = wisdom
+						XP = 5
 					}
 				}
 			}
-			50 = {
+			35 = {
 				desc = bm_reshape_personality.duel.failure
 				compare_modifier = {
 					value = scope:duel_value
-					multiplier = -2.25
-					min = -45
-					max = 45
+					multiplier = -1.65
+					min = -33
+					max = 33
 				}
-				remove_interaction_cooldown_against = {
-					interaction = bm_reshape_personality_interaction
-					target = scope:recipient
+				bm_reshape_personality_failure_effect = {
+					TITLE = bm_reshape_personality.toast.failure.title
+					DESC = bm_reshape_personality.toast.failure.desc
 				}
-				scope:recipient = {
-					set_variable = {
-						name = bm_influence_personality_failed_actor
-						value = root
-						years = 1
-					}
+			}
+			15 = {
+				desc = bm_reshape_personality.duel.crit_failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.6
+					min = -12
+					max = 12
 				}
-				send_interface_toast = {
-					title = bm_reshape_personality.toast.failure.title
-					desc = bm_reshape_personality.toast.failure.desc
-					left_icon = root
-					right_icon = scope:recipient
-					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 1
-					}
+				bm_reshape_personality_crit_failure_effect = {
+					TITLE = bm_reshape_personality.toast.crit_failure.title
+					DESC = bm_reshape_personality.toast.crit_failure.desc
 				}
 			}
 		}
@@ -454,8 +468,8 @@ bm_reshape_personality.0002 = {
 		name = bm_reshape_personality.0002.option_4
 		trigger = { exists = scope:actor_ptrait_4 }
 		scope:actor_ptrait_4 = { save_scope_as = trait_to_add }
-		remove_character_modifier = lifeforce_modifier_major
-		hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
+		add_piety = -250
+		blood_magic_used_major = yes
 		duel = {
 			skill = learning
 			target = scope:recipient
@@ -466,6 +480,13 @@ bm_reshape_personality.0002 = {
 					multiplier = 2.25
 					min = -45
 					max = 45
+				}
+				opinion_modifier = {
+					who = scope:recipient
+					opinion_target = root
+					multiplier = 0.5
+					min = 0
+					max = 50
 				}
 				send_interface_toast = {
 					title = bm_reshape_personality.toast.title
@@ -483,39 +504,35 @@ bm_reshape_personality.0002 = {
 						add_trait = scope:trait_to_add
 					}
 					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 4
+						TRACK = wisdom
+						XP = 5
 					}
 				}
 			}
-			50 = {
+			35 = {
 				desc = bm_reshape_personality.duel.failure
 				compare_modifier = {
 					value = scope:duel_value
-					multiplier = -2.25
-					min = -45
-					max = 45
+					multiplier = -1.65
+					min = -33
+					max = 33
 				}
-				remove_interaction_cooldown_against = {
-					interaction = bm_reshape_personality_interaction
-					target = scope:recipient
+				bm_reshape_personality_failure_effect = {
+					TITLE = bm_reshape_personality.toast.failure.title
+					DESC = bm_reshape_personality.toast.failure.desc
 				}
-				scope:recipient = {
-					set_variable = {
-						name = bm_influence_personality_failed_actor
-						value = root
-						years = 1
-					}
+			}
+			15 = {
+				desc = bm_reshape_personality.duel.crit_failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.6
+					min = -12
+					max = 12
 				}
-				send_interface_toast = {
-					title = bm_reshape_personality.toast.failure.title
-					desc = bm_reshape_personality.toast.failure.desc
-					left_icon = root
-					right_icon = scope:recipient
-					add_shared_bm_bk_xp = {
-						TRACK = enlightenment
-						XP = 1
-					}
+				bm_reshape_personality_crit_failure_effect = {
+					TITLE = bm_reshape_personality.toast.crit_failure.title
+					DESC = bm_reshape_personality.toast.crit_failure.desc
 				}
 			}
 		}
@@ -524,11 +541,7 @@ bm_reshape_personality.0002 = {
 
 	option = {
 		name = bm_reshape_personality.0002.cancel
-		add_piety = 250
-		remove_interaction_cooldown_against = {
-			interaction = bm_reshape_personality_interaction
-			target = scope:recipient
-		}
+		trigger_event = bm_reshape_personality.0001
 		ai_chance = { base = 0 }
 	}
 }

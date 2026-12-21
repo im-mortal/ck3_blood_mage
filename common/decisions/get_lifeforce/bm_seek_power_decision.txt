@@ -7,22 +7,19 @@
     confirm_text = seek_power_decision_confirm
 
     is_shown = {
-        OR = {
-            has_trait = lifestyle_blood_mage
-            has_trait = lifestyle_blood_knight
-        }
+        is_blood_mage_any_tier_trigger = yes
     }
 
     is_valid_showing_failures_only = {
+        NOT = { exists = involved_activity }
         is_travelling = no
-        is_in_activity = no
         is_imprisoned = no
         is_incapable = no
     }
 
     cooldown = { days = bm_seek_power_cooldown_days }
     effect = {
-        debug_log = "BloodMagicDecision: seek_power"
+        debug_log = "BloodMageDecision: seek_power"
         debug_log_scopes = yes
         custom_tooltip = seek_power_decision_effect_tooltip
         hidden_effect = {
@@ -31,8 +28,9 @@
     }
 
     ai_potential = {
+        is_blood_mage_any_tier_trigger = yes
+        NOT = { exists = involved_activity }
         is_travelling = no
-        is_in_activity = no
         is_imprisoned = no
         is_incapable = no
     }

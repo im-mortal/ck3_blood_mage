@@ -1,68 +1,49 @@
-# AGENTS.md — Blood Mages (CK3 mod)
+# AGENTS.md - Blood Mages (CK3 1.21+)
 
-CK3 script fails silently. Follow patterns in this repo and vanilla 1.20 (`/Users/clarabotet/Petur/ck3-full`); never invent syntax.
-
-## What this is
-
-- CK3 mod for **1.20.\***. Pure script, localization, gfx. No build step.
-- Traits: `lifestyle_blood_mage` (tracks: ancient, enlightenment, bloodline, benediction, hematurgy), `lifestyle_blood_power` (dynasty, fury, mastery, presence, prosperity, shadows), `lifestyle_blood_knight` (slaughter, vanguard, resilience).
-- Features: Lifeforce resource, spell decisions/interactions, blood golems, Blood Retinue, Blóðtrú religions, Blood Runes & Temples, game rules.
-- `scripts/` holds validation and Steam Workshop helpers. Never touch `.env`, credentials or `*.vdf`.
+Pure script, loc, gfx; no build. Vanilla refs: `/Users/clarabotet/Petur/ck3-full` (1.21, `common/` at root; git has 1.15/1.20) and local Steam install (`.../Crusader Kings III/game`, 1.19.0.6). CK3 fails silently; never invent syntax; verify in vanilla or `script_docs`.
 
 ## Principles
 
-- **Zero vanilla overwrites**: modular additions, compatible with total conversions. An unprefixed filename matching vanilla is an override; never do it by accident.
-- **Earned power**: lifespan and stat gains require Lifeforce, piety, ritual sacrifice, and tangible risk.
-- **Concise UI text**: say "Lifeforce", not "vitality". Flavour only in decision/event narrative descriptions.
-- **Nothing hidden, often unavailable**: keep spells, rites, options visible and greyed out (`show_as_unavailable`) with their requirements. Hide only when the prerequisite stage is not reached or the option is completed/superseded.
-- **Commit on task completion**: parallel agents run concurrently. Every task or implementation ends with commit and push (stage only your files). Never leave finished work uncommitted.
-- **Clarify before building**: ask follow-up questions on rough ideas; state assumptions. Plans end with commit and push.
-- **Planner model**: if the active model is Gemini Argon, never edit files; only investigate, ask, and plan.
-- **Suggest skills for investigated systems**: if a game system was not well understood and had to be investigated in vanilla, suggest creating a skill for it (`.agents/skills/`).
-- **Single source of truth**: every rule, guideline, or procedure lives in exactly one place. Link or point; never duplicate text across files.
-- **Minimal instructions & token saving**: write tersely; AI skills use caveman style. Cut fluff, filler, and verbose explanations in docs, rules, and prompts. Keep only minimal text needed to execute.
+- **Zero vanilla overwrites**: modular only. Unprefixed vanilla filename = override; never do by accident.
+- **Earned power**: stats/lifespan cost Lifeforce, piety, sacrifice, risk.
+- **Modifier priority**: 1) All playstyles (attributes, lifestyle XP, fertility/health, traits, stress, army/MaA); 2) Landed rulers (domain limit, prosperity, fascination, building/district cost, taxes); 3) Niche playstyles (adventurers, merchants/trade, domiciles) - secondary, light touch only.
+- **Concise UI**: buttons, event choices, decision/interaction names, confirm buttons, game/AI rules, and toasts use short, pure mechanical labels with zero flavour (`Grant <Trait>`, `Drain <Trait>`, `Heal <Trait>`, `Convert to <X>`, `Back` for cancel). Say "Lifeforce" (not "vitality"), always "blood" (never crimson/scarlet/sanguine/ichor/hemomancy). Flavour belongs only in narrative `_desc` (Northern Lords `fp1` style: first-person `I/my`, blunt medieval prose, zero AI slop). Full rules: `localization/AGENTS.md` and skill `review-localization`.
+- **Notification icon**: all `bm_action_*` notifications use `@bm_ancient_discipline_icon!` (Blood Mage signature icon).
+- **Default Blood Mage icon**: use `gfx/interface/icons/bm_blood_magic_icon.dds` (shared fiery blood icon) as the default for Blood Mage decisions, events, and interactions when no specific trait/track icon applies.
+- **Nothing hidden, often unavailable**: keep options visible + greyed (`show_as_unavailable`); hide only if prerequisite unreached or permanently completed/superseded.
+- **Native triggers over `custom_tooltip`**: never wrap standard triggers (`piety`, `piety_level`, `gold`, `has_trait`, `has_character_modifier`, etc.) in `custom_tooltip`.
+- **Toasts**: wrap player-facing modifier, trait, XP, stat grants in `send_interface_toast`.
+- **Single source of truth & minimal AI docs**: one place per rule (link, never duplicate). Keep rules, skills, and `AGENTS.md` as short as possible to save tokens: undershoot rather than overshoot; cut anything superfluous (terse caveman prose).
 
-## Layout & docs
+## Naming, format & tools
 
-- `common/`, `events/`, `gui/`, `gfx/`, `localization/<language>/` mirror vanilla. Religion uses the 1.20 layout `common/religion/{religion_family_types,religion_types,faith_types,rite_types,holy_site_types,doctrine_group_types,doctrine_types}`; older branches may have `religions/`, `religion_families/`, `holy_sites/`. Check which one the branch has; never mix.
-- `.agents/rules/`: CK3 how-to (no `bm_` ids). `.agents/skills/`: task procedures.
-- `docs-ai/architecture/`: current-state spec per subsystem; start at its `README.md`, read the matching doc before changing that code, update it in the same change (rules: its `AGENTS.md`).
-- `docs-ai/branch-context/<branch>.md`: mandatory PR-style branch doc (skill `manage-pr`).
-- `RELEASE_NOTES.md`: player notes + version history (skill `update-release-notes`).
-- **Do not read unless asked**: `docs-ai/archive/` (old branch docs), `docs-ai/ideas/`, `docs-ai/base-game-lists/`, `.agents/cost.md`.
-
-| Rules (`.agents/rules/`) | When |
-| --- | --- |
-| `ck3-scripting.md`, `ck3-localization.md` | always |
-| `ck3-decisions.md` (incl. AI), `ck3-events.md`, `ck3-traits.md`, `ck3-religions.md`, `single-combat.md`, `ck3-error-catalog.md` | on demand |
-
-| Skills (`.agents/skills/`) | Task |
-| --- | --- |
-| `manage-pr` | finish change, branch doc, commit, push, PR |
-| `add-blood-magic-decision`, `add-decision-option-widget`, `add-interaction-send-options`, `add-faith`, `add-trait-track`, `add-game-rule`, `add-icon-asset` | add that thing |
-| `document-subsystem`, `update-release-notes`, `caveman` | docs / notes / terse voice |
-
-## Naming & format (enforced by `scripts/check_repo.py`)
-
-- Prefix every new file and identifier `bm_`; one file per feature `bm_<feature>.txt`. Effects/triggers end `_effect`/`_trigger`. Rules: `has_game_rule = bm_<rule>_<setting>`.
-- `.txt`, `.gui`, `.yml`: UTF-8 **with BOM**, trailing newline, balanced braces. Keep each file's line endings (many CRLF) and indentation; don't reformat unrelated lines; keep comments.
-- Read files with `python3 scripts/read_ck3.py read <file> [--lines a:b]`, `block <file> <name>`, `search <pattern> --vanilla [--subpath common/religion]` (handles BOM/encoding).
-- Game errors: `tail -n 100 ~/Documents/"Paradox Interactive"/"Crusader Kings III"/logs/error.log`.
-- Localization: English only; see `ck3-localization.md`.
-- Icons/DDS: skill `add-icon-asset`.
+- Prefix new files/IDs `bm_` (`bm_<feature>.txt`, `_effect`/`_trigger`, `has_game_rule = bm_<rule>_<setting>`). Mod is in development (no backwards compatibility needed; file names never affect saves, only modifier/script IDs do), but always ASK before renaming existing modifier or file names.
+- `.txt`/`.gui`/`.yml`: UTF-8 **with BOM**, trailing newline, balanced braces; preserve CRLF/indentation/comments.
+- Inspect: `python3 scripts/read_ck3.py {read|block|search}` (handles BOM; `search` takes single `--subpath <dir>`, not positional paths).
+- Modifiers: allowlist-only (`scripts/modifiers_{character,county,domicile}_allowlist.json`); add verified vanilla via `python3 scripts/check_modifiers.py --add <mod> --scope <character|county|domicile> [--compat-119 <1.19_name|null>]`.
+- Validate & editions: `python3 scripts/check_repo.py`; dual 1.19/1.21 release builds via skill `build-editions`. Logs/errors: skill `debug-ck3-logs` (always snapshot `error.log`/`debug.log` first).
 
 ## Never
 
-- Change `descriptor.mod` (`name`, `remote_file_id`, `version`) or add `replace_path`.
-- Delete third-party compat code (Blood of Numenor, AGOT) without asking; never reference another mod's traits/faiths/titles directly (guard with `has_global_variable = AGOT_is_loaded` or doctrine parameters).
-- Invent effect, trigger or scope names; cite vanilla or `script_docs`.
-- Switch or create branches unless told. Stay on the current branch.
-- Blanket stage (`git add .`, `-A`, `commit -a`): other agents work in parallel; stage, commit and push only files you changed.
-- Leave completed work uncommitted in working tree: parallel agents need committed checkpoints.
-- Execute plans on unverified assumptions.
+- Use em-dashes (`U+2014`) in any tracked file (`scripts/check_em_dashes.py` blocks commits; use commas, colons, semicolons, parentheses, or ` - `).
+- Edit `descriptor.mod` (`name`, `remote_file_id`, `version`), `.env`, `*.vdf`, or add `replace_path`.
+- Edit sibling versioned mod folders (`ck3_blood_mage_119`, `ck3_blood_mage_121`, etc.) directly: always edit only the base git repo (`ck3_blood_mage`); versioned folders are auto-synced via pre-commit.
+- Delete third-party compat code (AGOT, Blood of Numenor) unasked, or reference other-mod keys unguarded (`has_global_variable = AGOT_is_loaded` or doctrine params).
+- Commit/push to `main` (always run `git branch --show-current` right before committing/pushing; if on `main` or detached `HEAD`, fetch and branch off `origin/main`: `git fetch origin main && git checkout -b v1.21.<N+1> origin/main`).
+- Blanket stage (`git add .`, `-A`, `commit -a`): parallel agents share tree.
+- Merge PR unless user explicitly asks (squash via `gh pr merge --squash`, never locally).
+- Read `docs-ai/archive/`, `docs-ai/ideas/`, `docs-ai/base-game-lists/`, `.agents/cost.md` unless asked.
 
-## Workflow
+## Workflow & agent guards
 
-1. `git branch --show-current`; read `docs-ai/branch-context/<branch>.md` (create if missing), matching rule(s) and architecture doc.
-2. Plan smallest change; grep existing identifiers; use the matching skill.
-3. Docs, notes, check, commit, push: skill `manage-pr`. PR title `<branch>: <outcome title>`. Squash merge PR via GitHub (`gh pr merge --squash`), never locally; keeps `(#<PR>)`.
+- **Commit every turn (MANDATORY)**: parallel agents share this working tree. Before ending ANY turn that edited files, re-check `git branch --show-current` (if on `main` or detached `HEAD`, branch `v1.21.<N+1>` first), then explicitly `git add <only your files>`, commit, and push to `<branch>`. Never leave uncommitted edits waiting for follow-up.
+- **Argon planner**: if using Gemini Argon, ask `"You are using Argon, do you want to continue Yes/No"` first; never edit files on Argon (investigate/ask/plan only).
+- **Clarify first**: ask on rough ideas; never execute on unverified assumptions; never bundle subjective gameplay/AI tweaks into bug-fix options (keep each distinct behavior change separate).
+- **Capture discoveries (no double work)**: if you verified non-obvious syntax/behavior in vanilla or `script_docs`, hit a silent CK3 failure / new `error.log` signature, or traced a non-obvious mod coupling, persist it in the same commit (terse bullets, single source of truth):
+  - Prefer **localized `AGENTS.md`** > **`docs-ai/architecture/`** > **`.agents/skills/`** over `.agents/rules/` (never add niche/subsystem-specific topics to `.agents/rules/`).
+  - Folder-specific CK3 rule (`common/decisions/`, `common/districts/`, `events/`, `localization/`, etc.) → localized `AGENTS.md` in that folder (plus a 1-line pointer in a sibling folder's `AGENTS.md` if needed).
+  - Mod subsystem gotcha, budget, or coupling → `docs-ai/architecture/blood-mage-<subsystem>.md` (`Gotchas`).
+  - New `error.log` signature → `.agents/skills/debug-ck3-logs/SKILL.md`.
+  - Cross-folder CK3 engine reference or repeatable multi-step recipe → `.agents/skills/<topic>/SKILL.md` (update existing or add new).
+  - `.agents/rules/` → reserved only for broad, repo-wide guardrails that apply across most tasks.
+- **Flow**: `git branch --show-current` → read `docs-ai/branch-context/<branch>.md` + matching `docs-ai/architecture/` doc → edit → finish via skill `manage-pr`.

@@ -4,7 +4,7 @@ traveller_character_template = {
 	gender_female_chance = 50
 	age = { 18 50 }
 
-	# Base stats — warrior-poet wanderer
+	# Base stats: warrior-poet wanderer
 	learning = { 10 18 }
 	prowess = { 8 18 }
 	intrigue = { 1 10 }
@@ -17,9 +17,8 @@ traveller_character_template = {
 	trait = lifestyle_traveler
 	random_traits_list = {
 		count = { 0 5 }
-		# Blood mage / knight
-		lifestyle_blood_mage = { weight = { base = 60 } }
-		lifestyle_blood_knight = { weight = { base = 30 } }
+		# Blood mage
+		lifestyle_blood_mage = { weight = { base = 90 } }
 
 		# Can be drained
 		intellect_good_1 = { weight = { base = 25 } }
@@ -81,7 +80,7 @@ traveller_character_template = {
 		immortal = { weight = { base = 5 } }
 	}
 	after_creation = {
-		give_nickname = nick_the_wanderer
+		give_nickname = bm_nick_the_wanderer
 		if = {
 			limit = { has_trait = immortal }
 			give_nickname = nick_the_immortal
@@ -132,8 +131,7 @@ bm_escort_knight_character_template = {
 		lifestyle_hunter = { weight = { base = 30 } }
 		scarred = { weight = { base = 40 } }
 		loyal = { weight = { base = 30 } }
-		lifestyle_blood_knight = { weight = { base = 40 } }
-		lifestyle_blood_mage = { weight = { base = 30 } }
+		lifestyle_blood_mage = { weight = { base = 70 } }
 	}
 	after_creation = {
 		if = {
@@ -171,9 +169,35 @@ blood_golem_template = {
 	trait = trusting
 
 	# Physical
-	trait = beardless_eunuch
 	trait = loyal
-	trait = giant
 	trait = education_martial_1
-	trait = albino
+	trait = bm_blood_golem
+
+	after_creation = {
+		add_trait_xp = {
+			trait = bm_blood_golem
+			value = 100
+		}
+		if = {
+			limit = { NOT = { has_game_rule = bm_physical_alteration_off } }
+			add_character_flag = bald_head
+		}
+		save_scope_as = bm_golem_self
+		every_character_trait = {
+			limit = { has_trait_category = commander }
+			scope:bm_golem_self = { remove_trait = prev }
+		}
+	}
+}
+
+# Blood Reflection (Self-Clone for Ascension Duel)
+bm_blood_reflection_template = {
+	dynasty = none
+	random_traits = no
+	diplomacy = 20
+	martial = 20
+	stewardship = 20
+	intrigue = 20
+	learning = 20
+	prowess = 0
 }

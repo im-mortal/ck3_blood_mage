@@ -1,0 +1,16 @@
+﻿l_english:
+  # Blood Mirror Ascension Duel
+  bm_ascension_duel.0001.t: "The Blood Mirror: Ascension Duel"
+  bm_ascension_duel.0001.desc: "At the peak of the rite, the Blood Mirror ripples like dark water and throws my own double onto the stone opposite me, weapon already drawn. If I mean to break into the next tier of the art, I have to cut myself down first."
+  bm_ascension_duel.0001.opt: "Engage your reflection!"
+  bm_ascension_duel.0001.opt.tt: "Begins a [single_combat_duel|E] with [bm_clone.GetShortUIName]"
+  bm_ascension_duel.0002.t: "The Blood Mirror: Duel Concluded"
+  bm_ascension_duel.0002.victor_desc: "My final blow lands clean, and the double breaks apart into red glass and smoke. Heat floods back into my chest as the next tier of blood magic settles into my bones. Whatever unspent discipline experience I carried condenses into fresh Lifeforce for the road ahead."
+  bm_ascension_duel.0002.loser_desc: "My double catches my guard and throws me hard onto the wet flagstones. The mirror snaps shut with a crack that leaves my ears ringing and my limbs leaden. I'll need to recover before I try that again."
+  bm_ascension_duel.0002.opt: "It is done."
+  bm_ascension_duel.0003.t: "Ascension Interrupted"
+  bm_ascension_duel.0003.desc: "The mirror clouded over and broke off the bout before either of us could finish it."
+  bm_ascension_duel.0003.opt: "Back"
+  bm_ascension_duel_loser_toast: "@bm_ancient_discipline_icon! Ascension Duel Defeat"
+  bm_ghost_house_name: "Blood Ghost"
+  bm_blood_ghost_dynasty_name: "Blood Ghost"

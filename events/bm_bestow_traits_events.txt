@@ -5,6 +5,9 @@ bm_bestow_traits.0001 = {
 	title = bm_bestow_traits.0001.title
 	desc = bm_bestow_traits.0001.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -27,6 +30,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = intellect_good }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		if = {
 			limit = {
@@ -57,7 +61,7 @@ bm_bestow_traits.0001 = {
 						max = 40
 					}
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = bm_event_toast_effect_good
 						title = bm_bestow_traits.toast.intellect.title
 						desc = bm_bestow_traits.toast.intellect.desc
 						left_icon = root
@@ -66,7 +70,6 @@ bm_bestow_traits.0001 = {
 							bm_bestow_intellect_rank_up_effect = yes
 						}
 						bm_bestow_traits_grant_xp_and_opinion_effect = yes
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 				50 = {
@@ -83,14 +86,13 @@ bm_bestow_traits.0001 = {
 						left_icon = root
 						right_icon = scope:recipient
 						add_stress = minor_stress_gain
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_bestow_traits.toast.intellect.title
 				desc = bm_bestow_traits.toast.intellect.desc
 				left_icon = root
@@ -99,7 +101,6 @@ bm_bestow_traits.0001 = {
 					bm_bestow_intellect_rank_up_effect = yes
 				}
 				bm_bestow_traits_grant_xp_and_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = { base = 10 }
@@ -117,6 +118,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = physique_good }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		if = {
 			limit = {
@@ -147,7 +149,7 @@ bm_bestow_traits.0001 = {
 						max = 40
 					}
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = bm_event_toast_effect_good
 						title = bm_bestow_traits.toast.physique.title
 						desc = bm_bestow_traits.toast.physique.desc
 						left_icon = root
@@ -156,7 +158,6 @@ bm_bestow_traits.0001 = {
 							bm_bestow_physique_rank_up_effect = yes
 						}
 						bm_bestow_traits_grant_xp_and_opinion_effect = yes
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 				50 = {
@@ -173,14 +174,13 @@ bm_bestow_traits.0001 = {
 						left_icon = root
 						right_icon = scope:recipient
 						add_stress = minor_stress_gain
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_bestow_traits.toast.physique.title
 				desc = bm_bestow_traits.toast.physique.desc
 				left_icon = root
@@ -189,7 +189,6 @@ bm_bestow_traits.0001 = {
 					bm_bestow_physique_rank_up_effect = yes
 				}
 				bm_bestow_traits_grant_xp_and_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = { base = 10 }
@@ -207,6 +206,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = beauty_good }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		if = {
 			limit = {
@@ -237,7 +237,7 @@ bm_bestow_traits.0001 = {
 						max = 40
 					}
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = bm_event_toast_effect_good
 						title = bm_bestow_traits.toast.beauty.title
 						desc = bm_bestow_traits.toast.beauty.desc
 						left_icon = root
@@ -246,7 +246,6 @@ bm_bestow_traits.0001 = {
 							bm_bestow_beauty_rank_up_effect = yes
 						}
 						bm_bestow_traits_grant_xp_and_opinion_effect = yes
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 				50 = {
@@ -263,14 +262,13 @@ bm_bestow_traits.0001 = {
 						left_icon = root
 						right_icon = scope:recipient
 						add_stress = minor_stress_gain
-						hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 					}
 				}
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_bestow_traits.toast.beauty.title
 				desc = bm_bestow_traits.toast.beauty.desc
 				left_icon = root
@@ -279,7 +277,6 @@ bm_bestow_traits.0001 = {
 					bm_bestow_beauty_rank_up_effect = yes
 				}
 				bm_bestow_traits_grant_xp_and_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = { base = 10 }
@@ -297,6 +294,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = fecund }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		duel = {
 			skill = learning
@@ -310,17 +308,16 @@ bm_bestow_traits.0001 = {
 					max = 40
 				}
 				send_interface_toast = {
-					type = event_toast_effect_good
+					type = bm_event_toast_effect_good
 					title = bm_bestow_traits.toast.fecund.title
 					desc = bm_bestow_traits.toast.fecund.desc
 					left_icon = root
 					right_icon = scope:recipient
 					scope:recipient = {
-						remove_trait = sterile
+						remove_trait = infertile
 						add_trait = fecund
 					}
 					bm_bestow_traits_grant_xp_and_opinion_effect = yes
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 			50 = {
@@ -337,7 +334,6 @@ bm_bestow_traits.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_stress = minor_stress_gain
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 		}
@@ -356,6 +352,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = pure_blooded }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		duel = {
 			skill = learning
@@ -369,7 +366,7 @@ bm_bestow_traits.0001 = {
 					max = 40
 				}
 				send_interface_toast = {
-					type = event_toast_effect_good
+					type = bm_event_toast_effect_good
 					title = bm_bestow_traits.toast.pure_blooded.title
 					desc = bm_bestow_traits.toast.pure_blooded.desc
 					left_icon = root
@@ -378,7 +375,6 @@ bm_bestow_traits.0001 = {
 						add_trait = pure_blooded
 					}
 					bm_bestow_traits_grant_xp_and_opinion_effect = yes
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 			50 = {
@@ -395,7 +391,6 @@ bm_bestow_traits.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_stress = minor_stress_gain
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 		}
@@ -414,6 +409,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = giant }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		duel = {
 			skill = learning
@@ -427,7 +423,7 @@ bm_bestow_traits.0001 = {
 					max = 40
 				}
 				send_interface_toast = {
-					type = event_toast_effect_good
+					type = bm_event_toast_effect_good
 					title = bm_bestow_traits.toast.giant.title
 					desc = bm_bestow_traits.toast.giant.desc
 					left_icon = root
@@ -437,7 +433,6 @@ bm_bestow_traits.0001 = {
 						add_trait = giant
 					}
 					bm_bestow_traits_grant_xp_and_opinion_effect = yes
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 			50 = {
@@ -454,7 +449,6 @@ bm_bestow_traits.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_stress = minor_stress_gain
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 		}
@@ -473,6 +467,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = strong }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		duel = {
 			skill = learning
@@ -486,7 +481,7 @@ bm_bestow_traits.0001 = {
 					max = 40
 				}
 				send_interface_toast = {
-					type = event_toast_effect_good
+					type = bm_event_toast_effect_good
 					title = bm_bestow_traits.toast.strong.title
 					desc = bm_bestow_traits.toast.strong.desc
 					left_icon = root
@@ -496,7 +491,6 @@ bm_bestow_traits.0001 = {
 						add_trait = strong
 					}
 					bm_bestow_traits_grant_xp_and_opinion_effect = yes
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 			50 = {
@@ -513,7 +507,6 @@ bm_bestow_traits.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_stress = minor_stress_gain
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 		}
@@ -532,6 +525,7 @@ bm_bestow_traits.0001 = {
 		show_as_unavailable = {
 			scope:actor = { has_trait = shrewd }
 		}
+		add_piety = -250
 		blood_magic_used_major = yes
 		duel = {
 			skill = learning
@@ -545,7 +539,7 @@ bm_bestow_traits.0001 = {
 					max = 40
 				}
 				send_interface_toast = {
-					type = event_toast_effect_good
+					type = bm_event_toast_effect_good
 					title = bm_bestow_traits.toast.shrewd.title
 					desc = bm_bestow_traits.toast.shrewd.desc
 					left_icon = root
@@ -555,7 +549,6 @@ bm_bestow_traits.0001 = {
 						add_trait = shrewd
 					}
 					bm_bestow_traits_grant_xp_and_opinion_effect = yes
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 			50 = {
@@ -572,7 +565,6 @@ bm_bestow_traits.0001 = {
 					left_icon = root
 					right_icon = scope:recipient
 					add_stress = minor_stress_gain
-					hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 				}
 			}
 		}
@@ -582,11 +574,7 @@ bm_bestow_traits.0001 = {
 	# Cancel
 	option = {
 		name = bm_bestow_traits.0001.cancel
-		add_piety = 250
-		remove_interaction_cooldown_against = {
-			target = scope:recipient
-			interaction = bm_bestow_traits_interaction
-		}
+		trigger_event = bm_blood_shaping.0001
 		ai_chance = { base = 0 }
 	}
 }

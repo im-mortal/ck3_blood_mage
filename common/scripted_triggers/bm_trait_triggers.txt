@@ -1,35 +1,61 @@
 ﻿# Scripted triggers for Blood Mage trait and location requirements
 
+bm_can_drain_vanilla_traits_from_target_trigger = {
+	OR = {
+		bm_can_drain_leveled_trait_from_target_trigger = { TRAIT = intellect_good }
+		bm_can_drain_leveled_trait_from_target_trigger = { TRAIT = physique_good }
+		bm_can_drain_leveled_trait_from_target_trigger = { TRAIT = beauty_good }
+		AND = {
+			NOT = { has_trait = fecund }
+			scope:recipient = { has_trait = fecund }
+		}
+		AND = {
+			NOT = { has_trait = giant }
+			scope:recipient = { has_trait = giant }
+		}
+		AND = {
+			NOT = { has_trait = pure_blooded }
+			scope:recipient = { has_trait = pure_blooded }
+		}
+		AND = {
+			NOR = {
+				has_trait = strong
+				has_trait = physique_bad
+			}
+			scope:recipient = { has_trait = strong }
+		}
+		AND = {
+			NOR = {
+				has_trait = shrewd
+				has_trait = intellect_bad
+			}
+			scope:recipient = { has_trait = shrewd }
+		}
+	}
+}
+
+bm_compat_can_drain_traits_from_target_trigger = {
+	OR = {
+		bm_compat_agot_can_drain_traits_from_target_trigger = yes
+		bm_compat_lotr_can_drain_traits_from_target_trigger = yes
+		bm_compat_ek2_can_drain_traits_from_target_trigger = yes
+	}
+}
+
 bm_can_drain_traits_from_target_trigger = {
 	custom_description = {
 		text = bm_can_drain_traits_from_target_trigger_tt
+		subject = scope:recipient
 		OR = {
-			AND = {
-				NOT = { has_trait_rank = { trait = intellect_good rank >= 5 } }
-				scope:recipient = { has_trait = intellect_good }
-			}
-			AND = {
-				NOT = { has_trait_rank = { trait = physique_good rank >= 5 } }
-				scope:recipient = { has_trait = physique_good }
-			}
-			AND = {
-				NOT = { has_trait_rank = { trait = beauty_good rank >= 5 } }
-				scope:recipient = { has_trait = beauty_good }
-			}
-			AND = {
-				NOT = { has_trait = fecund }
-				scope:recipient = { has_trait = fecund }
-			}
-			AND = {
-				NOT = { has_trait = giant }
-				scope:recipient = { has_trait = giant }
-			}
-			AND = {
-				NOT = { has_trait = pure_blooded }
-				scope:recipient = { has_trait = pure_blooded }
-			}
+			bm_can_drain_vanilla_traits_from_target_trigger = yes
+			bm_compat_can_drain_traits_from_target_trigger = yes
 		}
 	}
+}
+
+bm_can_drain_leveled_trait_from_target_trigger = {
+	scope:recipient = { has_trait = $TRAIT$ }
+	NOT = { has_trait_rank = { trait = $TRAIT$ rank >= 5 } }
 }
 
 bm_has_valuable_genetic_trait_trigger = {
@@ -40,114 +66,34 @@ bm_has_valuable_genetic_trait_trigger = {
 		has_trait = giant
 		has_trait = fecund
 		has_trait = pure_blooded
-		has_trait = lifestyle_blood_mage
-	}
-}
-
-bm_has_blood_power_xp_trigger = {
-	OR = {
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = dynasty
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = fury
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = mastery
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = presence
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = prosperity
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_power
-			track = shadows
-			value >= $VALUE$
-		}
-	}
-}
-
-bm_has_blood_empowerment_xp_trigger = {
-	bm_has_blood_power_xp_trigger = {
-		VALUE = $VALUE$
-	}
-}
-
-bm_has_blood_knight_xp_trigger = {
-	OR = {
-		has_trait_xp = {
-			trait = lifestyle_blood_knight
-			track = vanguard
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_knight
-			track = slaughter
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_knight
-			track = ancient
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_knight
-			track = benediction
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_knight
-			track = enlightenment
-			value >= $VALUE$
-		}
+		is_blood_mage_any_tier_trigger = yes
 	}
 }
 
 bm_has_blood_mage_xp_trigger = {
 	OR = {
-		has_trait_xp = {
-			trait = lifestyle_blood_mage
-			track = ancient
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_mage
-			track = enlightenment
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_mage
-			track = bloodline
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_mage
-			track = benediction
-			value >= $VALUE$
-		}
-		has_trait_xp = {
-			trait = lifestyle_blood_mage
-			track = hematurgy
-			value >= $VALUE$
-		}
+		bm_has_track_xp_any_tier_trigger = { TRACK = ancient VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = wisdom VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = fortune VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = radiance VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = cunning VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = fury VALUE = $VALUE$ }
+	}
+}
+
+bm_has_any_discipline_track_xp_trigger = {
+	OR = {
+		bm_has_track_xp_any_tier_trigger = { TRACK = fury VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = radiance VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = fortune VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = cunning VALUE = $VALUE$ }
+		bm_has_track_xp_any_tier_trigger = { TRACK = wisdom VALUE = $VALUE$ }
 	}
 }
 
 bm_is_at_blood_magic_initiation_site_trigger = {
 	OR = {
-		location.county ?= title:c_vestisland
+		location.duchy ?= title:d_iceland
 		location.county ?= title:c_tsushima
 	}
 }

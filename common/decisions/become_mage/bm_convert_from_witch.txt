@@ -6,15 +6,15 @@
 
     is_shown = {
         has_trait = witch
-        NOT = { has_trait = lifestyle_blood_mage }
-        NOT = { has_trait = lifestyle_blood_knight }
+        NOT = { is_blood_mage_any_tier_trigger = yes }
+        NOT = { bm_is_blood_golem_trigger = yes }
     }
 
     effect = {
         debug_log = "BloodMageDecision: convert_from_witch"
         debug_log_scopes = yes
         send_interface_toast = {
-            type = event_toast_effect_good
+            type = bm_event_toast_effect_good
             title = convert_to_blood_magic_from_witch
             left_icon = root
             remove_trait = witch

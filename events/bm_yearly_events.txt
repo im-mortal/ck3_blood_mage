@@ -3,17 +3,12 @@
 # Yearly event - Add xp to Blood Mages
 blood_mage_yearly_events.001 = {
     hidden = yes
-    trigger = { has_trait = lifestyle_blood_mage }
+    trigger = { is_blood_mage_any_tier_trigger = yes }
     immediate = {
-        # Base XP gain for all Blood Mages
-        send_interface_toast = {
-            title = bm_yearly_ancient_toast
-            left_icon = root
-            add_trait_xp = {
-                trait = lifestyle_blood_mage
-                track = ancient
-                value = 1
-            }
+        # Base XP gain for all Blood Mages (silent, no toast)
+        bm_add_blood_mage_xp_effect = {
+            TRACK = ancient
+            XP = 1
         }
 
         # Ancient attunement check
@@ -24,114 +19,126 @@ blood_mage_yearly_events.001 = {
                 left_icon = root
                 if = {
                     limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = ancient
-                        value = 2
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = ancient
+				XP = 2
+			}
                 }
                 else = {
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = ancient
-                        value = 1
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = ancient
+				XP = 1
+			}
                 }
             }
         }
 
-        # Enlightenment attunement check
+        # Wisdom attunement check
         if = {
-            limit = { has_character_modifier = enlightenment_attuned }
+            limit = { has_character_modifier = wisdom_attuned }
             send_interface_toast = {
-                title = bm_yearly_attunement_enlightenment_toast
+                title = bm_yearly_attunement_wisdom_toast
                 left_icon = root
                 if = {
                     limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = enlightenment
-                        value = 2
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = wisdom
+				XP = 2
+			}
                 }
                 else = {
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = enlightenment
-                        value = 1
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = wisdom
+				XP = 1
+			}
                 }
             }
         }
 
-        # Bloodline attunement check
+        # Fortune attunement check
         if = {
-            limit = { has_character_modifier = bloodline_attuned }
+            limit = { has_character_modifier = fortune_attuned }
             send_interface_toast = {
-                title = bm_yearly_attunement_bloodline_toast
+                title = bm_yearly_attunement_fortune_toast
                 left_icon = root
                 if = {
                     limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = bloodline
-                        value = 2
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = fortune
+				XP = 2
+			}
                 }
                 else = {
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = bloodline
-                        value = 1
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = fortune
+				XP = 1
+			}
                 }
             }
         }
 
-        # Benediction attunement check
+        # Radiance attunement check
         if = {
-            limit = { has_character_modifier = benediction_attuned }
+            limit = { has_character_modifier = radiance_attuned }
             send_interface_toast = {
-                title = bm_yearly_attunement_benediction_toast
+                title = bm_yearly_attunement_radiance_toast
                 left_icon = root
                 if = {
                     limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = benediction
-                        value = 2
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = radiance
+				XP = 2
+			}
                 }
                 else = {
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = benediction
-                        value = 1
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = radiance
+				XP = 1
+			}
                 }
             }
         }
 
-        # Hematurgy attunement check
+        # Cunning attunement check
         if = {
-            limit = { has_character_modifier = hematurgy_attuned }
+            limit = { has_character_modifier = cunning_attuned }
             send_interface_toast = {
-                title = bm_yearly_attunement_hematurgy_toast
+                title = bm_yearly_attunement_cunning_toast
                 left_icon = root
                 if = {
                     limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = hematurgy
-                        value = 2
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = cunning
+				XP = 2
+			}
                 }
                 else = {
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = hematurgy
-                        value = 1
-                    }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = cunning
+				XP = 1
+			}
+                }
+            }
+        }
+
+        # Fury attunement check
+        if = {
+            limit = { has_character_modifier = fury_attuned }
+            send_interface_toast = {
+                title = bm_yearly_attunement_fury_toast
+                left_icon = root
+                if = {
+                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = fury
+				XP = 2
+			}
+                }
+                else = {
+                    bm_add_blood_mage_xp_effect = {
+				TRACK = fury
+				XP = 1
+			}
                 }
             }
         }
@@ -141,132 +148,199 @@ blood_mage_yearly_events.001 = {
 blood_mage_yearly_events.002 = {
     hidden = yes
     trigger = {
-        OR = {
-            has_trait = lifestyle_blood_mage
-            has_trait = lifestyle_blood_knight
-        }
+        is_blood_mage_any_tier_trigger = yes
         exists = house
     }
     immediate = {
-        # Dynasty bloodline covenants: chance scales with tier (+3% / +6% / +10% per covenant)
-        random = {
-            chance = {
-                value = 0
-                # Charisma
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_charisma_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_charisma_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_charisma_modifier_1 } }
-                    add = 3
-                }
+        # Tier I: 50% chance +1 (0.5/yr), Tier II: 100% +1 (1/yr), Tier III: 100% +1 & 50% +1 (1.5/yr)
+        # 1. Radiance
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = radiance VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_radiance_superior_modifier } }
+                add_character_flag = bm_covenant_roll_radiance
+                random = { chance = 50 add_character_flag = bm_covenant_roll_radiance_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_radiance_major_modifier } }
+                add_character_flag = bm_covenant_roll_radiance
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_radiance_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_radiance }
+            }
+        }
+        # 2. Fury
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = fury VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_fury_superior_modifier } }
+                add_character_flag = bm_covenant_roll_fury
+                random = { chance = 50 add_character_flag = bm_covenant_roll_fury_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_fury_major_modifier } }
+                add_character_flag = bm_covenant_roll_fury
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_fury_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_fury }
+            }
+        }
+        # 3. Fortune
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = fortune VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_fortune_superior_modifier } }
+                add_character_flag = bm_covenant_roll_bloodline
+                random = { chance = 50 add_character_flag = bm_covenant_roll_bloodline_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_fortune_major_modifier } }
+                add_character_flag = bm_covenant_roll_bloodline
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_fortune_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_bloodline }
+            }
+        }
+        # 4. Cunning
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = cunning VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_cunning_superior_modifier } }
+                add_character_flag = bm_covenant_roll_cunning
+                random = { chance = 50 add_character_flag = bm_covenant_roll_cunning_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_cunning_major_modifier } }
+                add_character_flag = bm_covenant_roll_cunning
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_cunning_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_cunning }
+            }
+        }
+        # 5. Wisdom
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = wisdom VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_wisdom_superior_modifier } }
+                add_character_flag = bm_covenant_roll_wisdom
+                random = { chance = 50 add_character_flag = bm_covenant_roll_wisdom_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_wisdom_major_modifier } }
+                add_character_flag = bm_covenant_roll_wisdom
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_wisdom_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_wisdom }
+            }
+        }
+        # 6. Ancient
+        if = {
+            limit = { NOT = { bm_has_track_xp_any_tier_trigger = { TRACK = ancient VALUE = 100 } } }
+            if = {
+                limit = { house = { has_house_modifier = bm_covenant_ancient_superior_modifier } }
+                add_character_flag = bm_covenant_roll_ancient
+                random = { chance = 50 add_character_flag = bm_covenant_roll_ancient_bonus }
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_ancient_major_modifier } }
+                add_character_flag = bm_covenant_roll_ancient
+            }
+            else_if = {
+                limit = { house = { has_house_modifier = bm_covenant_ancient_minor_modifier } }
+                random = { chance = 50 add_character_flag = bm_covenant_roll_ancient }
+            }
+        }
 
-                # Fury
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_fury_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_fury_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_fury_modifier_1 } }
-                    add = 3
-                }
-
-                # Prosperity
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_prosperity_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_prosperity_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_prosperity_modifier_1 } }
-                    add = 3
-                }
-
-                # Shadows
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_shadows_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_shadows_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_shadows_modifier_1 } }
-                    add = 3
-                }
-
-                # Insight
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_insight_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_insight_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_insight_modifier_1 } }
-                    add = 3
-                }
-
-                # Legacy
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_legacy_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_legacy_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_legacy_modifier_1 } }
-                    add = 3
-                }
-
-                # Expertise
-                if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_expertise_modifier_3 } }
-                    add = 10
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_expertise_modifier_2 } }
-                    add = 6
-                }
-                else_if = {
-                    limit = { house = { has_house_modifier = dynasty_blood_expertise_modifier_1 } }
-                    add = 3
+        if = {
+            limit = {
+                OR = {
+                    has_character_flag = bm_covenant_roll_radiance
+                    has_character_flag = bm_covenant_roll_fury
+                    has_character_flag = bm_covenant_roll_bloodline
+                    has_character_flag = bm_covenant_roll_cunning
+                    has_character_flag = bm_covenant_roll_wisdom
+                    has_character_flag = bm_covenant_roll_ancient
                 }
             }
-            # Give XP
             send_interface_toast = {
                 title = blood_mage_yearly_events.002.success
                 left_icon = root
                 if = {
-                    limit = { has_trait = lifestyle_blood_mage }
-                    add_trait_xp = {
-                        trait = lifestyle_blood_mage
-                        track = bloodline
-                        value = 1
+                    limit = { has_character_flag = bm_covenant_roll_radiance }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_radiance_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 2 }
+                        remove_character_flag = bm_covenant_roll_radiance_bonus
                     }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_radiance
                 }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = benediction
-                        XP = 1
+                if = {
+                    limit = { has_character_flag = bm_covenant_roll_fury }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_fury_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = fury XP = 2 }
+                        remove_character_flag = bm_covenant_roll_fury_bonus
                     }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = fury XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_fury
+                }
+                if = {
+                    limit = { has_character_flag = bm_covenant_roll_bloodline }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_bloodline_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = fortune XP = 2 }
+                        remove_character_flag = bm_covenant_roll_bloodline_bonus
+                    }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = fortune XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_bloodline
+                }
+                if = {
+                    limit = { has_character_flag = bm_covenant_roll_cunning }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_cunning_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = cunning XP = 2 }
+                        remove_character_flag = bm_covenant_roll_cunning_bonus
+                    }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = cunning XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_cunning
+                }
+                if = {
+                    limit = { has_character_flag = bm_covenant_roll_wisdom }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_wisdom_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 2 }
+                        remove_character_flag = bm_covenant_roll_wisdom_bonus
+                    }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_wisdom
+                }
+                if = {
+                    limit = { has_character_flag = bm_covenant_roll_ancient }
+                    if = {
+                        limit = { has_character_flag = bm_covenant_roll_ancient_bonus }
+                        bm_add_blood_mage_xp_effect = { TRACK = ancient XP = 2 }
+                        remove_character_flag = bm_covenant_roll_ancient_bonus
+                    }
+                    else = {
+                        bm_add_blood_mage_xp_effect = { TRACK = ancient XP = 1 }
+                    }
+                    remove_character_flag = bm_covenant_roll_ancient
                 }
             }
         }
@@ -355,317 +429,6 @@ blood_mage_yearly_events.003 = {
                         add_character_modifier = { modifier = lifeforce_modifier_major }
                         add_character_modifier = { modifier = lifeforce_modifier_minor }
                     }
-                }
-            }
-        }
-    }
-}
-
-# Yearly event - Add ancient XP & attunement to Blood Knights
-blood_mage_yearly_events.004 = {
-    hidden = yes
-    trigger = {
-        has_trait = lifestyle_blood_knight
-    }
-    immediate = {
-
-        # Base Ancient XP gain for Blood Knights
-        if = {
-            limit = { NOT = { has_trait = lifestyle_blood_mage } }
-            send_interface_toast = {
-                title = bm_yearly_ancient_toast
-                left_icon = root
-                add_blood_knight_xp = {
-                    TRACK = ancient
-                    XP = 1
-                }
-            }
-        }
-
-        # Ambient lifeforce generation (approx 1 in 3 chance per year)
-        random = {
-            chance = 33
-            send_interface_toast = {
-                title = bm_blood_knight_ambient_lifeforce_toast
-                left_icon = root
-                add_character_modifier = { modifier = lifeforce_modifier_minor }
-            }
-        }
-
-        # Ancient attunement check
-        if = {
-            limit = {
-                has_character_modifier = ancient_attuned
-                NOT = { has_trait = lifestyle_blood_mage }
-            }
-            send_interface_toast = {
-                title = bm_yearly_attunement_ancient_toast
-                left_icon = root
-                if = {
-                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_blood_knight_xp = {
-                        TRACK = ancient
-                        XP = 2
-                    }
-                }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = ancient
-                        XP = 1
-                    }
-                }
-            }
-        }
-
-        # Benediction attunement check
-        if = {
-            limit = {
-                has_character_modifier = benediction_attuned
-                NOT = { has_trait = lifestyle_blood_mage }
-            }
-            send_interface_toast = {
-                title = bm_yearly_attunement_benediction_toast
-                left_icon = root
-                if = {
-                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_blood_knight_xp = {
-                        TRACK = benediction
-                        XP = 2
-                    }
-                }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = benediction
-                        XP = 1
-                    }
-                }
-            }
-        }
-
-        # Vanguard attunement check
-        if = {
-            limit = { has_character_modifier = vanguard_attuned }
-            send_interface_toast = {
-                title = bm_yearly_attunement_vanguard_toast
-                left_icon = root
-                if = {
-                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_blood_knight_xp = {
-                        TRACK = vanguard
-                        XP = 2
-                    }
-                }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = vanguard
-                        XP = 1
-                    }
-                }
-            }
-        }
-
-        # Slaughter attunement check
-        if = {
-            limit = { has_character_modifier = slaughter_attuned }
-            send_interface_toast = {
-                title = bm_yearly_attunement_slaughter_toast
-                left_icon = root
-                if = {
-                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_blood_knight_xp = {
-                        TRACK = slaughter
-                        XP = 2
-                    }
-                }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = slaughter
-                        XP = 1
-                    }
-                }
-            }
-        }
-
-        # Enlightenment attunement check
-        if = {
-            limit = {
-                has_character_modifier = enlightenment_attuned
-                NOT = { has_trait = lifestyle_blood_mage }
-            }
-            send_interface_toast = {
-                title = bm_yearly_attunement_enlightenment_toast
-                left_icon = root
-                if = {
-                    limit = { bm_has_superior_stave_trigger = { STAVE = hulinhjalmur } }
-                    add_blood_knight_xp = {
-                        TRACK = enlightenment
-                        XP = 2
-                    }
-                }
-                else = {
-                    add_blood_knight_xp = {
-                        TRACK = enlightenment
-                        XP = 1
-                    }
-                }
-            }
-        }
-    }
-}
-
-# Quarterly event - Add flat Lifestyle XP from Blood Power tracks (+15 XP/quarter per 10 track XP = +5 XP/month)
-blood_mage_yearly_events.005 = {
-    hidden = yes
-    trigger = {
-        has_trait = lifestyle_blood_power
-        bm_has_blood_power_xp_trigger = { VALUE = 10 }
-    }
-    immediate = {
-        # Presence -> Diplomacy Lifestyle XP
-        if = {
-            limit = { bm_blood_power_quarterly_presence_lifestyle_xp_value > 0 }
-            add_diplomacy_lifestyle_xp = bm_blood_power_quarterly_presence_lifestyle_xp_value
-        }
-
-        # Fury -> Martial Lifestyle XP
-        if = {
-            limit = { bm_blood_power_quarterly_fury_lifestyle_xp_value > 0 }
-            add_martial_lifestyle_xp = bm_blood_power_quarterly_fury_lifestyle_xp_value
-        }
-
-        # Prosperity -> Stewardship Lifestyle XP
-        if = {
-            limit = { bm_blood_power_quarterly_prosperity_lifestyle_xp_value > 0 }
-            add_stewardship_lifestyle_xp = bm_blood_power_quarterly_prosperity_lifestyle_xp_value
-        }
-
-        # Shadows -> Intrigue Lifestyle XP
-        if = {
-            limit = { bm_blood_power_quarterly_shadows_lifestyle_xp_value > 0 }
-            add_intrigue_lifestyle_xp = bm_blood_power_quarterly_shadows_lifestyle_xp_value
-        }
-
-        # Mastery -> Learning Lifestyle XP
-        if = {
-            limit = { bm_blood_power_quarterly_mastery_lifestyle_xp_value > 0 }
-            add_learning_lifestyle_xp = bm_blood_power_quarterly_mastery_lifestyle_xp_value
-        }
-
-        # Dynasty -> Currently Active Lifestyle Focus XP (fallback: random core lifestyle)
-        if = {
-            limit = { bm_blood_power_quarterly_dynasty_lifestyle_xp_value > 0 }
-            if = {
-                limit = { has_lifestyle = diplomacy_lifestyle }
-                add_diplomacy_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = martial_lifestyle }
-                add_martial_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = stewardship_lifestyle }
-                add_stewardship_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = intrigue_lifestyle }
-                add_intrigue_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = learning_lifestyle }
-                add_learning_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = wanderer_lifestyle }
-                add_wanderer_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value
-            }
-            else = {
-                random_list = {
-                    10 = { add_diplomacy_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value }
-                    10 = { add_martial_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value }
-                    10 = { add_stewardship_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value }
-                    10 = { add_intrigue_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value }
-                    10 = { add_learning_lifestyle_xp = bm_blood_power_quarterly_dynasty_lifestyle_xp_value }
-                }
-            }
-        }
-    }
-}
-
-# Quarterly event - Add flat Lifestyle XP from Channel Skill modifiers (+30 XP/quarter = +10 XP/month; +15 XP/quarter = +5 XP/month for focus)
-blood_mage_yearly_events.006 = {
-    type = character_event
-    hidden = yes
-
-    trigger = {
-        OR = {
-            has_character_modifier = diplomacy_lifeforce_modifier
-            has_character_modifier = martial_lifeforce_modifier
-            has_character_modifier = stewardship_lifeforce_modifier
-            has_character_modifier = intrigue_lifeforce_modifier
-            has_character_modifier = learning_lifeforce_modifier
-            has_character_modifier = prowess_lifeforce_modifier
-            has_character_modifier = exp_lifeforce_modifier
-        }
-    }
-
-    immediate = {
-        if = {
-            limit = { has_character_modifier = diplomacy_lifeforce_modifier }
-            add_diplomacy_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = martial_lifeforce_modifier }
-            add_martial_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = stewardship_lifeforce_modifier }
-            add_stewardship_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = intrigue_lifeforce_modifier }
-            add_intrigue_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = learning_lifeforce_modifier }
-            add_learning_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = prowess_lifeforce_modifier }
-            add_martial_lifestyle_xp = bm_channel_skill_quarterly_lifestyle_xp_value
-        }
-        if = {
-            limit = { has_character_modifier = exp_lifeforce_modifier }
-            if = {
-                limit = { has_lifestyle = diplomacy_lifestyle }
-                add_diplomacy_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = martial_lifestyle }
-                add_martial_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = stewardship_lifestyle }
-                add_stewardship_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = intrigue_lifestyle }
-                add_intrigue_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = learning_lifestyle }
-                add_learning_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else_if = {
-                limit = { has_lifestyle = wanderer_lifestyle }
-                add_wanderer_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value
-            }
-            else = {
-                random_list = {
-                    10 = { add_diplomacy_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value }
-                    10 = { add_martial_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value }
-                    10 = { add_stewardship_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value }
-                    10 = { add_intrigue_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value }
-                    10 = { add_learning_lifestyle_xp = bm_channel_exp_quarterly_lifestyle_xp_value }
                 }
             }
         }

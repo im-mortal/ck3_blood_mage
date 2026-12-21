@@ -1,7 +1,7 @@
 ﻿l_english:
   # Men at arms
   holy_order_knights_of_the_blood_chalice: "Knights of the Blood Chalice"
-  holy_order_custodians_of_the_vital_essence: "Custodians of the Vital Essence"
+  holy_order_custodians_of_the_vital_essence: "Custodians of the Blood"
   holy_order_blood_covenant: "Blood Covenant"
   holy_order_blood_disciples: "Blood Disciples"
   holy_order_blood_tide: "Blood Tide"
@@ -10,12 +10,12 @@
 
   # Religion family
   rf_blodtru: "Blóðtrú"
-  rf_blodtru_desc: "Faiths that seek mastery over the vital essence carried in blood."
+  rf_blodtru_desc: "Faiths that seek mastery over Lifeforce carried in blood."
   rf_blodtru_opinion: "[GetReligionFamily('rf_blodtru').GetName] Opinion"
 
   # Core Terms - Religion
   blodtru_religion: "Blóðtrú"
-  blodtru_religion_adj: "Blóðtrúar"
+  blodtru_religion_adj: "Blóðtrú"
   blodtru_religion_adherent: "Blóðtrúist"
   blodtru_religion_adherent_plural: "Blóðtrúists"
   blodtru_religion_desc: "Blóðtrú perceives the primal life force that flows through all beings not as divine, but as the ultimate currency of power. Through forbidden blood rituals and calculated sacrifice, adherents extract, manipulate, and harness this essence to transcend mortality's limitations. Unlike conventional faiths that worship deities, followers of Blóðtrú view themselves as would-be masters of existence's fundamental substrate."
@@ -24,7 +24,7 @@
   bm_blodtru_identity_doctrine_desc: "$blodtru_religion_desc$"
   # Core Terms - Faith
   blodtru_faith: "Blóðtrú"
-  blodtru_faith_adj: "Blóðtrúar"
+  blodtru_faith_adj: "Blóðtrú"
   blodtru_faith_adherent: "Blóðtrúist"
   blodtru_faith_adherent_plural: "Blóðtrúists"
   blodtru_faith_desc: "$blodtru_religion_desc$"
@@ -71,10 +71,20 @@
   blodtru_faith_unreformed_adherent_plural: "Blóðtrú Unreformed"
   blodtru_faith_unreformed_desc: "$blodtru_faith_desc$"
 
-  blodtru_faith_old: "$blodtru_faith$"
-  blodtru_faith_old_adj: "$blodtru_faith_adj$"
-  blodtru_faith_old_adherent: "$blodtru_faith_adherent$"
-  blodtru_faith_old_adherent_plural: "$blodtru_faith_adherent_plural$"
+  blodtru_faith_old: "Old Blóðtrú"
+  blodtru_faith_old_adj: "Old Blóðtrú"
+  blodtru_faith_old_adherent: "Old Blóðtrúist"
+  blodtru_faith_old_adherent_plural: "Old Blóðtrúists"
+
+  # Rites: Old Blóðtrú (Ancestral Variant)
+  old_blodtru_faith: "Old Blóðtrú"
+  old_blodtru_faith_adj: "Old Blóðtrú"
+  old_blodtru_faith_adherent: "Old Blóðtrúist"
+  old_blodtru_faith_adherent_plural: "Old Blóðtrúists"
+  old_blodtru_faith_desc: "The old, unreformed practice of Blóðtrú before priests wrote down the rites. Practitioners rely on raw blood sacrifice, ancestral veneration, and the untamed power of blood."
+  old_blodtru_faith_rite: "Primal Blóðtrú Rites"
+  old_blodtru_faith_rite_desc: "The ancient, uncodified rites of primal blood communion."
+
 
   blodtru_faith_christian_old: "$blodtru_faith_christian$"
   blodtru_faith_christian_old_adj: "$blodtru_faith_christian_adj$"
@@ -187,7 +197,7 @@
   blodtru_water_god_herhim: "Her"
 
   # Example Deities/Figures
-  blodtru_good_god_lifeforce: "The Vitality Siphon"
+  blodtru_good_god_lifeforce: "The Blood Siphon"
   blodtru_good_god_blood: "The Blood Tide"
   blodtru_devil_name: "The Coagulating Abyss"
   blodtru_devil_name_possessive: "The Coagulating Abyss's"

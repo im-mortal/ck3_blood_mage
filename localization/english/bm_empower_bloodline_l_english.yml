@@ -1,0 +1,105 @@
+﻿l_english:
+  # Standalone Decision: Empower Dynasty Bloodline
+  bm_empower_bloodline_decision: "Empower Dynasty Bloodline"
+  bm_empower_bloodline_decision_desc: "Perform ancient blood covenants to empower the blood of your house."
+  bm_empower_bloodline_decision_tooltip: "Select a House Covenant to upgrade"
+  BM_EMPOWER_BLOODLINE_DECISION_NEXT_STEP_BUTTON: "Empower Bloodline"
+  bm_empower_bloodline_decision_confirm: "$BM_EMPOWER_BLOODLINE_DECISION_NEXT_STEP_BUTTON$"
+  bm_empower_bloodline_decision_effect: "You weave vital blood magic into your house's lineage."
+  bm_empower_bloodline_interaction: "$bm_empower_bloodline_decision$"
+  bm_empower_bloodline_interaction_desc: "Upgrade a Blood Covenant for [house|E] [actor.GetHouse.GetNameNoTooltip]"
+  bm_empower_bloodline_cooldown_tt: "You already empowered your bloodline within the last year"
+  NOT_bm_empower_bloodline_cooldown_tt: "You already empowered your bloodline within the last year"
+
+  # Dynamic Button Labels
+  bm_covenant_radiance_button: "[GetPlayer.Custom('BM_COVENANT_RADIANCE_BUTTON_LABEL')]"
+  bm_covenant_radiance_label_minor: "Covenant of Radiance (Minor)"
+  bm_covenant_radiance_label_major: "Covenant of Radiance (Major)"
+  bm_covenant_radiance_label_superior: "Covenant of Radiance (Superior)"
+
+  bm_covenant_fury_button: "[GetPlayer.Custom('BM_COVENANT_FURY_BUTTON_LABEL')]"
+  bm_covenant_fury_label_minor: "Covenant of Fury (Minor)"
+  bm_covenant_fury_label_major: "Covenant of Fury (Major)"
+  bm_covenant_fury_label_superior: "Covenant of Fury (Superior)"
+
+  bm_covenant_fortune_button: "[GetPlayer.Custom('BM_COVENANT_FORTUNE_BUTTON_LABEL')]"
+  bm_covenant_fortune_label_minor: "Covenant of Fortune (Minor)"
+  bm_covenant_fortune_label_major: "Covenant of Fortune (Major)"
+  bm_covenant_fortune_label_superior: "Covenant of Fortune (Superior)"
+
+  bm_covenant_cunning_button: "[GetPlayer.Custom('BM_COVENANT_CUNNING_BUTTON_LABEL')]"
+  bm_covenant_cunning_label_minor: "Covenant of Cunning (Minor)"
+  bm_covenant_cunning_label_major: "Covenant of Cunning (Major)"
+  bm_covenant_cunning_label_superior: "Covenant of Cunning (Superior)"
+
+  bm_covenant_wisdom_button: "[GetPlayer.Custom('BM_COVENANT_WISDOM_BUTTON_LABEL')]"
+  bm_covenant_wisdom_label_minor: "Covenant of Wisdom (Minor)"
+  bm_covenant_wisdom_label_major: "Covenant of Wisdom (Major)"
+  bm_covenant_wisdom_label_superior: "Covenant of Wisdom (Superior)"
+
+  bm_covenant_ancient_button: "[GetPlayer.Custom('BM_COVENANT_ANCIENT_BUTTON_LABEL')]"
+  bm_covenant_ancient_label_minor: "Covenant of the Ancient (Minor)"
+  bm_covenant_ancient_label_major: "Covenant of the Ancient (Major)"
+  bm_covenant_ancient_label_superior: "Covenant of the Ancient (Superior)"
+
+  # Covenant Options & Tooltips
+  bm_covenant_radiance: "Covenant of Radiance"
+  bm_covenant_radiance_tooltip: "Permanent house covenant boosting Diplomacy, opinion, personal schemes, and legitimacy."
+
+  bm_covenant_fury: "Covenant of Fury"
+  bm_covenant_fury_tooltip: "Permanent house covenant boosting Martial, Prowess, knights, and army strength."
+
+  bm_covenant_fortune: "Covenant of Fortune"
+  bm_covenant_fortune_tooltip: "Permanent house covenant boosting Stewardship, income, construction, and prosperity."
+
+  bm_covenant_cunning: "Covenant of Cunning"
+  bm_covenant_cunning_tooltip: "Permanent house covenant boosting Intrigue and hostile scheme power and defense."
+
+  bm_covenant_wisdom: "Covenant of Wisdom"
+  bm_covenant_wisdom_tooltip: "Permanent house covenant boosting Learning, lifestyle XP, stress control, and piety."
+
+  bm_covenant_ancient: "Covenant of the Ancient"
+  bm_covenant_ancient_tooltip: "Permanent house covenant boosting health, longevity, fertility, and congenital inheritance."
+
+  bm_covenant_acolyte: "Covenant of Initiation"
+  bm_covenant_acolyte_button: "Covenant of Initiation"
+  bm_covenant_acolyte_tooltip: "Permanent house covenant granting Piety and unlocking a decision for house members to become Blood Mage Acolytes."
+
+  # Toasts
+  bm_empower_bloodline_tier_1_toast: "@bm_ancient_discipline_icon! Covenant Minor (Tier I)"
+  bm_empower_bloodline_tier_2_toast: "@bm_ancient_discipline_icon! Covenant Major (Tier II)"
+  bm_empower_bloodline_tier_3_toast: "@bm_ancient_discipline_icon! Covenant Superior (Tier III)"
+  bm_empower_bloodline_acolyte_toast: "@bm_ancient_discipline_icon! Covenant of Initiation"
+
+  bm_covenant_acolyte_decision: "@bm_ancient_discipline_icon! House Covenant: Become Acolyte"
+  bm_covenant_acolyte_decision_desc: "Your house has bound itself to the Covenant of Initiation. Spend Piety to awaken as a Blood Mage Acolyte."
+  bm_covenant_acolyte_decision_tooltip: "Become a Blood Mage Acolyte through your house's Covenant of Initiation"
+  bm_covenant_acolyte_decision_confirm: "Become Acolyte"
+
+  # Tooltips on completion
+  bm_covenant_radiance_tier_1_tt: "Your house has woven the Minor Covenant of Radiance (Tier I)."
+  bm_covenant_radiance_tier_2_tt: "Your house has elevated the Major Covenant of Radiance (Tier II)."
+  bm_covenant_radiance_tier_3_tt: "Your house has perfected the Superior Covenant of Radiance (Tier III)!"
+
+  bm_covenant_fury_tier_1_tt: "Your house has woven the Minor Covenant of Fury (Tier I)."
+  bm_covenant_fury_tier_2_tt: "Your house has elevated the Major Covenant of Fury (Tier II)."
+  bm_covenant_fury_tier_3_tt: "Your house has perfected the Superior Covenant of Fury (Tier III)!"
+
+  bm_covenant_fortune_tier_1_tt: "Your house has woven the Minor Covenant of Fortune (Tier I)."
+  bm_covenant_fortune_tier_2_tt: "Your house has elevated the Major Covenant of Fortune (Tier II)."
+  bm_covenant_fortune_tier_3_tt: "Your house has perfected the Superior Covenant of Fortune (Tier III)!"
+
+  bm_covenant_cunning_tier_1_tt: "Your house has woven the Minor Covenant of Cunning (Tier I)."
+  bm_covenant_cunning_tier_2_tt: "Your house has elevated the Major Covenant of Cunning (Tier II)."
+  bm_covenant_cunning_tier_3_tt: "Your house has perfected the Superior Covenant of Cunning (Tier III)!"
+
+  bm_covenant_wisdom_tier_1_tt: "Your house has woven the Minor Covenant of Wisdom (Tier I)."
+  bm_covenant_wisdom_tier_2_tt: "Your house has elevated the Major Covenant of Wisdom (Tier II)."
+  bm_covenant_wisdom_tier_3_tt: "Your house has perfected the Superior Covenant of Wisdom (Tier III)!"
+
+  bm_covenant_ancient_tier_1_tt: "Your house has woven the Minor Covenant of the Ancient (Tier I)."
+  bm_covenant_ancient_tier_2_tt: "Your house has elevated the Major Covenant of the Ancient (Tier II)."
+  bm_covenant_ancient_tier_3_tt: "Your house has perfected the Superior Covenant of the Ancient (Tier III)!"
+
+  # Yearly fortune XP
+  blood_mage_yearly_events.002.success: "@bm_ancient_discipline_icon! House Covenant XP Gained"

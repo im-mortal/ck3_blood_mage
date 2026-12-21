@@ -5,6 +5,9 @@ bm_heal_old_age.0001 = {
 	title = bm_heal_old_age.0001.title
 	desc = bm_heal_old_age.0001.desc
 	theme = physical_health
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -65,7 +68,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -74,12 +77,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -92,7 +94,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -150,7 +151,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -159,12 +160,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -177,7 +177,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -236,7 +235,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -245,12 +244,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -263,7 +261,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -321,7 +318,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -330,12 +327,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -348,7 +344,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -407,7 +402,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -416,12 +411,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -434,7 +428,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -492,7 +485,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -501,12 +494,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -519,7 +511,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -578,7 +569,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -587,12 +578,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -605,7 +595,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -663,7 +652,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -672,12 +661,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -690,7 +678,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -749,7 +736,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -758,12 +745,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -776,7 +762,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_minor_cost_effect = yes
 				bm_heal_minor_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {
@@ -834,7 +819,7 @@ bm_heal_old_age.0001 = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_cure_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -843,12 +828,11 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		else = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = bm_event_toast_effect_good
 				title = bm_heal_old_age_toast_treatment_title
 				left_icon = root
 				right_icon = scope:recipient
@@ -861,7 +845,6 @@ bm_heal_old_age.0001 = {
 				}
 				bm_heal_old_age_major_cost_effect = yes
 				bm_heal_major_opinion_effect = yes
-				hidden_effect = { bm_recount_lifeforce_stacks_effect = yes }
 			}
 		}
 		ai_chance = {

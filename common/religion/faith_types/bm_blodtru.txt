@@ -3,7 +3,7 @@
 	faith_details = {
 		religion = blodtru_religion
 		color = { 0.0 0.0 0.0 }
-		icon = blodtru_faith
+		icon = blodtru_faith_reformed
 		reformed_icon = blodtru_faith_reformed
 		graphical_faith = "pagan_gfx"
 	}
@@ -79,6 +79,5 @@
 	}
 
 	doctrines = {
-		unreformed_faith_doctrine
 	}
 }

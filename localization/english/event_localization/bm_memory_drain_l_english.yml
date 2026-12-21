@@ -1,0 +1,67 @@
+﻿l_english:
+  bm_memory_drain.0001.title: "Drain Memory"
+  bm_memory_drain.0001.desc: "Chained inside the circle, [recipient.GetShortUINameNoTooltip] carries a lifetime of habits in [recipient.GetHerHis] blood: sword-work, marches, and quiet craft.\n\nI don't even have to kill [recipient.GetHerHim] to take them, though every stolen skill sits heavier on my head than the last."
+
+  bm_memory_drain.0001.lifestyle: "Drain Lifestyle & Craft"
+  bm_memory_drain.0001.commander: "Drain Commander Tactics"
+  bm_memory_drain.0001.fame: "Drain Martial Fame"
+  bm_memory_drain.0001.agot: "Drain AGOT Memory"
+  bm_memory_drain.0001.lotr: "Drain LotR Memory"
+  bm_memory_drain.0001.ek2: "Drain EK2 Memory"
+  bm_memory_drain.0001.commander_plus: "Drain Commander+ Tactics"
+
+  bm_memory_drain.0002.title: "Drain Memory: Lifestyle & Craft"
+  bm_memory_drain.0002.desc: "Years in the sparring yard, over herbs, verses, or wild trails all leave their mark in [recipient.GetShortUINamePossessiveNoTooltip] blood. Which craft shall I take?"
+
+  bm_memory_drain.0003.title: "Drain Memory: Commander Tactics"
+  bm_memory_drain.0003.desc: "Marches endured, flanks broken, and hard ground held all sit fresh in [recipient.GetShortUINamePossessiveNoTooltip] memory. Which command habit shall I take?"
+
+  bm_memory_drain.0004.title: "Drain Memory: Martial Fame"
+  bm_memory_drain.0004.desc: "Hard-won martial renown runs hot in [recipient.GetShortUINamePossessiveNoTooltip] blood. Which distinction shall I claim?"
+
+  bm_memory_drain.back: "Back"
+
+  bm_memory_drain.success: "@bm_ancient_discipline_icon! Memory Drained"
+  bm_memory_drain.fail: "@bm_ancient_discipline_icon! Memory Drain Failed"
+  bm_memory_drain.crit_fail: "@bm_ancient_discipline_icon! Memory Drain Critically Failed"
+
+  bm_can_drain_memory_from_target_trigger_tt: "[CHARACTER.GetShortUINameNoTooltip] has drainable lifestyle, commander, or martial fame traits"
+  NOT_bm_can_drain_memory_from_target_trigger_tt: "[CHARACTER.GetShortUINameNoTooltip] does #bold not#! have any drainable lifestyle, commander, or martial fame traits"
+
+  # Lifestyle & Craft traits
+  bm_memory_drain.trait.lifestyle_blademaster: "Drain Blademaster"
+  bm_memory_drain.trait.lifestyle_hunter: "Drain Hunter"
+  bm_memory_drain.trait.lifestyle_poet: "Drain Poet"
+  bm_memory_drain.trait.lifestyle_gardener: "Drain Gardener"
+  bm_memory_drain.trait.lifestyle_herbalist: "Drain Herbalist"
+  bm_memory_drain.trait.lifestyle_physician: "Drain Physician"
+  bm_memory_drain.trait.lifestyle_mystic: "Drain Mystic"
+  bm_memory_drain.trait.lifestyle_reveler: "Drain Reveler"
+  bm_memory_drain.trait.lifestyle_traveler: "Drain Traveler"
+  bm_memory_drain.trait.tourney_participant: "Drain Hastiluder"
+
+  # Commander traits
+  bm_memory_drain.trait.logistician: "Drain Logistician"
+  bm_memory_drain.trait.military_engineer: "Drain Military Engineer"
+  bm_memory_drain.trait.aggressive_attacker: "Drain Aggressive Attacker"
+  bm_memory_drain.trait.unyielding_defender: "Drain Unyielding Defender"
+  bm_memory_drain.trait.forder: "Drain Forder"
+  bm_memory_drain.trait.flexible_leader: "Drain Flexible Leader"
+  bm_memory_drain.trait.desert_warrior: "Drain Desert Warrior"
+  bm_memory_drain.trait.jungle_stalker: "Drain Jungle Stalker"
+  bm_memory_drain.trait.reaver: "Drain Reaver"
+  bm_memory_drain.trait.reckless: "Drain Reckless"
+  bm_memory_drain.trait.holy_warrior: "Drain Holy Warrior"
+  bm_memory_drain.trait.open_terrain_expert: "Drain Open Terrain Expert"
+  bm_memory_drain.trait.rough_terrain_expert: "Drain Rough Terrain Expert"
+  bm_memory_drain.trait.forest_fighter: "Drain Forest Fighter"
+  bm_memory_drain.trait.cautious_leader: "Drain Cautious Leader"
+  bm_memory_drain.trait.organizer: "Drain Organizer"
+  bm_memory_drain.trait.winter_soldier: "Drain Winter Soldier"
+
+  # Martial Fame traits
+  bm_memory_drain.trait.berserker: "Drain Berserker"
+  bm_memory_drain.trait.viking: "Drain Raider"
+  bm_memory_drain.trait.shieldmaiden: "Drain Shieldmaiden"
+  bm_memory_drain.trait.athletic: "Drain Athletic"
+  bm_memory_drain.trait.varangian: "Drain Varangian"

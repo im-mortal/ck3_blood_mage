@@ -5,6 +5,9 @@ bm_heal_ailment.0001 = {
 	title = bm_heal_ailment.0001.title
 	desc = bm_heal_ailment.0001.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -157,10 +160,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.wounded_2
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = wounded_2 }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -180,14 +180,37 @@ bm_heal_ailment.0001 = {
 		}
 	}
 
+	# Wounded 2 -> Wounded 1 (Minor Lifeforce)
+	option = {
+		name = bm_heal_ailment.0001.wounded_2_reduce
+		trigger = {
+			scope:recipient = { has_trait = wounded_2 }
+			has_character_modifier = lifeforce_modifier_minor
+			piety >= cure_illness_cost_minor
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = wounded_2 }
+		}
+		scope:recipient = {
+			remove_trait = wounded_2
+			add_trait = wounded_1
+		}
+		bm_heal_minor_cost_and_xp_effect = yes
+		bm_heal_minor_opinion_effect = yes
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
 	# Incapable
 	option = {
 		name = bm_heal_ailment.0001.incapable
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = incapable }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -211,10 +234,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.pneumonic
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = pneumonic }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -238,10 +258,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.early_great_pox
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = early_great_pox }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -265,10 +282,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.maimed
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = maimed }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -292,10 +306,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.consumption
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = consumption }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -319,10 +330,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.typhus
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = typhus }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -346,10 +354,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.measles
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = measles }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -373,10 +378,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.blind
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = blind }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -400,10 +402,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.one_eyed
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = one_eyed }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -427,10 +426,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.weak
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = weak }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -454,10 +450,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.lunatic_1
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = lunatic_1 }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -481,10 +474,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.possessed_1
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = possessed_1 }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -508,10 +498,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.dull
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = dull }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -535,10 +522,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.depressed_1
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_tier_2_or_higher_trigger = yes
 			scope:recipient = { has_trait = depressed_1 }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= cure_illness_cost_major
@@ -558,19 +542,88 @@ bm_heal_ailment.0001 = {
 		}
 	}
 
-	# --- DEADLY / BENEDICTION AILMENTS ---
+	# Lunatic (Genetic)
+	option = {
+		name = bm_heal_ailment.0001.lunatic_genetic
+		trigger = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			scope:recipient = { has_trait = lunatic_genetic }
+			has_character_modifier = lifeforce_modifier_major
+			piety >= cure_illness_cost_major
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = lunatic_genetic }
+		}
+		scope:recipient = { remove_trait = lunatic_genetic }
+		bm_heal_major_cost_and_xp_effect = yes
+		bm_heal_major_opinion_effect = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Possessed (Genetic)
+	option = {
+		name = bm_heal_ailment.0001.possessed_genetic
+		trigger = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			scope:recipient = { has_trait = possessed_genetic }
+			has_character_modifier = lifeforce_modifier_major
+			piety >= cure_illness_cost_major
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = possessed_genetic }
+		}
+		scope:recipient = { remove_trait = possessed_genetic }
+		bm_heal_major_cost_and_xp_effect = yes
+		bm_heal_major_opinion_effect = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Depressed (Genetic)
+	option = {
+		name = bm_heal_ailment.0001.depressed_genetic
+		trigger = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			scope:recipient = { has_trait = depressed_genetic }
+			has_character_modifier = lifeforce_modifier_major
+			piety >= cure_illness_cost_major
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = depressed_genetic }
+		}
+		scope:recipient = { remove_trait = depressed_genetic }
+		bm_heal_major_cost_and_xp_effect = yes
+		bm_heal_major_opinion_effect = yes
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# --- DEADLY / RADIANCE AILMENTS ---
 
 	# Wounded 3
 	option = {
 		name = bm_heal_ailment.0001.wounded_3
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = wounded_3 }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = wounded_3 }
@@ -587,17 +640,41 @@ bm_heal_ailment.0001 = {
 		}
 	}
 
+	# Wounded 3 -> Wounded 2 (Major Lifeforce)
+	option = {
+		name = bm_heal_ailment.0001.wounded_3_reduce
+		trigger = {
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			scope:recipient = { has_trait = wounded_3 }
+			has_character_modifier = lifeforce_modifier_major
+			piety >= cure_illness_cost_major
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = wounded_3 }
+		}
+		scope:recipient = {
+			remove_trait = wounded_3
+			add_trait = wounded_2
+		}
+		bm_heal_major_cost_and_xp_effect = yes
+		bm_heal_major_opinion_effect = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
 	# Sickly
 	option = {
 		name = bm_heal_ailment.0001.sickly
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = sickly }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = sickly }
@@ -618,13 +695,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.great_pox
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = great_pox }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = great_pox }
@@ -645,13 +719,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.cancer
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = cancer }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = cancer }
@@ -672,13 +743,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.bubonic_plague
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = bubonic_plague }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = bubonic_plague }
@@ -699,13 +767,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.smallpox
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = smallpox }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = smallpox }
@@ -726,13 +791,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.leper
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = leper }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = leper }
@@ -753,13 +815,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.impotent
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = impotent }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = impotent }
@@ -780,13 +839,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.dysentery
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = dysentery }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = dysentery }
@@ -807,13 +863,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.ergotism
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = ergotism }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = ergotism }
@@ -834,13 +887,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.disfigured
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = disfigured }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = disfigured }
@@ -861,13 +911,10 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.one_legged
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { has_trait = one_legged }
 			has_character_modifier = lifeforce_modifier_superior
-			piety >= cure_illness_cost_benediction
+			piety >= cure_illness_cost_radiance
 		}
 		show_as_unavailable = {
 			scope:recipient = { has_trait = one_legged }
@@ -884,14 +931,131 @@ bm_heal_ailment.0001 = {
 		}
 	}
 
+	# Eunuch
+	option = {
+		name = bm_heal_ailment.0001.eunuch_1
+		trigger = {
+			is_blood_mage_archmage_trigger = yes
+			scope:recipient = { has_trait = eunuch_1 }
+			has_character_modifier = lifeforce_modifier_superior
+			piety >= cure_illness_cost_radiance
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = eunuch_1 }
+		}
+		scope:recipient = { remove_trait = eunuch_1 }
+		bm_heal_deadly_cost_and_xp_effect = yes
+		bm_heal_deadly_opinion_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Beardless Eunuch
+	option = {
+		name = bm_heal_ailment.0001.beardless_eunuch
+		trigger = {
+			is_blood_mage_archmage_trigger = yes
+			scope:recipient = { has_trait = beardless_eunuch }
+			has_character_modifier = lifeforce_modifier_superior
+			piety >= cure_illness_cost_radiance
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = beardless_eunuch }
+		}
+		scope:recipient = { remove_trait = beardless_eunuch }
+		bm_heal_deadly_cost_and_xp_effect = yes
+		bm_heal_deadly_opinion_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Bleeder
+	option = {
+		name = bm_heal_ailment.0001.bleeder
+		trigger = {
+			is_blood_mage_archmage_trigger = yes
+			scope:recipient = { has_trait = bleeder }
+			has_character_modifier = lifeforce_modifier_superior
+			piety >= cure_illness_cost_radiance
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = bleeder }
+		}
+		scope:recipient = { remove_trait = bleeder }
+		bm_heal_deadly_cost_and_xp_effect = yes
+		bm_heal_deadly_opinion_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Inbred
+	option = {
+		name = bm_heal_ailment.0001.inbred
+		trigger = {
+			is_blood_mage_archmage_trigger = yes
+			scope:recipient = { has_trait = inbred }
+			has_character_modifier = lifeforce_modifier_superior
+			piety >= cure_illness_cost_radiance
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = inbred }
+		}
+		scope:recipient = { remove_trait = inbred }
+		bm_heal_deadly_cost_and_xp_effect = yes
+		bm_heal_deadly_opinion_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
+	# Infertile
+	option = {
+		name = bm_heal_ailment.0001.infertile
+		trigger = {
+			is_blood_mage_archmage_trigger = yes
+			scope:recipient = { has_trait = infertile }
+			has_character_modifier = lifeforce_modifier_superior
+			piety >= cure_illness_cost_radiance
+		}
+		show_as_unavailable = {
+			scope:recipient = { has_trait = infertile }
+		}
+		scope:recipient = { remove_trait = infertile }
+		bm_heal_deadly_cost_and_xp_effect = yes
+		bm_heal_deadly_opinion_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = {
+				factor = 2
+				scope:recipient = root
+			}
+		}
+	}
+
 	# --- Stress Coping Vices ---
 	option = {
 		name = bm_heal_ailment.0001.purge_coping
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_archmage_trigger = yes
 			scope:recipient = { bm_has_stress_coping_trait_trigger = yes }
 			has_character_modifier = lifeforce_modifier_major
 			piety >= 250
@@ -900,7 +1064,7 @@ bm_heal_ailment.0001 = {
 			scope:recipient = { bm_has_stress_coping_trait_trigger = yes }
 		}
 		send_interface_toast = {
-			type = event_toast_effect_good
+			type = bm_event_toast_effect_good
 			title = bm_purge_coping_traits_interaction.toast
 			left_icon = root
 			right_icon = scope:recipient
@@ -910,13 +1074,13 @@ bm_heal_ailment.0001 = {
 			if = {
 				limit = { scope:recipient = root }
 				add_shared_bm_bk_xp = {
-					TRACK = enlightenment
+					TRACK = wisdom
 					XP = 4
 				}
 			}
 			else = {
 				add_shared_bm_bk_xp = {
-					TRACK = benediction
+					TRACK = radiance
 					XP = 4
 				}
 			}
@@ -942,9 +1106,6 @@ bm_heal_ailment.0001 = {
 					}
 				}
 			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
-			}
 		}
 		ai_chance = {
 			base = 80
@@ -959,10 +1120,7 @@ bm_heal_ailment.0001 = {
 	option = {
 		name = bm_heal_ailment.0001.open_old_age
 		trigger = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_any_tier_trigger = yes
 			scope:recipient = { bm_has_old_age_ailment_trigger = yes }
 		}
 		show_as_unavailable = {

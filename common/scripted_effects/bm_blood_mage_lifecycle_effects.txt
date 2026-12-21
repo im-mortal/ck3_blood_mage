@@ -1,10 +1,7 @@
 ﻿bm_ensure_blood_mage_story_effect = {
 	if = {
 		limit = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_any_tier_trigger = yes
 			NOT = { any_owned_story = { story_type = bm_blood_mage_story } }
 		}
 		create_story = bm_blood_mage_story
@@ -12,119 +9,271 @@
 	if = {
 		limit = {
 			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
+				is_blood_mage_tier_2_or_higher_trigger = yes
+				bm_has_track_xp_any_tier_trigger = { TRACK = fury VALUE = 20 }
 			}
-			NOT = { has_trait = lifestyle_blood_power }
+			NOT = { has_character_modifier = ignores_gender_army_rules }
 		}
-		add_trait = lifestyle_blood_power
+		add_character_modifier = ignores_gender_army_rules
 	}
 }
 
-bm_become_blood_mage_effect = {
+bm_become_blood_acolyte_effect = {
 	if = {
 		limit = {
-			NOT = { has_trait = lifestyle_blood_mage }
-			NOT = { has_trait = lifestyle_blood_knight }
+			NOT = { is_blood_mage_any_tier_trigger = yes }
 		}
-		add_trait = lifestyle_blood_mage
-		if = {
-			limit = { NOT = { has_trait = lifestyle_blood_power } }
-			add_trait = lifestyle_blood_power
-		}
+		add_trait = lifestyle_bm_acolyte
 	}
 	bm_ensure_blood_mage_story_effect = yes
 	if = {
-		limit = { has_trait = lifestyle_blood_mage }
+		limit = { is_blood_mage_any_tier_trigger = yes }
 		add_character_flag = bm_blood_mage_prevalence_reviewed
+	}
+}
+
+bm_become_blood_mage_tier_2_effect = {
+	if = {
+		limit = { has_trait = lifestyle_bm_acolyte }
+		remove_trait = lifestyle_bm_acolyte
+	}
+	if = {
+		limit = { NOT = { has_trait = lifestyle_blood_mage } }
+		add_trait = lifestyle_blood_mage
+	}
+	bm_ensure_blood_mage_story_effect = yes
+	add_character_flag = bm_blood_mage_prevalence_reviewed
+}
+
+bm_become_blood_archmage_effect = {
+	if = {
+		limit = { has_trait = lifestyle_blood_mage }
+		remove_trait = lifestyle_blood_mage
+	}
+	if = {
+		limit = { has_trait = lifestyle_bm_acolyte }
+		remove_trait = lifestyle_bm_acolyte
+	}
+	if = {
+		limit = { NOT = { has_trait = lifestyle_bm_archmage } }
+		add_trait = lifestyle_bm_archmage
+	}
+	bm_ensure_blood_mage_story_effect = yes
+	add_character_flag = bm_blood_mage_prevalence_reviewed
+}
+
+bm_become_blood_mage_effect = {
+	bm_become_blood_acolyte_effect = yes
+}
+
+bm_elevate_tier_effect = {
+	if = {
+		limit = { has_trait = lifestyle_bm_acolyte }
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_elevate_blood_mage_tier_toast
+			left_icon = root
+			if = {
+				limit = { bm_elevation_overflow_lifeforce_stacks_value > 0 }
+				while = {
+					count = bm_elevation_overflow_lifeforce_stacks_value
+					add_character_modifier = lifeforce_modifier_minor
+				}
+			}
+			remove_trait = lifestyle_bm_acolyte
+			add_trait = lifestyle_blood_mage
+			hidden_effect = {
+				bm_ensure_blood_mage_story_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_trait = lifestyle_blood_mage }
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_elevate_blood_archmage_tier_toast
+			left_icon = root
+			if = {
+				limit = { bm_elevation_overflow_lifeforce_stacks_value > 0 }
+				while = {
+					count = bm_elevation_overflow_lifeforce_stacks_value
+					add_character_modifier = lifeforce_modifier_major
+				}
+			}
+			remove_trait = lifestyle_blood_mage
+			add_trait = lifestyle_bm_archmage
+			hidden_effect = {
+				bm_ensure_blood_mage_story_effect = yes
+			}
+		}
 	}
 }
 
 bm_apply_blood_mage_prevalence_retention_effect = {
 	if = {
 		limit = { has_game_rule = bm_prevalence_player_only }
+		remove_trait = lifestyle_bm_acolyte
 		remove_trait = lifestyle_blood_mage
+		remove_trait = lifestyle_bm_archmage
 	}
 	else_if = {
 		limit = { has_game_rule = bm_prevalence_one_in_10000 }
 		random = {
 			chance = 95
+			remove_trait = lifestyle_bm_acolyte
 			remove_trait = lifestyle_blood_mage
+			remove_trait = lifestyle_bm_archmage
 		}
 	}
 	else_if = {
 		limit = { has_game_rule = bm_prevalence_one_in_1000 }
 		random = {
 			chance = 50
+			remove_trait = lifestyle_bm_acolyte
 			remove_trait = lifestyle_blood_mage
+			remove_trait = lifestyle_bm_archmage
 		}
 	}
 	if = {
-		limit = { has_trait = lifestyle_blood_mage }
+		limit = { is_blood_mage_any_tier_trigger = yes }
 		add_character_flag = bm_blood_mage_prevalence_reviewed
 		bm_ensure_blood_mage_story_effect = yes
 	}
 	else = {
 		if = {
 			limit = {
-				NOT = { has_trait = lifestyle_blood_knight }
-				has_trait = lifestyle_blood_power
+				NOT = { has_trait = shieldmaiden }
+				has_character_modifier = ignores_gender_army_rules
 			}
-			remove_trait = lifestyle_blood_power
+			remove_character_modifier = ignores_gender_army_rules
 		}
 	}
 }
 
-bm_become_blood_knight_effect = {
+bm_roll_spontaneous_blood_mage_effect = {
+	if = {
+		limit = { has_game_rule = bm_prevalence_everyone }
+		bm_become_blood_acolyte_effect = yes
+	}
+	else_if = {
+		limit = { has_game_rule = bm_prevalence_one_in_10 }
+		random = {
+			chance = 10
+			bm_become_blood_acolyte_effect = yes
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = bm_prevalence_one_in_100 }
+		random = {
+			chance = 1
+			bm_become_blood_acolyte_effect = yes
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = bm_prevalence_default }
+		random_list = {
+			1 = {
+				bm_become_blood_acolyte_effect = yes
+			}
+			499 = { }
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = bm_prevalence_one_in_1000 }
+		random_list = {
+			1 = {
+				bm_become_blood_acolyte_effect = yes
+			}
+			999 = { }
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = bm_prevalence_one_in_10000 }
+		random_list = {
+			1 = {
+				bm_become_blood_acolyte_effect = yes
+			}
+			9999 = { }
+		}
+	}
+}
+
+bm_grant_inherited_blood_mage_at_birth_effect = {
 	if = {
 		limit = {
-			NOT = { has_trait = lifestyle_blood_knight }
-			NOT = { has_trait = lifestyle_blood_mage }
+			OR = {
+				scope:mother ?= { has_trait = lifestyle_bm_archmage }
+				scope:real_father ?= { has_trait = lifestyle_bm_archmage }
+			}
 		}
-		add_trait = lifestyle_blood_knight
-		if = {
-			limit = { NOT = { has_trait = lifestyle_blood_power } }
-			add_trait = lifestyle_blood_power
+		random_list = {
+			15 = {
+				bm_become_blood_mage_tier_2_effect = yes
+			}
+			85 = {
+				bm_become_blood_acolyte_effect = yes
+			}
 		}
 	}
-	bm_ensure_blood_mage_story_effect = yes
-	if = {
-		limit = { has_trait = lifestyle_blood_knight }
-		add_character_flag = bm_blood_knight_prevalence_reviewed
+	else = {
+		bm_become_blood_acolyte_effect = yes
 	}
 }
 
-bm_apply_blood_knight_prevalence_retention_effect = {
-	if = {
-		limit = { has_game_rule = bm_blood_knight_prevalence_player_only }
-		remove_trait = lifestyle_blood_knight
+bm_spawn_starting_archmages_count_effect = {
+	every_ruler = {
+		limit = {
+			is_ai = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			highest_held_title_tier <= tier_duchy
+			NOT = { has_trait = lifestyle_bm_archmage }
+			NOT = { bm_is_blood_golem_trigger = yes }
+		}
+		add_to_list = bm_starting_archmage_candidates
 	}
-	else_if = {
-		limit = { has_game_rule = bm_blood_knight_prevalence_one_in_10000 }
-		random = {
-			chance = 95
-			remove_trait = lifestyle_blood_knight
+	while = {
+		count = $COUNT$
+		limit = {
+			list_size:bm_starting_archmage_candidates > 0
+		}
+		random_in_list = {
+			list = bm_starting_archmage_candidates
+			remove_from_list = bm_starting_archmage_candidates
+			bm_become_blood_archmage_effect = yes
 		}
 	}
-	else_if = {
-		limit = { has_game_rule = bm_blood_knight_prevalence_one_in_1000 }
-		random = {
-			chance = 50
-			remove_trait = lifestyle_blood_knight
-		}
-	}
+}
+
+bm_initialize_starting_archmages_effect = {
 	if = {
-		limit = { has_trait = lifestyle_blood_knight }
-		add_character_flag = bm_blood_knight_prevalence_reviewed
-		bm_ensure_blood_mage_story_effect = yes
-	}
-	else = {
+		limit = {
+			NOT = { has_game_rule = bm_prevalence_player_only }
+			NOT = { has_game_rule = bm_starting_archmages_0 }
+		}
 		if = {
-			limit = {
-				NOT = { has_trait = lifestyle_blood_mage }
-				has_trait = lifestyle_blood_power
-			}
-			remove_trait = lifestyle_blood_power
+			limit = { has_game_rule = bm_starting_archmages_1 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 1 }
+		}
+		else_if = {
+			limit = { has_game_rule = bm_starting_archmages_5 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 5 }
+		}
+		else_if = {
+			limit = { has_game_rule = bm_starting_archmages_10 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 10 }
+		}
+		else_if = {
+			limit = { has_game_rule = bm_starting_archmages_25 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 25 }
+		}
+		else_if = {
+			limit = { has_game_rule = bm_starting_archmages_50 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 50 }
+		}
+		else_if = {
+			limit = { has_game_rule = bm_starting_archmages_100 }
+			bm_spawn_starting_archmages_count_effect = { COUNT = 100 }
 		}
 	}
 }

@@ -1,9 +1,10 @@
 ﻿bm_occult_mage_duel_interaction = {
-    category = interaction_category_bm_blood_magic
+    category = interaction_category_hostile
     icon = bm_occult_mage_duel_interaction
     auto_accept = yes
     desc = bm_occult_mage_duel_interaction_desc
     interface_priority = 185
+    common_interaction = yes
 
     cost = {
         piety = 150
@@ -13,17 +14,11 @@
 
     is_shown = {
         scope:actor = {
-            OR = {
-                has_trait = lifestyle_blood_mage
-                has_trait = lifestyle_blood_knight
-            }
+            is_blood_mage_any_tier_trigger = yes
         }
         scope:recipient = {
             NOT = { this = scope:actor }
-            OR = {
-                has_trait = lifestyle_blood_mage
-                has_trait = lifestyle_blood_knight
-            }
+            is_blood_mage_any_tier_trigger = yes
             trigger_if = {
                 limit = {
                     NOR = {
@@ -43,23 +38,17 @@
     }
 
     is_valid_showing_failures_only = {
-        custom_description = {
-            text = "bm_requires_minor_lifeforce"
-            scope:actor = {
-                has_character_modifier = lifeforce_modifier_minor
-            }
+        scope:actor = {
+            has_character_modifier = lifeforce_modifier_minor
         }
         scope:recipient = {
             is_alive = yes
-            custom_description = {
-                text = "character_is_not_imprisoned"
-                is_imprisoned = no
-            }
+            is_imprisoned = no
         }
     }
 
     on_accept = {
-        debug_log = "BloodMageInteraction: bm_occult_mage_duel | Actor: [actor.GetShortUINameNoTooltip] -> Recipient: [recipient.GetShortUINameNoTooltip]"
+        debug_log = "BloodMageInteraction: bm_occult_mage_duel | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')]) -> Recipient: [recipient.GetShortUINameNoTooltip] (ID:[recipient.GetID], [Select_CString(recipient.IsPlayer, 'Player', 'AI')]) | Rel: [actor.Custom2('RelationToMeShort', recipient)] | Tag: [actor.Custom2('bm_debug_relation_tags', recipient)] | Opinion: [actor.GetOpinionOf( recipient )]"
         scope:actor = {
             duel = {
                 skills = { learning prowess }
@@ -80,21 +69,15 @@
                         }
                     }
                     send_interface_toast = {
-                        type = event_toast_effect_good
+                        type = bm_event_toast_effect_good
                         title = bm_occult_mage_duel.critical_success_title
                         left_icon = scope:actor
                         right_icon = scope:recipient
 
                         blood_magic_used_minor = yes
                         add_character_modifier = { modifier = lifeforce_modifier_major }
-                        if = {
-                            limit = { has_trait = lifestyle_blood_mage }
-                            add_xp_bm_dynamic = { TRACK = hematurgy XP = 5 }
-                        }
-                        if = {
-                            limit = { has_trait = lifestyle_blood_knight }
-                            add_blood_knight_xp = { TRACK = slaughter XP = 5 }
-                        }
+                        add_xp_bm_dynamic = { TRACK = fury XP = 3 }
+                        add_xp_bm_dynamic = { TRACK = wisdom XP = 3 }
                         scope:recipient = {
                             add_character_modifier = {
                                 modifier = bm_blood_curse_modifier
@@ -117,9 +100,6 @@
                                 }
                             }
                         }
-                        hidden_effect = {
-                            bm_recount_lifeforce_stacks_effect = yes
-                        }
                     }
                 }
 
@@ -138,20 +118,14 @@
                         }
                     }
                     send_interface_toast = {
-                        type = event_toast_effect_good
+                        type = bm_event_toast_effect_good
                         title = bm_occult_mage_duel.success_title
                         left_icon = scope:actor
                         right_icon = scope:recipient
 
                         blood_magic_used_minor = yes
-                        if = {
-                            limit = { has_trait = lifestyle_blood_mage }
-                            add_xp_bm_dynamic = { TRACK = hematurgy XP = 3 }
-                        }
-                        if = {
-                            limit = { has_trait = lifestyle_blood_knight }
-                            add_blood_knight_xp = { TRACK = slaughter XP = 3 }
-                        }
+                        add_xp_bm_dynamic = { TRACK = fury XP = 2 }
+                        add_xp_bm_dynamic = { TRACK = wisdom XP = 2 }
                         scope:recipient = {
                             add_character_modifier = {
                                 modifier = lifeforce_modifier_negative_major
@@ -163,9 +137,6 @@
                                 modifier = lifedrained_me
                                 opinion = -35
                             }
-                        }
-                        hidden_effect = {
-                            bm_recount_lifeforce_stacks_effect = yes
                         }
                     }
                 }
@@ -185,19 +156,15 @@
                         }
                     }
                     send_interface_toast = {
-                        type = event_toast_effect_bad
+                        type = bm_event_toast_effect_bad
                         title = bm_occult_mage_duel.defeat_title
                         left_icon = scope:actor
                         right_icon = scope:recipient
 
                         blood_magic_used_minor = yes
-                        add_character_modifier = {
-                            modifier = lifeforce_modifier_negative_minor
-                            years = 1
-                        }
                         add_stress = 25
                         add_shared_bm_bk_xp = {
-                            TRACK = enlightenment
+                            TRACK = wisdom
                             XP = 1
                         }
                         scope:recipient = {
@@ -206,9 +173,6 @@
                                 modifier = lifedrained_me
                                 opinion = -25
                             }
-                        }
-                        hidden_effect = {
-                            bm_recount_lifeforce_stacks_effect = yes
                         }
                     }
                 }
@@ -225,7 +189,6 @@
     }
     ai_will_do = {
         base = 10
-        ai_willingness_to_use_hostile_magic = yes
         modifier = {
             has_relation_rival = scope:recipient
             add = 40
@@ -234,5 +197,7 @@
             has_relation_nemesis = scope:recipient
             add = 60
         }
+        # Evaluated last so factor = 0 protective vetoes cannot be overridden by rivalry
+        ai_willingness_to_use_hostile_magic = yes
     }
 }

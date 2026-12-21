@@ -50,6 +50,144 @@
 		}
 
 		set_variable = {
+			name = bm_lifeforce_radiant_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_radiant }
+			remove_character_modifier = lifeforce_modifier_radiant
+			change_variable = {
+				name = bm_lifeforce_radiant_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_radiant_stacks }
+					add = var:bm_lifeforce_radiant_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_radiant
+		}
+
+		set_variable = {
+			name = bm_lifeforce_fortunate_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_fortunate }
+			remove_character_modifier = lifeforce_modifier_fortunate
+			change_variable = {
+				name = bm_lifeforce_fortunate_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_fortunate_stacks }
+					add = var:bm_lifeforce_fortunate_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_fortunate
+		}
+
+		set_variable = {
+			name = bm_lifeforce_cunning_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_cunning }
+			remove_character_modifier = lifeforce_modifier_cunning
+			change_variable = {
+				name = bm_lifeforce_cunning_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_cunning_stacks }
+					add = var:bm_lifeforce_cunning_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_cunning
+		}
+
+		set_variable = {
+			name = bm_lifeforce_ancient_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_ancient }
+			remove_character_modifier = lifeforce_modifier_ancient
+			change_variable = {
+				name = bm_lifeforce_ancient_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_ancient_stacks }
+					add = var:bm_lifeforce_ancient_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_ancient
+		}
+
+		set_variable = {
+			name = bm_lifeforce_furious_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_furious }
+			remove_character_modifier = lifeforce_modifier_furious
+			change_variable = {
+				name = bm_lifeforce_furious_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_furious_stacks }
+					add = var:bm_lifeforce_furious_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_furious
+		}
+
+		set_variable = {
+			name = bm_lifeforce_wise_stacks
+			value = 0
+		}
+		while = {
+			limit = { has_character_modifier = lifeforce_modifier_wise }
+			remove_character_modifier = lifeforce_modifier_wise
+			change_variable = {
+				name = bm_lifeforce_wise_stacks
+				add = 1
+			}
+		}
+		while = {
+			count = {
+				value = 0
+				if = {
+					limit = { exists = var:bm_lifeforce_wise_stacks }
+					add = var:bm_lifeforce_wise_stacks
+				}
+			}
+			add_character_modifier = lifeforce_modifier_wise
+		}
+
+		set_variable = {
 			name = bm_lifeforce_minor_stacks
 			value = 0
 		}
@@ -81,13 +219,13 @@ bm_refresh_blood_magic_rosters_effect = {
 	random_owned_story = {
 		type = bm_blood_mage_story
 		clear_variable_list = bm_dynasty_blood_mages
-		clear_variable_list = bm_blood_retinue
+		clear_variable_list = bm_court_blood_mages
 		clear_variable_list = bm_owned_blood_golems
 		save_scope_as = bm_blood_mage_story_scope
 	}
 
 	every_courtier = {
-		limit = { house = house:bm_house_golem }
+		limit = { bm_is_blood_golem_trigger = yes }
 
 		scope:bm_blood_mage_story_scope = {
 			add_to_variable_list = {
@@ -99,12 +237,13 @@ bm_refresh_blood_magic_rosters_effect = {
 
 	every_courtier = {
 		limit = {
-			has_trait = lifestyle_blood_knight
+			is_blood_mage_any_tier_trigger = yes
+			NOT = { bm_is_blood_golem_trigger = yes }
 		}
 
 		scope:bm_blood_mage_story_scope = {
 			add_to_variable_list = {
-				name = bm_blood_retinue
+				name = bm_court_blood_mages
 				target = prev
 			}
 		}
@@ -116,28 +255,7 @@ bm_refresh_blood_magic_rosters_effect = {
 			every_dynasty_member = {
 				limit = {
 					is_alive = yes
-					has_trait = lifestyle_blood_knight
-					NOT = { is_courtier_of = scope:bm_story_owner_character }
-				}
-
-				save_scope_as = bm_dynasty_knight
-				scope:bm_blood_mage_story_scope = {
-					add_to_variable_list = {
-						name = bm_blood_retinue
-						target = scope:bm_dynasty_knight
-					}
-				}
-			}
-		}
-	}
-
-	if = {
-		limit = { exists = dynasty }
-		dynasty = {
-			every_dynasty_member = {
-				limit = {
-					is_alive = yes
-					has_trait = lifestyle_blood_mage
+					is_blood_mage_any_tier_trigger = yes
 				}
 
 				save_scope_as = bm_dynasty_member

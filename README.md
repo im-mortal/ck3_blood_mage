@@ -1,165 +1,113 @@
-# Blood Mages
+Available in two editions: **CK3 1.19 / 1.20 Overhaul** ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3470491478)) and **CK3 1.21 Vanilla+** ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=PLACEHOLDER_121_ID)).
 
-## Overview
-Blood Mages drain **Lifeforce** from others to extend their own lifespan and cast powerful spells. This power can be used to heal, enhance abilities, absorb traits, and more, at the cost of their own health.
+Compatible with most mods + has built-in support for **AGOT**, **EK2**, **LOTR**, **Princes of Darkness (PoD)**, and a couple of others (suggestions welcome!).
 
-### Therefore, this mod is for you if:
-- You love playing a **single character**
-- You want your character to **live a long time**, without being completely immortal
-- You want your character to gain and level up **positive physical traits** (intelligent, beautiful, etc) in a way that feels earned and part of the game
-- You want the AI to have the same abilities as you do
-- You like mods that don't overwrite any base game files, so are **maximum compatible** with other mods, even overhaul mods like AGOT / EK2 / PoD / LOTR
+Languages: 🇬🇧 🇪🇸 🇨🇳
 
----
+# Blood Mage
 
-## Lifeforce System
-**Lifeforce** is the fundamental resource for Blood Mages, primarily gained through draining other characters, such as prisoners or courtiers. Other ways do exist, but you'll have to discover those.
+Blood Mages drain **Lifeforce** from others. Lifeforce is used to extend lifespan and cast blood magic. Magic can heal, bless, **absorb traits** (select genetic/commander/lifestyle traits), and more.
 
-Using magic consumes Lifeforce and grants temporary exhaustion.
+Blood Mages that manage lifeforce well **could live forever** but in practice are NOT IMMORTAL. They can still be assassinated, killed in combat or by illness, or by running out of lifeforce.
 
-This means **Blood Mages are NOT immortal**. They can still be assassinated, killed in combat or by illness if their Lifeforce runs out.
+## Trait
 
-Managing **Lifeforce** therefore requires a careful balance between health and longevity versus short term power gains.
+Blood Mages trait has 3 tiers: **Acolyte**, **Mage**, and **Archmage**.
 
-### Lifeforce comes in three levels
-All tiers provide increased lifespan, fertility, disease resistance, health and prowess:
-- **Minor Lifeforce**: Smaller bonuses, used for minor magic, attribute channeling, and knight empowerment
-- **Major Lifeforce**: Significant bonuses, required for powerful rituals, education upgrades, and manifesting traits
-- **Superior Lifeforce**: Distilled essence, required for 5-star master education, superior body runes, and blood golems
+Each tier has six tracks. Gain experience using related abilities, for example:
 
-### Ways to gain Lifeforce
-- Drain prisoners or courtiers individually, or mass-drain entire dungeons at once
-- Harvest essence from battlefield victories and fatal single combat duels
-- Meditate via Learning duels to manifest or distill higher tiers
-- Venture into the wilderness to seek fonts of power
-- Inscribe runes onto your body to passively generate Lifeforce over time
+- **Ancient**: Live a long time (1xp / year)
+- **Radiance** (diplomacy): Healing/blessing magic
+- **Fortune** (stewardship): Improve Bloodline & Covenants
+- **Wisdom** (learning): Improve yourself
+- **Cunning** (intrigue): Drain & curse others
+- **Fury** (martial): Fight in battles & duels
 
----
+Maxing all tracks, and going from Acolyte to Archmage, may take over a century, tens of thousands of piety, so stats reflect that.
 
-## Lifestyle Traits and Specialisations
-There are two main paths to walk, each with progressive tiers of power that take decades and thousands of piety to master:
+# Lifeforce
 
-### Blood Mage
-The mystic and scholarly path. Features five distinct tracks that gain experience as you use related abilities:
-- **Ancient**: Age slower, gain piety, and retain prowess in your old age
-- **Enlightenment**: Gain XP by casting blood magic on yourself, boosting learning and lifestyle XP
-- **Bloodline**: Enhance your dynasty, domain limit, and realm development
-- **Benediction**: Gain XP by healing ailments and curing others, earning the love of your vassals
-- **Hematurgy**: Intrigue, dread, hostile schemes, and harvesting traits from victims
+**Lifeforce** is the core resource for Blood Mages, mainly gained through draining other characters (prisoners/courtiers), or by winning battles and duels, as an example.
 
-### Blood Knight
-The martial path for commanders and battlefield champions. Shares the Ancient, Enlightenment, and Benediction tracks, plus two combat specialisations:
-- **Vanguard**: Battlefield advantage, martial prowess, and knight effectiveness
-- **Slaughter**: Single combat lethality, duel harvesting, and dread
+**Lifeforce** comes in 3 levels that provide increased lifespan, disease resistance and health:
 
-Blood Knights can cast Minor and Major blood magic, and can even attempt the dangerous ascension trial to become a full Blood Mage!
+- **Minor Lifeforce**: Needed for simple magic
+- **Major Lifeforce**: Required for most magic
+- **Superior Lifeforce**: Hard to get and used for very powerful magic.
 
-### Blood Empowerment
-Unlocked through Major Blood Magic as a secondary lifestyle trait. Every level grants passive health, life expectancy, fertility, and disease resistance, with five tracks to focus on:
-- **Dynasty**: Better congenital trait inheritance and fertility
-- **Mastery**: Faster lifestyle XP gain and language schemes
-- **Presence**: Massive stress loss reduction and vassal opinion
-- **Prosperity**: Monthly gold income and economic growth
-- **Shadows**: Scheme secrecy and disrupting enemy plots against you
+You can condense or split **Lifeforce** between tiers, burn it for piety or transmute into **Specialized Lifeforces** (Radiant, Furious, Fortunate, Cunning, Wise, and Ancient Blood).
 
----
+Casting Blood Magic costs **Piety** and **Lifeforce**, and temporarily decreases lifespan/health.
 
-## Blood Magic Abilities
-Blood Mages can use their Lifeforce to perform all sorts of rituals:
-- **Heal ailments**: Cure wounds, scars, illnesses, and severe afflictions (blindness, infirmity) on yourself or others
-- **Steal congenital traits**: Drain GOOD traits from prisoners (Genius, Beautiful, Herculean, Giant, Fecund)
-- **Purge flaws**: Remove your own BAD congenital traits (Ugly, Slow, Delicate) by draining afflicted captives
-- **Manifest traits**: Awaken congenital traits directly without donors, up to apex Genius and Herculean
-- **Improve education**: Advance your education traits up to 5 stars, or master an entirely second education trait
-- **Inscribe flesh runes**: Carve runes onto your body that passively generate Lifeforce
-- **Channel Lifeforce**: Temporarily boost any primary attribute or prowess for 5 years
-- **Empower your bloodline**: Grant permanent buffs to your entire dynasty
-- **Forge Blood Golems**: Construct completely loyal champions from Superior Lifeforce, and spar with them to shape their combat traits
-- **Swear Blood Retinue**: Induct elite courtiers and knights into your personal order
-- **Drain overhaul traits**: Works with special traits from overhaul mods (such as Blood of Númenor from LotR)
+# Blood Magic
 
----
+Cast Blood Magic through the **Blood Magic** Situation panel, decisions, and character interactions:
 
-## Blood Magic Situation Panel
-A dedicated in-game UI panel to manage your magical realm:
-- Track your Lifeforce stacks, flesh runes, and active attunements in real time
-- Collapsible rosters to easily view your Dynasty Blood Mages, active Golems, and sworn Blood Retinue
-- Keeps all blood magic decisions in one organized hub instead of cluttering your realm decisions menu
+- **Trait Draining**: Drain/manifest good congenital traits (beauty, intelligence, physique, giant, fecund, strong, shrewd), commander/lifestyle traits, or remove bad congenital traits
+- **Blood Blessings**: Cast buffs on yourself, family, knights, councillors, or liege
+- **House Covenants**: Improve dynasty with blood covenants
+- **Education**: Upgrade/get new education traits
+- **Blood Runes**: Inscribe runes + Icelandic **Galdrastafir**
+- **Healing**: Cure wounds, illnesses, plagues, stress vices, old-age traits
+- **Men-at-Arms**: Recruit MAA regiments (piety to maintain)
+- **Blood Artifacts**: Create Artifacts & Travel to Iceland/ Tsushima to duel **[Egill Skallagrímsson](https://en.wikipedia.org/wiki/Egill_Skallagr%C3%ADmsson)** to improve them
+- **Blood Golems**: Create Blood Golems, powerful knights
+- **Buildings**: Both landed + unlanded
 
----
+# Blood Faiths
 
-## The Blóðtrú Religion Family
-Blood Mages can follow unique blood faiths tailored to different regions of the world:
-- **Blóðtrú**: Europe & Atlantic focus, centered around Iceland (Reykjavik)
-- **Ketsudō**: East Asia focus for Japonic, Korean, and Mongolic cultures
-- **Xuédào**: China & Himalayas focus
+Blood Mages can adopt a regional blood faith based on culture: **Blóðtrú** (Europe), **Ketsudō** (Japan), or **Xuédào** (China).
 
-- **50 Holy Sites**: Spread across Europe and Asia, granting small balanced bonuses
-- **Peaceful Coexistence**: Built-in syncretism and tolerance means you can practice blood magic without being hated by your Christian, Muslim, or Eastern neighbours
-- **Blood Universities & Shrines**: Build special duchy universities to accelerate magical study, or domicile blood shrines in adventurer camps and noble estates
+- **Holy Sites**: ~60 sites for Blóðtrú, ~30 for Ketsudō/Xuédào, with small bonuses each to balance how many there are
+- **Availability**: Enabled by default with game rules for player-only, off, or pre-converted Iceland/Tsushima starts (works in PoD)
 
----
+# Icelander Culture
 
-## Getting Started
-There are various ways to gain the Blood Mage or Blood Knight trait:
-- Select the trait directly in the Ruler Designer
-- Travel to Reykjavik or Tsushima and duel the legendary Egill Skallagrímsson (Learning duel for Mage, Prowess duel for Knight)
-- Join a Blóðtrú faith and complete the transformation ritual
-- Ask a Blood Mage friend, lover, or soulmate to teach you
-- Convert from being a witch into a Blood Mage
-- Drain an imprisoned Blood Mage to take their power
-- Small chance characters are randomly born with it
+Playable Icelandic culture (on by default, toggleable via game rule) with equal martial custom, modern Icelandic names, and two custom traditions: **Alþingi Commonwealth** and **Verbúðir**.
 
----
+# Game Rules
 
-## Game Rules
-The mod comes with flexible game rules to tailor the experience to your liking:
-- **Blood Mage & Knight Prevalence**: Choose how common mages and knights are in the world (from Player Only to widespread)
-- **Starting Counties & Holders**: Optionally give historical rulers or counties in Iceland and Tsushima blood faiths and traits from game start
-- **Physical Appearance**: Choose your visual style (normal, blood-red eyes, or red eyes with white hair)
-- **Religion Settings**: Control whether AI characters can adopt Blóðtrú faiths
+Includes game rules to tune prevalence, visuals, faiths, starting Blood Mages, and AI behaviour.
 
----
+# Getting Started
 
-## Compatibility
-The mod doesn't overwrite any base game files, so it is **maximum compatible** with virtually all other mods. It's save game compatible, so you can safely add it to an existing campaign anytime.
+There are many ways to gain the Blood Mage trait:
 
-Tested and working with major overhaul mods:
-- A Game of Thrones (AGOT)
-- Realms in Exile (LotR)
-- Elder Kings 2 (EK2)
-- Princes of Darkness (PoD)
+- Select **Blood Acolyte**, **Blood Mage**, or **Blood Archmage** at character creation
+- Travel to **Reykjavik** or **Tsushima** and duel **[Egill Skallagrímsson](https://en.wikipedia.org/wiki/Egill_Skallagr%C3%ADmsson)**
+- Ask a Blood Mage friend, lover, soulmate, or liege to grant you the power
+- Convert from Witch to Blood Mage (player only)
+- Join a Blood Faith (or a witchcraft-accepting faith via game rule) and complete the initiation ritual, or awaken via your house's **Covenant of Initiation**
+- Drain an imprisoned Blood Mage
+- Small chance to be born with it (configurable via game rule)
 
----
+# Compatibility
 
-## Companion Submods
-- [**Blood Mages — Vanilla Religions**](https://steamcommunity.com/sharedfiles/filedetails/?id=3774392244): Adds native blood cults for all 49 vanilla faiths, blending parent holy sites with Blóðtrú
-- [**Blood Mages — AGOT Religions**](https://steamcommunity.com/sharedfiles/filedetails/?id=3775630683): Blood cults tailored for Westerosi faiths (Faith of the Seven, Old Gods, Drowned God, R'hllor, etc.)
-- [**Dracul — Vampires & Blood Mages**](https://steamcommunity.com/sharedfiles/filedetails/?id=3765753769): Cross-mod interactions, mutual feeding, and vampire blood knight recruitment
+The mod doesn't overwrite any base game files (exception global max piety level 8), so it should be compatible with most other mods. It's save game compatible, so can be added anytime.
 
----
+Has in-built compatibility with these mods:
 
-## Language Localizations
-- **English**: Original text
-- **Simplified Chinese**: Done by [牛奶大魔王 and this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3403925213). See pinned discussion for a translation of the mod page
-- **Russian**: Done by [im-mortal on GitHub](https://github.com/im-mortal)
-- **French**: WIP revision by [TesaVonAtti](https://steamcommunity.com/profiles/76561198142232656)
-- **German / Spanish / Polish / Korean**: Machine translated with pdx-deepl tool
+- **[AGOT](https://steamcommunity.com/sharedfiles/filedetails/?id=2962333032)**: Dragon Dreams, Greensight, Dragonblood, etc
+- **[LotR: Realms in Exile](https://steamcommunity.com/sharedfiles/filedetails/?id=2291024373)**: Blood of Númenor, Skinchanger, Sorcerer, Light of the Two Trees, etc
+- **[Elder Kings 2 (EK2)](https://steamcommunity.com/sharedfiles/filedetails/?id=2887120253)**: Arcana, Lifespan, Dragonborn, Vampirism, Lycanthropy, Lichdom, etc
+- **[Princes of Darkness (PoD)](https://steamcommunity.com/sharedfiles/filedetails/?id=2216659254)**: compatible with Blood Mages
+- **[Commander+](https://steamcommunity.com/sharedfiles/filedetails/?id=3716251917)**: custom commander traits
+- **[Inheritable Traits++](https://steamcommunity.com/sharedfiles/filedetails/?id=3714256909)**: up to tier 5 positive inheritable traits
 
-If you want to help with translations, please let me know! Easiest way is to fork the repo and send a pull request on GitHub, or just send me a message.
+# Miscellaneous
 
-Machine translations done with pdx-deepl tool: https://github.com/kaiser-chris/pdx-deepl
-
----
-
-## Miscellaneous
 Feel free to use all the code for your own work. If you do, then please give me a shoutout :)
-- **Development plans**: https://trello.com/b/1qS7Y4n0/ck3-blood-mage-mod
-- **GitHub repo**: https://github.com/theNicelander/ck3_blood_mage
 
----
+- **Github repo**: https://github.com/theNicelander/ck3_blood_mage
 
-## Like the mod?
+# Translations
+
+Currently translated: **Spanish**, **Simplified Chinese** (from English).
+
+Translations are done by **Gemini Neon**. Feedback or corrections? See the [translation skill](https://github.com/theNicelander/ck3_blood_mage/blob/main/.agents/skills/translate-localization/SKILL.md).
+
+# Like the mod?
+
 Consider buying me a coffee to support my work 😀
 
 https://www.buymeacoffee.com/TheNicelander

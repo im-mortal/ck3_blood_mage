@@ -1,0 +1,36 @@
+﻿# Scripted triggers for Empower Dynasty Bloodline House Covenants.
+
+bm_can_upgrade_covenant_trigger = {
+	$ACTOR$ = {
+		NOT = { house ?= { has_house_modifier = bm_covenant_$COVENANT$_superior_modifier } }
+		trigger_if = {
+			limit = { house ?= { has_house_modifier = bm_covenant_$COVENANT$_minor_modifier } }
+			is_blood_mage_tier_2_or_higher_trigger = yes
+			piety_level >= 2
+			piety >= 350
+			has_character_modifier = lifeforce_modifier_major
+		}
+		trigger_else_if = {
+			limit = { house ?= { has_house_modifier = bm_covenant_$COVENANT$_major_modifier } }
+			is_blood_mage_archmage_trigger = yes
+			piety_level >= 3
+			piety >= 750
+			has_character_modifier = lifeforce_modifier_superior
+		}
+		trigger_else = {
+			piety_level >= 1
+			piety >= 150
+			has_character_modifier = lifeforce_modifier_minor
+		}
+	}
+}
+
+bm_can_grant_acolyte_covenant_trigger = {
+	$ACTOR$ = {
+		NOT = { house ?= { has_house_modifier = bm_covenant_acolyte_modifier } }
+		is_blood_mage_tier_2_or_higher_trigger = yes
+		piety_level >= 5
+		piety >= 350
+		has_character_modifier = lifeforce_modifier_major
+	}
+}

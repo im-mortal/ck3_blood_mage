@@ -1,8 +1,8 @@
 ﻿ask_for_blood_magic_interaction = {
-    category = interaction_category_bm_blood_magic
+    category = interaction_category_friendly
     auto_accept = yes
     common_interaction = yes
-    desc = grant_blood_magic_interaction_desc
+    desc = ask_for_blood_magic_interaction_desc
     interface_priority = 150
     is_highlighted = { always = yes }
 
@@ -10,9 +10,8 @@
 
     is_valid_showing_failures_only = {
         scope:actor = { piety_level >= 2 }
-        scope:recipient = { has_character_modifier = lifeforce_modifier_superior }
-        custom_description = {
-            text = "ask_for_blood_magic_interaction_requirement"
+        custom_tooltip = {
+            text = ask_for_blood_magic_interaction_requirement
             scope:recipient = {
                 OR = {
                     has_relation_lover = scope:actor
@@ -26,14 +25,11 @@
 
     is_shown = {
         scope:recipient = {
-            OR = {
-                has_trait = lifestyle_blood_mage
-                has_trait = lifestyle_blood_knight
-            }
+            is_blood_mage_any_tier_trigger = yes
         }
         scope:actor = {
-            NOT = { has_trait = lifestyle_blood_mage }
-            NOT = { has_trait = lifestyle_blood_knight }
+            NOT = { is_blood_mage_any_tier_trigger = yes }
+            NOT = { bm_is_blood_golem_trigger = yes }
         }
     }
 
@@ -41,22 +37,15 @@
         debug_log = "BloodMageInteraction: ask_for_blood_magic | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')]) -> Recipient: [recipient.GetShortUINameNoTooltip] (ID:[recipient.GetID], [Select_CString(recipient.IsPlayer, 'Player', 'AI')]) | Rel: [actor.Custom2('RelationToMeShort', recipient)] | Tag: [actor.Custom2('bm_debug_relation_tags', recipient)] | Opinion: [actor.GetOpinionOf( recipient )]"
         scope:actor = {
             send_interface_toast = {
-                type = event_toast_effect_good
+                type = bm_event_toast_effect_good
                 title = ask_for_blood_magic_interaction
                 left_icon = scope:actor
                 right_icon = scope:recipient
-                scope:recipient = {
-                    remove_character_modifier = lifeforce_modifier_superior
-                    hidden_effect = {
-                        bm_recount_lifeforce_stacks_effect = yes
-                    }
-                }
-                if = {
-                    limit = { scope:recipient = { has_trait = lifestyle_blood_knight } }
-                    bm_become_blood_knight_effect = yes
-                }
-                else = {
-                    bm_become_blood_mage_effect = yes
+                bm_become_blood_acolyte_effect = yes
+                add_opinion = {
+                    target = scope:recipient
+                    modifier = made_me_a_blood_mage
+                    opinion = 30
                 }
             }
         }
@@ -86,7 +75,7 @@ bm_get_blood_magic_from_prisoner_interaction = {
     common_interaction = yes
     auto_accept = yes
     interface_priority = 999
-    category = interaction_category_bm_blood_magic
+    category = interaction_category_hostile
     desc = bm_get_blood_magic_from_prisoner_interaction.desc
 
     is_highlighted = { always = yes }
@@ -94,15 +83,12 @@ bm_get_blood_magic_from_prisoner_interaction = {
 
     is_shown = {
         scope:actor = {
-            NOT = { has_trait = lifestyle_blood_mage }
-            NOT = { has_trait = lifestyle_blood_knight }
+            NOT = { is_blood_mage_any_tier_trigger = yes }
+            NOT = { bm_is_blood_golem_trigger = yes }
         }
         scope:recipient = {
             is_imprisoned_by = scope:actor
-            OR = {
-                has_trait = lifestyle_blood_mage
-                has_trait = lifestyle_blood_knight
-            }
+            is_blood_mage_any_tier_trigger = yes
         }
     }
 
@@ -113,7 +99,7 @@ bm_get_blood_magic_from_prisoner_interaction = {
             limit = { scope:recipient = { has_trait = maimed } }
             scope:actor = {
                 send_interface_toast = {
-                    type = event_toast_effect_bad
+                    type = bm_event_toast_effect_bad
                     title = bm_get_blood_magic_from_prisoner_interaction
                     left_icon = scope:actor
                     right_icon = scope:recipient
@@ -155,13 +141,7 @@ bm_get_blood_magic_from_prisoner_interaction = {
                         title = bm_get_blood_magic_from_prisoner_interaction.success
                         left_icon = scope:actor
                         right_icon = scope:recipient
-                        if = {
-                            limit = { scope:recipient = { has_trait = lifestyle_blood_knight } }
-                            bm_become_blood_knight_effect = yes
-                        }
-                        else = {
-                            bm_become_blood_mage_effect = yes
-                        }
+                        bm_become_blood_acolyte_effect = yes
                     }
                 }
                 65 = {

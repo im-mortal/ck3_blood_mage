@@ -1,0 +1,9 @@
+﻿l_english:
+  bm_compat_agot_trait_drain.0001.title: "The Blood of Fire and Shadow"
+  bm_compat_agot_trait_drain.0001.desc: "Something older than common blood runs in my captive: green dreams, visions of fire, or the hot line of Valyria itself. I can cut that heritage loose and take it for myself."
+  bm_compat_agot_trait_drain.0001.dragon_dreams: "Drain Dragon Dreams"
+  bm_compat_agot_trait_drain.0001.greensight: "Drain Greensight"
+  bm_compat_agot_trait_drain.0001.dragonblood: "Drain Dragonblood"
+  bm_compat_agot_trait_drain.0001.dragonblood_success: "@bm_ancient_discipline_icon! Dragonblood Drained"
+  bm_compat_agot_gain_dragonblood_tt: "Gain full inheritable Dragonblood heritage from [recipient.GetShortUINameNoTooltip]."
+  bm_compat_agot_trait_drain.0001.back: "Back"

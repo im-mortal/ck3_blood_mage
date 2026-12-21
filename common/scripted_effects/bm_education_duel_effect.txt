@@ -9,8 +9,8 @@
     }
     blood_magic_used_major = yes
     add_shared_bm_bk_xp = {
-        TRACK = enlightenment
-        XP = 2
+        TRACK = wisdom
+        XP = 4
     }
     duel = {
         skill = $trait$
@@ -35,11 +35,12 @@
             modifier = { has_trait = education_$trait$_4 add = 200 }
             desc = bm_education_enhancement.failure
             send_interface_toast = {
+                type = bm_event_toast_effect_bad
                 title = bm_education_enhancement.failure
                 left_icon = root
-                temporary_negative_lifeforce_effect_minor = yes
             }
         }
+        # Critical Failure
         0 = {
             compare_modifier = {
                 value = scope:duel_value
@@ -48,11 +49,12 @@
             modifier = { has_trait = education_$trait$_2 add = 20 }
             modifier = { has_trait = education_$trait$_3 add = 50 }
             modifier = { has_trait = education_$trait$_4 add = 100 }
-            desc = bm_education_enhancement.failure
+            desc = bm_education_enhancement.crit_failure
             send_interface_toast = {
-                title = bm_education_enhancement.failure
+                type = bm_event_toast_effect_bad
+                title = bm_education_enhancement.crit_failure
                 left_icon = root
-                temporary_negative_lifeforce_effect_major = yes
+                add_stress = 35
             }
         }
     }
@@ -68,10 +70,9 @@ education_master_duel_effect = {
         years = 2
     }
     blood_magic_used_superior = yes
-    bm_recount_lifeforce_stacks_effect = yes
     add_shared_bm_bk_xp = {
-        TRACK = enlightenment
-        XP = 3
+        TRACK = wisdom
+        XP = 4
     }
     duel = {
         skill = $trait$
@@ -89,8 +90,8 @@ education_master_duel_effect = {
                 level_up_trait_effect = { trait = education_$trait$ }
                 add_piety_level = -1
                 add_shared_bm_bk_xp = {
-                    TRACK = enlightenment
-                    XP = 2
+                    TRACK = wisdom
+                    XP = 4
                 }
             }
         }
@@ -99,23 +100,25 @@ education_master_duel_effect = {
             modifier = { has_trait = education_$trait$_4 add = 100 }
             desc = bm_education_enhancement.failure
             send_interface_toast = {
+                type = bm_event_toast_effect_bad
                 title = bm_education_enhancement.failure
                 left_icon = root
-                temporary_negative_lifeforce_effect_superior = yes
             }
         }
+        # Critical Failure
         0 = {
             compare_modifier = {
                 value = scope:duel_value
                 multiplier = -1
             }
             modifier = { has_trait = education_$trait$_4 add = 50 }
-            desc = bm_education_enhancement.failure
+            desc = bm_education_master.crit_failure
             send_interface_toast = {
-                title = bm_education_enhancement.failure
+                type = bm_event_toast_effect_bad
+                title = bm_education_master.crit_failure
                 left_icon = root
                 add_piety_level = -1
-                temporary_negative_lifeforce_effect_superior = yes
+                add_stress = 50
             }
         }
     }

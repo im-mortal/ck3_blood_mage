@@ -1,58 +1,41 @@
 # Blood Mage Lifestyle Traits
 
-Living technical specification for `lifestyle_blood_mage`, `lifestyle_blood_knight`, and secondary `lifestyle_blood_power`.
+Living technical specification for `lifestyle_bm_acolyte`, `lifestyle_blood_mage`, and `lifestyle_bm_archmage`.
 
-## Archetypes & Class Comparison
+## Archetypes & Sequential 3-Tier Hierarchy
 
-| Lifestyle Trait | Archetype | Exclusive Tracks (2) | Shared Devotion Tracks (3) | Magic & Subsystem Access |
+| Lifestyle Trait | Tier | Fuel | Lifestyle Tracks (6) | Magic & Subsystem Access |
 | --- | --- | --- | --- | --- |
-| **Blood Mage** (`lifestyle_blood_mage`) | *Shepherd of the Faithful* — Occult scholar, dynasty architect, scheme master | `bloodline`, `hematurgy` | `ancient`, `enlightenment`, `benediction` | Minor, Major, Superior Blood Magic; builds Duchy Blood Temples (`bm_duchy_buildings.txt`); inscribes Superior Blood Runes on others. |
-| **Blood Knight** (`lifestyle_blood_knight`) | *Fire and Sword* — Martial warlord, battlefield harvester, champion | `vanguard`, `slaughter` | `ancient`, `enlightenment`, `benediction` | Minor, Major, Superior Blood Magic; harvests Lifeforce from battles, single combat, yearly pulse; recruits Blood Berserkers & Behemoths; empowers sworn knights. |
-| **Blood Power** (`lifestyle_blood_power`) | *Secondary Personal Mastery* — Granted alongside Mage or Knight (base 0 XP) | 6 tracks: `dynasty`, `fury`, `mastery`, `presence`, `prosperity`, `shadows` | — | Advanced via Major Magic (`bm_cast_blood_magic_major.001.power`). +5 monthly Lifestyle XP per 10 XP step, 50 XP milestones, 100 XP capstones including `no_prowess_loss_from_age = yes`. |
+| **Blood Acolyte** (`lifestyle_bm_acolyte`) | Tier I | Minor Lifeforce | `radiance`, `fury`, `fortune`, `cunning`, `wisdom`, `ancient` | Minor Blood Magic Grimoire; foundational Major rites (Rank 1 trait manifestation, up to 3★ education, Minor/Major Runes). Track steps grant `+2` life expectancy per milestone (`60` max). |
+| **Blood Mage** (`lifestyle_blood_mage`) | Tier II | Major Lifeforce | `radiance`, `fury`, `fortune`, `cunning`, `wisdom`, `ancient` | Minor & Major Grimoire; congenital manifestation up to Rank 3, education up to 4★, prisoner trait theft, Tier II covenants, Major Blood Runes, Blood Berserkers. Base stat floor: `2.0` health, `40` life expectancy (`130` max with `+3`/milestone), `+1.00` renown, `+3.00` piety, `+1` personal tenet slot, `+1` max piety level, `+1.0%` knight effectiveness per learning, permanent age lock, `+3` to all 5 main attributes, `+1` to all 5 main attributes per piety level, `+10%` income mult, `+1` max personal & hostile schemes, `+0.05` monthly piety per knight, and `+10%` monthly lifestyle XP gain. |
+| **Blood Archmage** (`lifestyle_bm_archmage`) | Tier III | Superior Lifeforce | `radiance`, `fury`, `fortune`, `cunning`, `wisdom`, `ancient` | Full Superior Grimoire; 5★ Master education, 2nd education, Rank 4–5 traits, Blood Golems, Galdrastafir, Tier III covenants, deadly ailment cure, Behemoths. Base stat floor: `5.0` health, `100` life expectancy (`220` max with `+4`/milestone), `+2.00` renown, `+6.00` piety, `+2` personal tenet slots, `+2` max piety levels, `+2.0%` knight effectiveness per learning, permanent age lock, `+6` to all 5 main attributes, `+2` to all 5 main attributes per piety level, `+20%` income mult, `+2` max personal & hostile schemes, `+0.10` monthly piety per knight, and `+20%` monthly lifestyle XP gain. |
 
-- **Inheritance & Base:** Inheritable non-genetic (`25%` single parent, `50%` with Superior Feingur, `100%` both parents, `0.20%` birth), audited by `bm_blood_mage_prevalence` / `bm_blood_knight_prevalence` rules. Base: `same_opinion = 10`. Dual-wielding blocked (only Egill Skallagrímsson holds both).
-- **Track Structure:** 10 tiers (10–100 XP). Tiers 10–40 and 60–90 grant standard Vitality step (`+0.1` Health, `+2.5` Life Exp, `+1.25` Fertility Yr, `+1` Epidemic Res; 4× at 50 XP, 8× at 100 XP). Tier 50 = Devotion-scaling milestones (`<stat>_per_piety_level = 1`); Tier 100 = Devotion Apex (`+50%` Devotion Impact on `ancient`, `+2` stat on `enlightenment`/`benediction`) and universal age lock (`no_prowess_loss_from_age = yes`).
+- **Inheritance & Base:** Inheritable non-genetic (`25%` single parent, `50%` with Superior Feingur, `100%` both parents, `0.20%` birth), audited by `bm_blood_mage_prevalence` rule.
+- **Track Structure:** 5 milestones (10, 30, 50, 70, 100 XP). All 5 milestones grant `+0.2` Health (`+1.0` per track) and tier-scaled Life Expectancy (`+2` Acolyte, `+3` Mage, `+4` Archmage per step). Attribute tracks grant `+0.1` Monthly Piety and `+1` attribute at every milestone (`+0.5` Piety, `+5` attribute total) and `+1` attribute per piety level at 30/70 (`+2` total), plus track-specific extras at 50/100 (`+1` scheme/tenet slot, `+10%` income mult, or `+1.0%` knight eff/learning; `ancient` grants `+0.2` Monthly Piety and `+0.01`/knight at all 5 steps).
 
 ---
 
 ## Devotion Lifestyle Tracks
 
-Complete XP sources live in [`blood-mage-track-xp.md`](blood-mage-track-xp.md), [`blood-mage-track-xp-mage.md`](blood-mage-track-xp-mage.md), and [`blood-mage-track-xp-knight.md`](blood-mage-track-xp-knight.md).
+Complete XP sources live in [`blood-mage-track-xp.md`](blood-mage-track-xp.md), [`blood-mage-track-xp-mage.md`](blood-mage-track-xp-mage.md), and [`blood-mage-fury.md`](blood-mage-fury.md).
 
-| Track | Class | 10 XP (1st Step) | 50 XP (Cumulative Milestone) | 100 XP (Cumulative Capstone) |
-| --- | --- | --- | --- | --- |
-| `ancient` | Shared | Vitality + `+0.10` Monthly Dynasty Prestige, `+4%` Lifestyle XP Mult (+1 Tenet Slot at 20, 40, 60, 80, 100) | 4× Vitality + `+0.4` Dynasty Prestige, `+16%` Lifestyle XP, `+17.5%` Devotion Impact, `+2` Tenet Slots | 8× Vitality + `+0.8` Dynasty Prestige, `+32%` Lifestyle XP, `+17.5%` Devotion Impact, `character_max_piety_level_add = 1`, `no_prowess_loss_from_age = yes`, `+5` Tenet Slots |
-| `enlightenment` | Shared | Vitality + `+0.175` Monthly Piety, `+4%` Monthly Piety Mult | 4× Vitality + `+0.7` Monthly Piety, `+16%` Piety Mult, `+1` Learning per Piety level | 8× Vitality + `+1.4` Monthly Piety, `+32%` Piety Mult, `+1.5` Learning per Piety level, `character_max_piety_level_add = 1`, `no_prowess_loss_from_age = yes` |
-| `benediction` | Shared | Vitality + `+1.5` General Opinion, `+1` Vassal Opinion, `+0.175` Monthly Prestige, `+4%` Prestige Mult | 4× Vitality + `+6` General Opinion, `+4` Vassal Opinion, `+0.7` Monthly Prestige, `+16%` Prestige Mult, `+1` Diplomacy per Piety level | 8× Vitality + `+12` General Opinion, `+8` Vassal Opinion, `+1.4` Monthly Prestige, `+32%` Prestige Mult, `+1.5` Diplomacy per Piety level, `character_max_piety_level_add = 1`, `no_prowess_loss_from_age = yes` |
-| `bloodline` | Mage | Vitality + `+3%` Domain Tax | 4× Vitality + `+12%` Domain Tax, `+20%` Inactive Inheritance (20, 40), `+1` Stewardship per Piety level, `+25%` Dynasty Prestige Mult | 8× Vitality + `+24%` Domain Tax, `+40%` Inactive Inheritance (20, 40, 60, 80), `+2` Stewardship per Piety level, `+50%` Dynasty Prestige Mult, `no_prowess_loss_from_age = yes` |
-| `hematurgy` | Mage | Vitality + `+4` Hostile Scheme Success | 4× Vitality + `+16` Hostile Scheme Success, `-16` Enemy Hostile Success, `-10%` Dread Decay, `+1` Intrigue per Piety level | 8× Vitality + `+32` Hostile Scheme Success, `-32` Enemy Hostile Success, `-20%` Dread Decay, `+2` Intrigue per Piety level, `no_prowess_loss_from_age = yes` |
-| `vanguard` | Knight | Vitality + `+1.75%` Army Speed (+1 Martial and +1 Advantage at 20, 40, 60, 80; +1 Adv at 30, 70, 90) | 4× Vitality + `+3` Advantage, `+7%` Army Speed, `+2` Martial, `+1` Martial per Piety Level, `+1` Prowess per Piety Level | 8× Vitality + `+7` Advantage, `+14%` Army Speed, `+4` Martial, `+1.5` Martial per Piety Level, `+1` Prowess per Piety Level, `no_prowess_loss_from_age = yes` |
-| `slaughter` | Knight | Vitality + `+1.5` Prowess, `+8.75%` Knight Effectiveness (+1 Knight Limit at 20–40, 60–90) | 4× Vitality + `+7` Prowess, `+3` Knight Limit, `+35%` Knight Effectiveness, `+1` Prowess per Piety Level | 8× Vitality + `+14` Prowess, `+7` Knight Limit, `+70%` Knight Effectiveness, `+2` Prowess per Piety Level, `no_prowess_loss_from_age = yes` |
-
----
-
-## Secondary Blood Power Tracks (`lifestyle_blood_power`)
-
-Base: none. Granted automatically with Mage or Knight at base 0 XP. Every 10 XP grants **+5 flat monthly Lifestyle XP** (+15 quarterly).
-
-| Track | 10 XP (1st Step) | 50 XP (Cumulative Milestone) | 100 XP (Cumulative Capstone) | Flat Lifestyle XP |
-| --- | --- | --- | --- | --- |
-| `dynasty` | `+5%` Pos. Inactive Inheritance, `+5%` Trait Strengthen | `+20%` Inactive Inheritance, `+20%` Trait Strengthen, `+10` Yrs Fertility, **`-50%` Inbreeding Chance**, **`+10%` Renown** | **`+40%` Inactive Inheritance**, **`+40%` Trait Strengthen**, **`+20` Yrs Fertility**, **`-100%` Inbreeding Chance (Immunity)**, **`+25%` Renown**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Active Focus |
-| `fury` | `+1` Advantage, `-3%` Army Maintenance | `+4` Advantage, `-12%` Army Maint, `-10%` Siege Phase Time, `+2` Knights, **`+1` Martial/Prowess per Devotion** | **`+8` Advantage**, **`-24%` Army Maint**, **`-20%` Siege Phase Time**, **`+4` Knights**, **`+2` Martial/Prowess per Devotion**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Martial |
-| `mastery` | `+5%` Lifestyle XP Mult | `+20%` Lifestyle XP Mult, `+10` Scheme Success, `-10`d Scheme Phase, **`+1` Learning per Devotion**, **`+1` Max Personal Schemes** | **`+40%` Lifestyle XP Mult**, **`+20` Scheme Success**, **`-20`d Scheme Phase**, **`+2` Learning per Devotion**, **`+2` Max Personal Schemes**, **Ignore Culture Penalties**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Learning |
-| `presence` | `+3` General Opinion, `-5%` Stress Gain | `+12` General Opinion, `-20%` Stress Gain, `+10%` Fame Impact, **`+1` Diplomacy per Devotion**, **`-10%` Short Reign**, **`+10%` Long Reign** | **`+24` General Opinion**, **`-40%` Stress Gain**, **`+20%` Fame Impact**, **`+2` Diplomacy per Devotion**, **`-20%` Short Reign**, **`+20%` Long Reign**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Diplomacy |
-| `prosperity` | `+5%` Income, `-3%` Build Cost | `+20%` Income, `-12%` Build Cost, `-10%` MaA Maint, **`+1` Stewardship per Devotion**, **`+1` Domain Limit** | **`+40%` Income**, **`-24%` Holding & Domicile Build Cost**, **`-20%` MaA Maint**, **`+2` Stewardship per Devotion**, **`+2` Domain Limit**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Stewardship |
-| `shadows` | `+5` Scheme Success, `-5` Enemy Scheme Success | `+20` Scheme Success, `-20` Enemy Scheme Success, `-10%` Enemy Max Cap, **`+1` Intrigue per Devotion**, **`+1` Max Hostile Schemes** | **`+40` Scheme Success**, **`-40` Enemy Scheme Success**, **`-20%` Enemy Max Cap**, **`+15%` Own Max Cap**, **`+2` Intrigue per Devotion**, **`+2` Max Hostile Schemes**, `no_prowess_loss_from_age = yes` | `+5` to `+50`/mo Intrigue |
+| Track | 10 XP (1st Step) | 30 XP (Cumulative) | 50 XP (Cumulative) | 70 XP (Cumulative) | 100 XP (Cumulative Capstone) |
+| --- | --- | --- | --- | --- | --- |
+| `radiance` | Vitality + `+0.1` Piety, `+1` Diplomacy | 2× Vitality + `+0.2` Piety, `+2` Diplomacy, `+1` Diplomacy / Piety Level | 3× Vitality + `+0.3` Piety, `+3` Diplomacy, `+1` Diplomacy / Piety Level, `+1` Max Personal Schemes | 4× Vitality + `+0.4` Piety, `+4` Diplomacy, `+2` Diplomacy / Piety Level, `+1` Max Personal Schemes | 5× Vitality + `+0.5` Piety, `+5` Diplomacy, `+2` Diplomacy / Piety Level, `+2` Max Personal Schemes |
+| `fury` | Vitality + `+0.1` Piety, `+1` Martial | 2× Vitality + `+0.2` Piety, `+2` Martial, `+1` Martial / Piety Level | 3× Vitality + `+0.3` Piety, `+3` Martial, `+1` Martial / Piety Level, `+1.0%` Knight Eff / Learning | 4× Vitality + `+0.4` Piety, `+4` Martial, `+2` Martial / Piety Level, `+1.0%` Knight Eff / Learning | 5× Vitality + `+0.5` Piety, `+5` Martial, `+2` Martial / Piety Level, `+2.0%` Knight Eff / Learning |
+| `fortune` | Vitality + `+0.1` Piety, `+1` Stewardship | 2× Vitality + `+0.2` Piety, `+2` Stewardship, `+1` Stewardship / Piety Level | 3× Vitality + `+0.3` Piety, `+3` Stewardship, `+1` Stewardship / Piety Level, `+10%` Income Mult | 4× Vitality + `+0.4` Piety, `+4` Stewardship, `+2` Stewardship / Piety Level, `+10%` Income Mult | 5× Vitality + `+0.5` Piety, `+5` Stewardship, `+2` Stewardship / Piety Level, `+20%` Income Mult |
+| `cunning` | Vitality + `+0.1` Piety, `+1` Intrigue | 2× Vitality + `+0.2` Piety, `+2` Intrigue, `+1` Intrigue / Piety Level | 3× Vitality + `+0.3` Piety, `+3` Intrigue, `+1` Intrigue / Piety Level, `+1` Max Hostile Schemes | 4× Vitality + `+0.4` Piety, `+4` Intrigue, `+2` Intrigue / Piety Level, `+1` Max Hostile Schemes | 5× Vitality + `+0.5` Piety, `+5` Intrigue, `+2` Intrigue / Piety Level, `+2` Max Hostile Schemes |
+| `wisdom` | Vitality + `+0.1` Piety, `+1` Learning | 2× Vitality + `+0.2` Piety, `+2` Learning, `+1` Learning / Piety Level | 3× Vitality + `+0.3` Piety, `+3` Learning, `+1` Learning / Piety Level, `+1` Personal Tenet Slot | 4× Vitality + `+0.4` Piety, `+4` Learning, `+2` Learning / Piety Level, `+1` Personal Tenet Slot | 5× Vitality + `+0.5` Piety, `+5` Learning, `+2` Learning / Piety Level, `+2` Personal Tenet Slots |
+| `ancient` | Vitality + `+0.20` Piety, `+0.20` Renown, `+0.01` Piety / Knight, `+2%` Lifestyle XP | 2× Vitality + `+0.40` Piety, `+0.40` Renown, `+0.02` Piety / Knight, `+4%` Lifestyle XP | 3× Vitality + `+0.60` Piety, `+0.60` Renown, `+0.03` Piety / Knight, `+6%` Lifestyle XP | 4× Vitality + `+0.80` Piety, `+0.80` Renown, `+0.04` Piety / Knight, `+8%` Lifestyle XP | 5× Vitality + `+1.00` Piety, `+1.00` Renown, `+0.05` Piety / Knight, `+10%` Lifestyle XP, `+1` Max Piety Level |
 
 ---
 
 ## Acquisition Triggers
 
-All routes invoke `bm_become_blood_mage_effect` or `bm_become_blood_knight_effect`:
+All routes invoke `bm_become_blood_mage_effect`:
 - `bm_blood_cultist_become_blood_mage_decision`: Blóðtrú faithful initiation duel vs Egill Skallagrímsson (`bm_geyser_duel.0001`) in Reykjavik or Tsushima (`piety_level >= 2`, costs 1 Devotion level).
 - `bm_enhance_blood_ritual_decision`: Non-faithful with occult traits/stats; identical Geyser duel (`piety_level >= 2`, costs 1 Devotion level).
 - `grant_blood_magic_interaction`: Blood Mage initiates courtier/kin (`100` Piety + Major LF or `250` Piety + Minor LF).
-- `make_blood_knight_interaction`: Blood Knight initiates kin/spouse/knight/courtier (`100` Piety + Major LF or `250` Piety + Minor LF).
 - `ask_for_blood_magic_interaction`: Non-mage asks friend/lover/soulmate/liege Mage to teach them (`250` Piety; teacher consumes 1 Superior LF).
 - `bm_get_blood_magic_from_prisoner_interaction`: Non-mage steals `lifestyle_blood_mage` from imprisoned Mage (`100` Piety, skill duel).
 - `convert_to_blood_magic_from_witch`: Witch player swaps witch trait for `lifestyle_blood_mage`.
@@ -64,9 +47,8 @@ All routes invoke `bm_become_blood_mage_effect` or `bm_become_blood_knight_effec
 
 | Component | File |
 | --- | --- |
-| Trait definitions | `common/traits/bm_blood_mage_trait.txt`, `bm_blood_knight_trait.txt`, `bm_blood_power_trait.txt` |
-| XP helpers (`add_xp_bm_dynamic`, `add_shared_bm_bk_xp`, `add_blood_knight_xp`, `add_blood_power_xp`) | `common/scripted_effects/bm_trait_track_xp_gain_effects.txt` |
+| Trait definitions | `common/traits/bm_blood_mage_trait.txt` |
+| XP helpers (`add_xp_bm_dynamic`, `add_shared_bm_bk_xp`) | `common/scripted_effects/bm_trait_track_xp_gain_effects.txt` |
 | Lifecycle & acquisition effects | `common/scripted_effects/bm_blood_mage_lifecycle_effects.txt` |
 | Portrait progression values | `common/script_values/bm_blood_mage_portrait_values.txt` |
 | Geyser initiation duels | `events/bm_geyser_duel_events.txt` |
-| Blood Power event | `events/bm_blood_power_event.txt` |

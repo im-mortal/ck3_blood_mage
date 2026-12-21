@@ -1,0 +1,374 @@
+﻿# Blood Magic Artifact Creation, Upgrading & Egill Tempering Helpers
+
+bm_create_forged_blood_artifact_effect = {
+	create_artifact = {
+		name = bm_blood_artifact_$SLOT$_$DISCIPLINE$_name
+		description = bm_blood_artifact_$SLOT$_$DISCIPLINE$_desc
+		type = $TYPE$
+		visuals = $VISUALS$
+		wealth = $WEALTH$
+		quality = $QUALITY$
+		template = bm_blood_artifact_template
+		modifier = bm_artifact_slot_$SLOT$_modifier
+		modifier = $DISC_MODIFIER$
+		save_scope_as = newly_created_artifact
+	}
+	scope:newly_created_artifact = {
+		set_artifact_rarity = $RARITY$
+		set_variable = {
+			name = bm_is_forged_blood_artifact
+			value = yes
+		}
+		set_variable = {
+			name = bm_blood_artifact_discipline
+			value = flag:$DISCIPLINE$
+		}
+	}
+}
+
+bm_create_forged_blood_artifact_by_slot_effect = {
+	if = {
+		limit = { var:bm_forge_slot ?= flag:weapon }
+		bm_create_forged_blood_artifact_effect = {
+			SLOT = weapon
+			TYPE = sword
+			VISUALS = sword
+			DISCIPLINE = $DISCIPLINE$
+			WEALTH = $WEALTH$
+			QUALITY = $QUALITY$
+			DISC_MODIFIER = $DISC_MODIFIER$
+			RARITY = $RARITY$
+		}
+	}
+	else_if = {
+		limit = { var:bm_forge_slot ?= flag:regalia }
+		bm_create_forged_blood_artifact_effect = {
+			SLOT = regalia
+			TYPE = regalia_simple
+			VISUALS = regalia
+			DISCIPLINE = $DISCIPLINE$
+			WEALTH = $WEALTH$
+			QUALITY = $QUALITY$
+			DISC_MODIFIER = $DISC_MODIFIER$
+			RARITY = $RARITY$
+		}
+	}
+	else_if = {
+		limit = { var:bm_forge_slot ?= flag:armor }
+		bm_create_forged_blood_artifact_effect = {
+			SLOT = armor
+			TYPE = armor_plate
+			VISUALS = armor
+			DISCIPLINE = $DISCIPLINE$
+			WEALTH = $WEALTH$
+			QUALITY = $QUALITY$
+			DISC_MODIFIER = $DISC_MODIFIER$
+			RARITY = $RARITY$
+		}
+	}
+	else_if = {
+		limit = { var:bm_forge_slot ?= flag:crown }
+		bm_create_forged_blood_artifact_effect = {
+			SLOT = crown
+			TYPE = helmet_simple
+			VISUALS = crown
+			DISCIPLINE = $DISCIPLINE$
+			WEALTH = $WEALTH$
+			QUALITY = $QUALITY$
+			DISC_MODIFIER = $DISC_MODIFIER$
+			RARITY = $RARITY$
+		}
+	}
+	else = {
+		bm_create_forged_blood_artifact_effect = {
+			SLOT = trinket
+			TYPE = miscellaneous
+			VISUALS = ring
+			DISCIPLINE = $DISCIPLINE$
+			WEALTH = $WEALTH$
+			QUALITY = $QUALITY$
+			DISC_MODIFIER = $DISC_MODIFIER$
+			RARITY = $RARITY$
+		}
+	}
+}
+
+bm_forge_blood_artifact_effect = {
+	# Expects flag:weapon/regalia/armor/crown/trinket saved in var:bm_forge_slot
+	# $DISCIPLINE$ = radiance | fury | fortune | cunning | wisdom | ancient
+	# $SKILL$ = diplomacy | martial | stewardship | intrigue | learning
+	# 100-weight $SKILL$ duel anchored at 10 (scope:duel_value = $SKILL$ - 10):
+	# Famed (Tier 3) is 0% at <=10 skill, +1% per 2 skill (+0.5/pt), capped at 50% (110+ skill).
+	blood_magic_used_major = yes
+	add_character_flag = {
+		flag = bm_forge_artifact_cooldown
+		years = 5
+	}
+	duel = {
+		skill = $SKILL$
+		value = 10
+		0 = {
+			desc = bm_blood_artifact_forge_famed_tt
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 0.5
+				min = 0
+				max = 50
+			}
+			send_interface_toast = {
+				type = bm_event_toast_effect_good
+				title = bm_blood_artifact_forged_famed_toast
+				left_icon = root
+				add_xp_bm_dynamic = {
+					TRACK = wisdom
+					XP = 5
+				}
+				bm_create_forged_blood_artifact_by_slot_effect = {
+					DISCIPLINE = $DISCIPLINE$
+					WEALTH = 70
+					QUALITY = 70
+					DISC_MODIFIER = bm_artifact_disc_$DISCIPLINE$_famed_modifier
+					RARITY = famed
+				}
+			}
+		}
+		20 = {
+			desc = bm_blood_artifact_forge_masterwork_tt
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 0.5
+				min = -10
+				max = 20
+			}
+			send_interface_toast = {
+				type = bm_event_toast_effect_good
+				title = bm_blood_artifact_forged_masterwork_toast
+				left_icon = root
+				add_xp_bm_dynamic = {
+					TRACK = wisdom
+					XP = 3
+				}
+				bm_create_forged_blood_artifact_by_slot_effect = {
+					DISCIPLINE = $DISCIPLINE$
+					WEALTH = 40
+					QUALITY = 40
+					DISC_MODIFIER = bm_artifact_disc_$DISCIPLINE$_modifier
+					RARITY = masterwork
+				}
+			}
+		}
+		40 = {
+			desc = bm_blood_artifact_forge_common_tt
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -0.35
+				min = -35
+				max = 0
+			}
+			send_interface_toast = {
+				type = bm_event_toast_effect_good
+				title = bm_blood_artifact_forged_common_toast
+				left_icon = root
+				add_xp_bm_dynamic = {
+					TRACK = wisdom
+					XP = 2
+				}
+				bm_create_forged_blood_artifact_by_slot_effect = {
+					DISCIPLINE = $DISCIPLINE$
+					WEALTH = 20
+					QUALITY = 20
+					DISC_MODIFIER = bm_artifact_disc_$DISCIPLINE$_common_modifier
+					RARITY = common
+				}
+			}
+		}
+		25 = {
+			desc = bm_blood_artifact_forge_fail_tt
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -0.5
+				min = -20
+				max = 5
+			}
+			send_interface_toast = {
+				type = bm_event_toast_effect_bad
+				title = bm_blood_artifact_forge_failed_toast
+				left_icon = root
+				add_character_modifier = { modifier = lifeforce_modifier_minor }
+				add_stress = 15
+			}
+		}
+		15 = {
+			desc = bm_blood_artifact_forge_crit_fail_tt
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -0.15
+				min = -15
+				max = 0
+			}
+			send_interface_toast = {
+				type = bm_event_toast_effect_bad
+				title = bm_blood_artifact_forge_crit_failed_toast
+				left_icon = root
+				increase_wounds_no_death_effect = { REASON = magic }
+				add_stress = 35
+			}
+		}
+	}
+	remove_variable = bm_forge_slot
+}
+
+bm_upgrade_blood_artifact_effect = {
+	$ARTIFACT$ = { save_scope_as = bm_upgrade_target }
+	add_piety = -250
+	blood_magic_used_major = yes
+	if = {
+		limit = { scope:bm_upgrade_target = { rarity = common } }
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_blood_artifact_upgraded_masterwork_toast
+			left_icon = root
+			custom_tooltip = bm_blood_artifact_upgraded_masterwork_tt
+			hidden_effect = {
+				scope:bm_upgrade_target = {
+					set_artifact_rarity = masterwork
+					set_max_durability = 75
+					if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:radiance }
+						remove_artifact_modifier = bm_artifact_disc_radiance_common_modifier
+						add_artifact_modifier = bm_artifact_disc_radiance_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:fury }
+						remove_artifact_modifier = bm_artifact_disc_fury_common_modifier
+						add_artifact_modifier = bm_artifact_disc_fury_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:fortune }
+						remove_artifact_modifier = bm_artifact_disc_fortune_common_modifier
+						add_artifact_modifier = bm_artifact_disc_fortune_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:cunning }
+						remove_artifact_modifier = bm_artifact_disc_cunning_common_modifier
+						add_artifact_modifier = bm_artifact_disc_cunning_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:wisdom }
+						remove_artifact_modifier = bm_artifact_disc_wisdom_common_modifier
+						add_artifact_modifier = bm_artifact_disc_wisdom_modifier
+					}
+					else = {
+						remove_artifact_modifier = bm_artifact_disc_ancient_common_modifier
+						add_artifact_modifier = bm_artifact_disc_ancient_modifier
+					}
+				}
+			}
+			add_xp_bm_dynamic = { TRACK = wisdom XP = 2 }
+		}
+	}
+	else_if = {
+		limit = { scope:bm_upgrade_target = { rarity = masterwork } }
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_blood_artifact_upgraded_famed_toast
+			left_icon = root
+			custom_tooltip = bm_blood_artifact_upgraded_famed_tt
+			hidden_effect = {
+				scope:bm_upgrade_target = {
+					set_artifact_rarity = famed
+					set_max_durability = 100
+					if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:radiance }
+						remove_artifact_modifier = bm_artifact_disc_radiance_modifier
+						add_artifact_modifier = bm_artifact_disc_radiance_famed_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:fury }
+						remove_artifact_modifier = bm_artifact_disc_fury_modifier
+						add_artifact_modifier = bm_artifact_disc_fury_famed_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:fortune }
+						remove_artifact_modifier = bm_artifact_disc_fortune_modifier
+						add_artifact_modifier = bm_artifact_disc_fortune_famed_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:cunning }
+						remove_artifact_modifier = bm_artifact_disc_cunning_modifier
+						add_artifact_modifier = bm_artifact_disc_cunning_famed_modifier
+					}
+					else_if = {
+						limit = { var:bm_blood_artifact_discipline ?= flag:wisdom }
+						remove_artifact_modifier = bm_artifact_disc_wisdom_modifier
+						add_artifact_modifier = bm_artifact_disc_wisdom_famed_modifier
+					}
+					else = {
+						remove_artifact_modifier = bm_artifact_disc_ancient_modifier
+						add_artifact_modifier = bm_artifact_disc_ancient_famed_modifier
+					}
+				}
+			}
+			add_xp_bm_dynamic = { TRACK = wisdom XP = 3 }
+		}
+	}
+}
+
+bm_temper_blood_artifact_effect = {
+	$ARTIFACT$ = {
+		set_artifact_rarity = illustrious
+		set_max_durability = 150
+		set_variable = {
+			name = bm_artifact_tempered
+			value = yes
+		}
+		if = {
+			limit = { var:bm_blood_artifact_discipline ?= flag:radiance }
+			add_artifact_modifier = bm_artifact_tempered_radiance_modifier
+		}
+		else_if = {
+			limit = { var:bm_blood_artifact_discipline ?= flag:fury }
+			add_artifact_modifier = bm_artifact_tempered_fury_modifier
+		}
+		else_if = {
+			limit = { var:bm_blood_artifact_discipline ?= flag:fortune }
+			add_artifact_modifier = bm_artifact_tempered_fortune_modifier
+		}
+		else_if = {
+			limit = { var:bm_blood_artifact_discipline ?= flag:cunning }
+			add_artifact_modifier = bm_artifact_tempered_cunning_modifier
+		}
+		else_if = {
+			limit = { var:bm_blood_artifact_discipline ?= flag:wisdom }
+			add_artifact_modifier = bm_artifact_tempered_wisdom_modifier
+		}
+		else = {
+			add_artifact_modifier = bm_artifact_tempered_ancient_modifier
+		}
+	}
+}
+
+bm_temper_duel_win_effect = {
+	send_interface_toast = {
+		type = bm_event_toast_effect_good
+		title = bm_blood_artifact_tempered_toast
+		left_icon = root
+		right_icon = scope:bm_egill
+		custom_tooltip = bm_blood_artifact_tempered_tt
+		hidden_effect = {
+			bm_temper_blood_artifact_effect = { ARTIFACT = scope:bm_temper_target }
+		}
+		add_xp_bm_dynamic = { TRACK = $TRACK$ XP = 5 }
+	}
+}
+
+bm_temper_duel_fail_effect = {
+	send_interface_toast = {
+		type = bm_event_toast_effect_bad
+		title = bm_blood_artifact_temper_failed_toast
+		left_icon = root
+		right_icon = scope:bm_egill
+		increase_wounds_no_death_effect = { REASON = fight }
+		add_stress = 25
+	}
+}

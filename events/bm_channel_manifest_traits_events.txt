@@ -6,6 +6,9 @@ bm_channel_manifest_traits.001 = {
 	title = bm_channel_manifest_traits.001.title
 	desc = bm_channel_manifest_traits.001.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -19,6 +22,11 @@ bm_channel_manifest_traits.001 = {
 			NOT = { has_trait_rank = { trait = intellect_good rank >= 3 } }
 			piety >= bm_manifest_traits_intellect_piety_cost
 			trigger_if = {
+				limit = { has_trait = lifestyle_bm_acolyte }
+				NOT = { has_trait = intellect_good }
+				piety_level >= 2
+			}
+			trigger_else_if = {
 				limit = { has_trait = intellect_good_2 }
 				piety_level >= 4
 			}
@@ -39,7 +47,7 @@ bm_channel_manifest_traits.001 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_intellect_duel_effect = yes
 		ai_chance = {
@@ -58,6 +66,11 @@ bm_channel_manifest_traits.001 = {
 			NOT = { has_trait_rank = { trait = physique_good rank >= 3 } }
 			piety >= bm_manifest_traits_physique_piety_cost
 			trigger_if = {
+				limit = { has_trait = lifestyle_bm_acolyte }
+				NOT = { has_trait = physique_good }
+				piety_level >= 2
+			}
+			trigger_else_if = {
 				limit = { has_trait = physique_good_2 }
 				piety_level >= 4
 			}
@@ -78,7 +91,7 @@ bm_channel_manifest_traits.001 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_physique_duel_effect = yes
 		ai_chance = {
@@ -97,6 +110,11 @@ bm_channel_manifest_traits.001 = {
 			NOT = { has_trait_rank = { trait = beauty_good rank >= 3 } }
 			piety >= bm_manifest_traits_beauty_piety_cost
 			trigger_if = {
+				limit = { has_trait = lifestyle_bm_acolyte }
+				NOT = { has_trait = beauty_good }
+				piety_level >= 2
+			}
+			trigger_else_if = {
 				limit = { has_trait = beauty_good_2 }
 				piety_level >= 4
 			}
@@ -117,7 +135,7 @@ bm_channel_manifest_traits.001 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_beauty_duel_effect = yes
 		ai_chance = {
@@ -143,6 +161,9 @@ bm_channel_manifest_traits.002 = {
 	title = bm_channel_manifest_traits.002.title
 	desc = bm_channel_manifest_traits.002.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 
 	left_portrait = {
 		character = root
@@ -168,7 +189,7 @@ bm_channel_manifest_traits.002 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_superior_intellect_duel_effect = yes
 		ai_chance = {
@@ -199,7 +220,7 @@ bm_channel_manifest_traits.002 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_superior_physique_duel_effect = yes
 		ai_chance = {
@@ -230,7 +251,7 @@ bm_channel_manifest_traits.002 = {
 		}
 		add_character_flag = {
 			flag = bm_manifest_traits_cooldown
-			years = 5
+			years = 2
 		}
 		bm_manifest_superior_beauty_duel_effect = yes
 		ai_chance = {

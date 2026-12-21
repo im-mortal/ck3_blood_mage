@@ -6,6 +6,9 @@ bm_interpersonal_events.0001 = {
 	title = bm_interpersonal_events.0001.t
 	desc = bm_interpersonal_events.0001.desc
 	theme = love
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 	left_portrait = {
 		character = root
 		animation = flirtation
@@ -16,10 +19,7 @@ bm_interpersonal_events.0001 = {
 	}
 
 	trigger = {
-		OR = {
-			has_trait = lifestyle_blood_mage
-			has_trait = lifestyle_blood_knight
-		}
+		is_blood_mage_any_tier_trigger = yes
 		OR = {
 			any_relation = { type = soulmate is_alive = yes }
 			any_relation = { type = lover is_alive = yes }
@@ -74,22 +74,9 @@ bm_interpersonal_events.0001 = {
 				add_stress = -30
 			}
 			add_stress = -30
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = benediction
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = benediction
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
+			add_blood_mage_xp = {
+				TRACK = radiance
+				XP = 1
 			}
 		}
 	}
@@ -114,40 +101,25 @@ bm_interpersonal_events.0001 = {
 			else = {
 				add_character_modifier = { modifier = lifeforce_modifier_minor }
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = hematurgy
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = slaughter
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
+			add_blood_mage_xp = {
+				TRACK = cunning
+				XP = 1
 			}
 		}
 	}
 
-	# Option C: Initiate into Crimson Mysteries
+	# Option C: Initiate into Blood Mysteries
 	option = {
 		name = bm_interpersonal_events.0001.c
 		trigger = {
 			scope:partner = {
-				NOT = { has_trait = lifestyle_blood_mage }
-				NOT = { has_trait = lifestyle_blood_knight }
+				NOT = { is_blood_mage_any_tier_trigger = yes }
 			}
 			has_character_modifier = lifeforce_modifier_major
 		}
 		show_as_unavailable = {
 			scope:partner = {
-				NOT = { has_trait = lifestyle_blood_mage }
-				NOT = { has_trait = lifestyle_blood_knight }
+				NOT = { is_blood_mage_any_tier_trigger = yes }
 			}
 		}
 		send_interface_toast = {
@@ -155,30 +127,11 @@ bm_interpersonal_events.0001 = {
 			left_icon = root
 			right_icon = scope:partner
 			blood_magic_used_major = yes
-			if = {
-				limit = { root = { has_trait = lifestyle_blood_mage } }
-				scope:partner = { bm_become_blood_mage_effect = yes }
-			}
-			else = {
-				scope:partner = { bm_become_blood_knight_effect = yes }
-			}
+			scope:partner = { bm_become_blood_mage_effect = yes }
 			set_relation_soulmate = scope:partner
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = bloodline
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = benediction
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
+			add_blood_mage_xp = {
+				TRACK = fortune
+				XP = 1
 			}
 		}
 	}
@@ -190,6 +143,9 @@ bm_interpersonal_events.0002 = {
 	title = bm_interpersonal_events.0002.t
 	desc = bm_interpersonal_events.0002.desc
 	theme = family
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 	left_portrait = {
 		character = root
 		animation = worry
@@ -200,10 +156,7 @@ bm_interpersonal_events.0002 = {
 	}
 
 	trigger = {
-		OR = {
-			has_trait = lifestyle_blood_mage
-			has_trait = lifestyle_blood_knight
-		}
+		is_blood_mage_any_tier_trigger = yes
 		OR = {
 			any_child = {
 				is_alive = yes
@@ -275,22 +228,9 @@ bm_interpersonal_events.0002 = {
 					opinion = 20
 				}
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = bloodline
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = enlightenment
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
+			add_blood_mage_xp = {
+				TRACK = fortune
+				XP = 1
 			}
 		}
 	}
@@ -310,40 +250,15 @@ bm_interpersonal_events.0002 = {
 			right_icon = scope:child
 			blood_magic_used_major = yes
 			scope:child = {
-				if = {
-					limit = { root = { has_trait = lifestyle_blood_mage } }
-					bm_become_blood_mage_effect = yes
-					add_trait_xp = {
-						trait = lifestyle_blood_mage
-						track = enlightenment
-						value = 10
-					}
-				}
-				else = {
-					bm_become_blood_knight_effect = yes
-					add_trait_xp = {
-						trait = lifestyle_blood_knight
-						track = enlightenment
-						value = 10
-					}
+				bm_become_blood_mage_effect = yes
+				bm_add_blood_mage_xp_effect = {
+					TRACK = wisdom
+					XP = 10
 				}
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = bloodline
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = enlightenment
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
+			add_blood_mage_xp = {
+				TRACK = fortune
+				XP = 2
 			}
 		}
 	}
@@ -357,7 +272,7 @@ bm_interpersonal_events.0002 = {
 			right_icon = scope:child
 			add_piety = 75
 			add_shared_bm_bk_xp = {
-				TRACK = enlightenment
+				TRACK = wisdom
 				XP = 1
 			}
 		}
@@ -370,6 +285,9 @@ bm_interpersonal_events.0003 = {
 	title = bm_interpersonal_events.0003.t
 	desc = bm_interpersonal_events.0003.desc
 	theme = war
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 	left_portrait = {
 		character = root
 		animation = personality_bold
@@ -380,10 +298,7 @@ bm_interpersonal_events.0003 = {
 	}
 
 	trigger = {
-		OR = {
-			has_trait = lifestyle_blood_mage
-			has_trait = lifestyle_blood_knight
-		}
+		is_blood_mage_any_tier_trigger = yes
 		any_knight = {
 			is_alive = yes
 			NOT = { this = root }
@@ -417,25 +332,9 @@ bm_interpersonal_events.0003 = {
 					opinion = 25
 				}
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = bloodline
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = vanguard
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
-				scope:knight = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
+			add_blood_mage_xp = {
+				TRACK = fury
+				XP = 1
 			}
 		}
 	}
@@ -448,19 +347,9 @@ bm_interpersonal_events.0003 = {
 			left_icon = root
 			right_icon = scope:knight
 			add_character_modifier = { modifier = lifeforce_modifier_major }
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = hematurgy
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = slaughter
-					XP = 1
-				}
+			add_blood_mage_xp = {
+				TRACK = cunning
+				XP = 1
 			}
 			scope:knight = {
 				add_opinion = {
@@ -468,9 +357,6 @@ bm_interpersonal_events.0003 = {
 					modifier = magic_opinion_negative
 					opinion = -15
 				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
 			}
 		}
 	}
@@ -484,7 +370,7 @@ bm_interpersonal_events.0003 = {
 			right_icon = scope:knight
 			add_piety = 150
 			add_shared_bm_bk_xp = {
-				TRACK = enlightenment
+				TRACK = wisdom
 				XP = 1
 			}
 		}
@@ -497,6 +383,9 @@ bm_interpersonal_events.0004 = {
 	title = bm_interpersonal_events.0004.t
 	desc = bm_interpersonal_events.0004.desc
 	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 	left_portrait = {
 		character = root
 		animation = personality_mystical
@@ -507,13 +396,10 @@ bm_interpersonal_events.0004 = {
 	}
 
 	trigger = {
-		OR = {
-			has_trait = lifestyle_blood_mage
-			has_trait = lifestyle_blood_knight
-		}
+		is_blood_mage_any_tier_trigger = yes
 		any_courtier = {
 			is_alive = yes
-			house ?= house:bm_house_golem
+			bm_is_blood_golem_trigger = yes
 		}
 	}
 
@@ -522,7 +408,7 @@ bm_interpersonal_events.0004 = {
 		random_courtier = {
 			limit = {
 				is_alive = yes
-				house ?= house:bm_house_golem
+				bm_is_blood_golem_trigger = yes
 			}
 			save_scope_as = golem
 		}
@@ -563,19 +449,9 @@ bm_interpersonal_events.0004 = {
 					years = 10
 				}
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = bloodline
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = enlightenment
-					XP = 1
-				}
+			add_blood_mage_xp = {
+				TRACK = fortune
+				XP = 1
 			}
 		}
 	}
@@ -597,7 +473,7 @@ bm_interpersonal_events.0004 = {
 				}
 			}
 			add_shared_bm_bk_xp = {
-				TRACK = enlightenment
+				TRACK = wisdom
 				XP = 1
 			}
 		}
@@ -611,28 +487,15 @@ bm_interpersonal_events.0004 = {
 			left_icon = root
 			right_icon = scope:golem
 			add_character_modifier = { modifier = lifeforce_modifier_major }
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = hematurgy
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = slaughter
-					XP = 1
-				}
+			add_blood_mage_xp = {
+				TRACK = cunning
+				XP = 1
 			}
 			scope:golem = {
 				add_character_modifier = {
 					modifier = bm_siphoned_golem_modifier
 					years = 5
 				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
 			}
 		}
 	}
@@ -644,6 +507,9 @@ bm_interpersonal_events.0005 = {
 	title = bm_interpersonal_events.0005.t
 	desc = bm_interpersonal_events.0005.desc
 	theme = intrigue
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
 	left_portrait = {
 		character = root
 		animation = anger
@@ -654,16 +520,12 @@ bm_interpersonal_events.0005 = {
 	}
 
 	trigger = {
-		OR = {
-			has_trait = lifestyle_blood_mage
-			has_trait = lifestyle_blood_knight
-		}
+		is_blood_mage_any_tier_trigger = yes
 		any_courtier = {
 			is_alive = yes
 			is_adult = yes
-			NOT = { has_trait = lifestyle_blood_mage }
-			NOT = { has_trait = lifestyle_blood_knight }
-			NOT = { house ?= house:bm_house_golem }
+			NOT = { is_blood_mage_any_tier_trigger = yes }
+			NOT = { bm_is_blood_golem_trigger = yes }
 		}
 	}
 
@@ -673,9 +535,8 @@ bm_interpersonal_events.0005 = {
 			limit = {
 				is_alive = yes
 				is_adult = yes
-				NOT = { has_trait = lifestyle_blood_mage }
-				NOT = { has_trait = lifestyle_blood_knight }
-				NOT = { house ?= house:bm_house_golem }
+				NOT = { is_blood_mage_any_tier_trigger = yes }
+				NOT = { bm_is_blood_golem_trigger = yes }
 			}
 			save_scope_as = courtier
 		}
@@ -699,25 +560,9 @@ bm_interpersonal_events.0005 = {
 					right_icon = scope:courtier
 					add_character_modifier = { modifier = lifeforce_modifier_minor }
 					add_dread = 15
-					if = {
-						limit = { has_trait = lifestyle_blood_mage }
-						add_blood_mage_xp = {
-							TRACK = hematurgy
-							XP = 1
-						}
-					}
-					else_if = {
-						limit = { has_trait = lifestyle_blood_knight }
-						add_blood_knight_xp = {
-							TRACK = slaughter
-							XP = 1
-						}
-					}
-					scope:courtier = {
-						add_character_modifier = { modifier = lifedrained_modifier }
-					}
-					hidden_effect = {
-						bm_recount_lifeforce_stacks_effect = yes
+					add_blood_mage_xp = {
+						TRACK = cunning
+						XP = 1
 					}
 				}
 			}
@@ -770,25 +615,9 @@ bm_interpersonal_events.0005 = {
 				type = loyalty_hook
 				target = scope:courtier
 			}
-			if = {
-				limit = { has_trait = lifestyle_blood_mage }
-				add_blood_mage_xp = {
-					TRACK = benediction
-					XP = 1
-				}
-			}
-			else_if = {
-				limit = { has_trait = lifestyle_blood_knight }
-				add_blood_knight_xp = {
-					TRACK = benediction
-					XP = 1
-				}
-			}
-			hidden_effect = {
-				bm_recount_lifeforce_stacks_effect = yes
-				scope:courtier = {
-					bm_recount_lifeforce_stacks_effect = yes
-				}
+			add_blood_mage_xp = {
+				TRACK = radiance
+				XP = 1
 			}
 		}
 	}
@@ -800,10 +629,1375 @@ bm_interpersonal_events.0005 = {
 			title = bm_interpersonal_events.0005.c.toast
 			left_icon = root
 			add_shared_bm_bk_xp = {
-				TRACK = enlightenment
+				TRACK = wisdom
 				XP = 1
 			}
 			add_stress = -20
+		}
+	}
+}
+
+# Event 6: The Red Thirst (Overdrain / Exhaustion Consequence)
+bm_interpersonal_events.0006 = {
+	type = character_event
+	title = bm_interpersonal_events.0006.t
+	desc = bm_interpersonal_events.0006.desc
+	theme = medicine
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	right_portrait = {
+		character = scope:prey
+		animation = idle
+	}
+
+	trigger = {
+		is_blood_mage_any_tier_trigger = yes
+		OR = {
+			has_character_modifier = bm_overdrained_modifier
+			has_character_modifier = lifeforce_modifier_negative_minor
+			has_character_modifier = lifeforce_modifier_negative_major
+			has_character_modifier = lifeforce_modifier_negative_superior
+		}
+		any_courtier = {
+			is_alive = yes
+			is_adult = yes
+			NOT = { is_close_family_of = root }
+			NOT = { bm_is_blood_golem_trigger = yes }
+		}
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		random_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				NOT = { is_close_family_of = root }
+				NOT = { bm_is_blood_golem_trigger = yes }
+			}
+			save_scope_as = prey
+		}
+	}
+
+	# Option A: Endure the fever
+	option = {
+		name = bm_interpersonal_events.0006.a
+		send_interface_toast = {
+			title = bm_interpersonal_events.0006.a.toast
+			left_icon = root
+			add_stress = 30
+			bm_add_blood_mage_xp_effect = {
+				TRACK = wisdom
+				XP = 2
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Option B: Feed secretly on a courtier
+	option = {
+		name = bm_interpersonal_events.0006.b
+		duel = {
+			skill = intrigue
+			target = scope:prey
+			60 = {
+				desc = bm_interpersonal_events.0006.b.win
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0006.b.win.toast
+					left_icon = root
+					right_icon = scope:prey
+					add_character_modifier = { modifier = lifeforce_modifier_minor }
+					bm_add_blood_mage_xp_effect = {
+						TRACK = cunning
+						XP = 2
+					}
+				}
+			}
+			40 = {
+				desc = bm_interpersonal_events.0006.b.lose
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0006.b.lose.toast
+					left_icon = root
+					right_icon = scope:prey
+					add_stress = 20
+					scope:prey = {
+						add_opinion = {
+							target = root
+							modifier = magic_opinion_negative
+							opinion = -30
+						}
+					}
+				}
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	# Option C: Steady yourself by burning 1 Minor Lifeforce
+	option = {
+		name = bm_interpersonal_events.0006.c
+		trigger = {
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0006.c.toast
+			left_icon = root
+			remove_character_modifier = lifeforce_modifier_minor
+			if = {
+				limit = { has_character_modifier = bm_overdrained_modifier }
+				remove_character_modifier = bm_overdrained_modifier
+			}
+			add_stress = -15
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# Event 7: Weight of Eighty-Five Winters (Age 85+ Track Milestone)
+bm_interpersonal_events.0007 = {
+	type = character_event
+	title = bm_interpersonal_events.0007.t
+	desc = bm_interpersonal_events.0007.desc
+	theme = learning
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	trigger = {
+		is_ai = no
+		is_blood_mage_any_tier_trigger = yes
+		age >= 85
+		NOT = { has_character_flag = bm_age_85_milestone_done }
+	}
+
+	immediate = {
+		add_character_flag = bm_age_85_milestone_done
+	}
+
+	# Option A: Wisdom
+	option = {
+		name = bm_interpersonal_events.0007.a
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0007.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 5 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	# Option B: Fortune
+	option = {
+		name = bm_interpersonal_events.0007.b
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0007.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = fortune XP = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option C: Radiance
+	option = {
+		name = bm_interpersonal_events.0007.c
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0007.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option D: Cunning
+	option = {
+		name = bm_interpersonal_events.0007.d
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0007.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = cunning XP = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option E: Fury
+	option = {
+		name = bm_interpersonal_events.0007.e
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0007.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = fury XP = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 8: A Challenger in Crimson (Wandering Rival Mage)
+bm_interpersonal_events.0008 = {
+	type = character_event
+	title = bm_interpersonal_events.0008.t
+	desc = bm_interpersonal_events.0008.desc
+	theme = martial
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:challenger
+		animation = aggressive_sword
+	}
+
+	trigger = {
+		is_blood_mage_tier_2_or_higher_trigger = yes
+		is_imprisoned = no
+		is_incapable = no
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		hidden_effect = {
+			create_character = {
+				template = traveller_character_template
+				save_scope_as = challenger
+				location = root.location
+				culture = root.culture
+				faith = root.faith
+			}
+			scope:challenger = {
+				bm_become_blood_mage_tier_2_effect = yes
+			}
+		}
+	}
+
+	# Option A: Accept an Occult Duel
+	option = {
+		name = bm_interpersonal_events.0008.a
+		duel = {
+			skills = { learning prowess }
+			target = scope:challenger
+			55 = {
+				desc = bm_interpersonal_events.0008.a.win
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0008.a.win.toast
+					left_icon = root
+					right_icon = scope:challenger
+					add_character_modifier = { modifier = lifeforce_modifier_major }
+					bm_add_blood_mage_xp_effect = {
+						TRACK = fury
+						XP = 4
+					}
+					bm_add_blood_mage_xp_effect = {
+						TRACK = wisdom
+						XP = 2
+					}
+				}
+			}
+			45 = {
+				desc = bm_interpersonal_events.0008.a.lose
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0008.a.lose.toast
+					left_icon = root
+					right_icon = scope:challenger
+					increase_wounds_no_death_effect = { REASON = fight }
+					temporary_negative_lifeforce_effect_minor = yes
+				}
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+
+	# Option B: Invite the challenger into your court
+	option = {
+		name = bm_interpersonal_events.0008.b
+		duel = {
+			skills = { diplomacy learning }
+			target = scope:challenger
+			55 = {
+				desc = bm_interpersonal_events.0008.b.win
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0008.b.win.toast
+					left_icon = root
+					right_icon = scope:challenger
+					add_courtier = scope:challenger
+					scope:challenger = {
+						add_opinion = {
+							target = root
+							modifier = magic_opinion_positive
+							opinion = 25
+						}
+					}
+					bm_add_blood_mage_xp_effect = {
+						TRACK = radiance
+						XP = 2
+					}
+					hidden_effect = {
+						bm_refresh_blood_magic_rosters_effect = yes
+					}
+				}
+			}
+			45 = {
+				desc = bm_interpersonal_events.0008.b.lose
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0008.b.lose.toast
+					left_icon = root
+					right_icon = scope:challenger
+					add_stress = 15
+					add_prestige = -25
+				}
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Option C: Turn them away at the gate
+	option = {
+		name = bm_interpersonal_events.0008.c
+		add_prestige = -50
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 9: Fractured Clay (Blood Golem Maintenance)
+bm_interpersonal_events.0009 = {
+	type = character_event
+	title = bm_interpersonal_events.0009.t
+	desc = bm_interpersonal_events.0009.desc
+	theme = witchcraft
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_mystical
+	}
+	right_portrait = {
+		character = scope:golem
+		animation = pain
+	}
+
+	trigger = {
+		is_blood_mage_any_tier_trigger = yes
+		any_courtier = {
+			is_alive = yes
+			bm_is_blood_golem_trigger = yes
+		}
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		random_courtier = {
+			limit = {
+				is_alive = yes
+				bm_is_blood_golem_trigger = yes
+			}
+			save_scope_as = golem
+		}
+	}
+
+	# Option A: Feed Minor Lifeforce into its bindings
+	option = {
+		name = bm_interpersonal_events.0009.a
+		trigger = {
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0009.a.toast
+			left_icon = root
+			right_icon = scope:golem
+			blood_magic_used_minor = yes
+			scope:golem = {
+				add_character_modifier = {
+					modifier = bm_reinforced_golem_modifier
+					years = 5
+				}
+				bm_refuel_blood_golem_effect = { XP = 25 }
+			}
+			bm_add_blood_mage_xp_effect = {
+				TRACK = fortune
+				XP = 2
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+
+	# Option B: Reinforce the runes by will alone (Learning check)
+	option = {
+		name = bm_interpersonal_events.0009.b
+		duel = {
+			skill = learning
+			value = 18
+			60 = {
+				desc = bm_interpersonal_events.0009.b.win
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0009.b.win.toast
+					left_icon = root
+					right_icon = scope:golem
+					bm_add_blood_mage_xp_effect = {
+						TRACK = wisdom
+						XP = 2
+					}
+					scope:golem = {
+						add_character_modifier = {
+							modifier = bm_reinforced_golem_modifier
+							years = 3
+						}
+						bm_refuel_blood_golem_effect = { XP = 15 }
+					}
+				}
+			}
+			40 = {
+				desc = bm_interpersonal_events.0009.b.lose
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -2.0
+					min = -35
+					max = 35
+				}
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0009.b.lose.toast
+					left_icon = root
+					right_icon = scope:golem
+					increase_wounds_no_death_effect = { REASON = lifedrain_reason }
+					scope:golem = {
+						add_character_modifier = {
+							modifier = bm_siphoned_golem_modifier
+							years = 3
+						}
+					}
+				}
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Option C: Let the construct weaken
+	option = {
+		name = bm_interpersonal_events.0009.c
+		send_interface_toast = {
+			title = bm_interpersonal_events.0009.c.toast
+			left_icon = root
+			right_icon = scope:golem
+			scope:golem = {
+				add_character_modifier = {
+					modifier = bm_siphoned_golem_modifier
+					years = 3
+				}
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 10: The Eager Acolyte (Court / Dynasty Mentorship)
+bm_interpersonal_events.0010 = {
+	type = character_event
+	title = bm_interpersonal_events.0010.t
+	desc = bm_interpersonal_events.0010.desc
+	theme = learning
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:acolyte
+		animation = admiration
+	}
+
+	trigger = {
+		is_blood_mage_tier_2_or_higher_trigger = yes
+		any_courtier = {
+			is_alive = yes
+			age >= 12
+			has_trait = lifestyle_bm_acolyte
+			NOT = { this = root }
+		}
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		random_courtier = {
+			limit = {
+				is_alive = yes
+				age >= 12
+				has_trait = lifestyle_bm_acolyte
+				NOT = { this = root }
+			}
+			save_scope_as = acolyte
+		}
+	}
+
+	# Option A: Drill them in steel and fury
+	option = {
+		name = bm_interpersonal_events.0010.a
+		send_interface_toast = {
+			title = bm_interpersonal_events.0010.a.toast
+			left_icon = root
+			right_icon = scope:acolyte
+			bm_add_blood_mage_xp_effect = {
+				TRACK = fury
+				XP = 3
+			}
+			scope:acolyte = {
+				bm_add_blood_mage_xp_effect = {
+					TRACK = fury
+					XP = 3
+				}
+				random = {
+					chance = 25
+					increase_wounds_no_death_effect = { REASON = fight }
+				}
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+
+	# Option B: Share quiet arcane study
+	option = {
+		name = bm_interpersonal_events.0010.b
+		trigger = {
+			piety >= 50
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		add_piety = -50
+		send_interface_toast = {
+			title = bm_interpersonal_events.0010.b.toast
+			left_icon = root
+			right_icon = scope:acolyte
+			bm_add_blood_mage_xp_effect = {
+				TRACK = wisdom
+				XP = 3
+			}
+			scope:acolyte = {
+				bm_add_blood_mage_xp_effect = {
+					TRACK = wisdom
+					XP = 3
+				}
+				add_opinion = {
+					target = root
+					modifier = magic_opinion_positive
+					opinion = 15
+				}
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Option C: Infuse them with a drop of Major Lifeforce
+	option = {
+		name = bm_interpersonal_events.0010.c
+		trigger = {
+			has_character_modifier = lifeforce_modifier_major
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0010.c.toast
+			left_icon = root
+			right_icon = scope:acolyte
+			blood_magic_used_major = yes
+			bm_add_blood_mage_xp_effect = {
+				TRACK = fortune
+				XP = 5
+			}
+			scope:acolyte = {
+				bm_add_blood_mage_xp_effect = {
+					TRACK = ancient
+					XP = 15
+				}
+				add_opinion = {
+					target = root
+					modifier = magic_opinion_positive
+					opinion = 30
+				}
+			}
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+# Event 11: A Century in Crimson (Age 100+ Track Milestone)
+bm_interpersonal_events.0011 = {
+	type = character_event
+	title = bm_interpersonal_events.0011.t
+	desc = bm_interpersonal_events.0011.desc
+	theme = learning
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_mystical
+	}
+
+	trigger = {
+		is_ai = no
+		is_blood_mage_any_tier_trigger = yes
+		age >= 100
+		NOT = { has_character_flag = bm_age_100_milestone_done }
+	}
+
+	immediate = {
+		add_character_flag = bm_age_100_milestone_done
+	}
+
+	# Option A: Wisdom
+	option = {
+		name = bm_interpersonal_events.0011.a
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0011.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	# Option B: Fortune
+	option = {
+		name = bm_interpersonal_events.0011.b
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0011.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = fortune XP = 10 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option C: Radiance
+	option = {
+		name = bm_interpersonal_events.0011.c
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0011.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 10 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option D: Cunning
+	option = {
+		name = bm_interpersonal_events.0011.d
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0011.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = cunning XP = 10 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	# Option E: Fury
+	option = {
+		name = bm_interpersonal_events.0011.e
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0011.toast
+			left_icon = root
+			bm_add_blood_mage_xp_effect = { TRACK = fury XP = 10 }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 12: A Midnight Knock (Desperate Noble)
+bm_interpersonal_events.0012 = {
+	type = character_event
+	title = bm_interpersonal_events.0012.t
+	desc = bm_interpersonal_events.0012.desc
+	theme = healthcare
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = lantern
+	}
+	right_portrait = {
+		character = scope:visitor
+		animation = sick
+	}
+
+	trigger = {
+		is_blood_mage_any_tier_trigger = yes
+		is_imprisoned = no
+		is_incapable = no
+		OR = {
+			any_vassal = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				NOT = { bm_is_blood_golem_trigger = yes }
+			}
+			any_courtier_or_guest = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				NOT = { bm_is_blood_golem_trigger = yes }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				NOT = { bm_is_blood_golem_trigger = yes }
+				OR = { has_trait = ill has_trait = wounded_1 has_trait = wounded_2 }
+			}
+			save_scope_as = visitor
+		}
+		if = {
+			limit = { NOT = { exists = scope:visitor } }
+			random_courtier_or_guest = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { this = root }
+					NOT = { bm_is_blood_golem_trigger = yes }
+					OR = { has_trait = ill has_trait = wounded_1 has_trait = wounded_2 }
+				}
+				save_scope_as = visitor
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:visitor } }
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { this = root }
+					NOT = { bm_is_blood_golem_trigger = yes }
+				}
+				save_scope_as = visitor
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:visitor } }
+			random_courtier_or_guest = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { this = root }
+					NOT = { bm_is_blood_golem_trigger = yes }
+				}
+				save_scope_as = visitor
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:visitor
+				scope:visitor = {
+					NOR = { has_trait = ill has_trait = wounded_1 has_trait = wounded_2 }
+				}
+			}
+			scope:visitor = { add_trait = ill }
+		}
+	}
+
+	# Option A: Heal with Minor Lifeforce
+	option = {
+		name = bm_interpersonal_events.0012.a
+		trigger = {
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0012.a.toast
+			left_icon = root
+			right_icon = scope:visitor
+			blood_magic_used_minor = yes
+			add_prestige = 75
+			bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 2 }
+			if = {
+				limit = { exists = scope:visitor scope:visitor = { is_alive = yes } }
+				add_hook = { type = favor_hook target = scope:visitor }
+				scope:visitor = {
+					if = { limit = { has_trait = ill } remove_trait = ill }
+					if = { limit = { has_trait = wounded_1 } remove_trait = wounded_1 }
+					if = { limit = { has_trait = wounded_2 } remove_trait = wounded_2 }
+					add_opinion = { target = root modifier = grateful_opinion opinion = 35 }
+				}
+				if = {
+					limit = { can_set_relation_friend_trigger = { CHARACTER = scope:visitor } }
+					random = {
+						chance = 35
+						set_relation_friend = { reason = friend_generic_history target = scope:visitor }
+					}
+				}
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	# Option B: Offer Mundane Aid
+	option = {
+		name = bm_interpersonal_events.0012.b
+		remove_short_term_gold = 15
+		add_piety = 25
+		bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 1 }
+		if = {
+			limit = { exists = scope:visitor scope:visitor = { is_alive = yes } }
+			scope:visitor = { add_opinion = { target = root modifier = grateful_opinion opinion = 15 } }
+		}
+		ai_chance = { base = 25 }
+	}
+
+	# Option C: Turn Them Away
+	option = {
+		name = bm_interpersonal_events.0012.c
+		add_dread = 10
+		if = {
+			limit = { OR = { has_trait = callous has_trait = sadistic } }
+			add_stress = -15
+		}
+		if = {
+			limit = { exists = scope:visitor scope:visitor = { is_alive = yes } }
+			scope:visitor = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 13: Whispers of Blood Sorcery (Clergy / Zealot Confrontation)
+bm_interpersonal_events.0013 = {
+	type = character_event
+	title = bm_interpersonal_events.0013.t
+	desc = bm_interpersonal_events.0013.desc
+	theme = faith
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:zealot
+		animation = anger
+	}
+
+	trigger = {
+		is_blood_mage_any_tier_trigger = yes
+		NOT = { bm_is_blood_cult_faith_trigger = yes }
+		is_imprisoned = no
+		is_incapable = no
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		if = {
+			limit = {
+				exists = cp:councillor_court_chaplain
+				cp:councillor_court_chaplain = { is_alive = yes is_imprisoned = no }
+			}
+			cp:councillor_court_chaplain = { save_scope_as = zealot }
+		}
+		if = {
+			limit = { NOT = { exists = scope:zealot } }
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					has_trait = zealous
+					NOT = { this = root }
+				}
+				save_scope_as = zealot
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:zealot } }
+			random_courtier_or_guest = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { this = root }
+					NOT = { bm_is_blood_golem_trigger = yes }
+				}
+				save_scope_as = zealot
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:zealot } }
+			create_character = {
+				template = priest_character_template
+				location = root.location
+				culture = root.culture
+				faith = root.faith
+				save_scope_as = zealot
+			}
+		}
+	}
+
+	# Option A: Argue Natural Philosophy (Learning Duel)
+	option = {
+		name = bm_interpersonal_events.0013.a
+		duel = {
+			skill = learning
+			target = scope:zealot
+			55 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
+				desc = bm_interpersonal_events.0013.a.success
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0013.a.success_toast
+					left_icon = root
+					right_icon = scope:zealot
+					add_piety = 100
+					bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 2 }
+					add_character_modifier = { modifier = bm_vindicated_scholar_modifier years = 5 }
+					if = {
+						limit = { exists = scope:zealot scope:zealot = { is_alive = yes } }
+						scope:zealot = { add_opinion = { target = root modifier = grateful_opinion opinion = 25 } }
+					}
+				}
+			}
+			45 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
+				desc = bm_interpersonal_events.0013.a.fail
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0013.a.fail_toast
+					left_icon = root
+					right_icon = scope:zealot
+					add_piety = -50
+					add_stress = 15
+					if = {
+						limit = { exists = scope:zealot scope:zealot = { is_alive = yes } }
+						scope:zealot = { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+					}
+				}
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+
+	# Option B: Heal Their Parish (Minor Lifeforce)
+	option = {
+		name = bm_interpersonal_events.0013.b
+		trigger = {
+			has_character_modifier = lifeforce_modifier_minor
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		send_interface_toast = {
+			type = bm_event_toast_effect_good
+			title = bm_interpersonal_events.0013.b.toast
+			left_icon = root
+			right_icon = scope:zealot
+			blood_magic_used_minor = yes
+			add_piety = 50
+			bm_add_blood_mage_xp_effect = { TRACK = radiance XP = 2 }
+			if = {
+				limit = { exists = scope:zealot scope:zealot = { is_alive = yes } }
+				scope:zealot = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+
+	# Option C: Embrace Fear
+	option = {
+		name = bm_interpersonal_events.0013.c
+		add_dread = 15
+		bm_add_blood_mage_xp_effect = { TRACK = cunning XP = 2 }
+		if = {
+			limit = { exists = scope:zealot scope:zealot = { is_alive = yes } }
+			scope:zealot = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# Event 14: Whispers of Ancient Blood (Travel Expedition Rumor)
+bm_interpersonal_events.0014 = {
+	type = character_event
+	title = bm_interpersonal_events.0014.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:bm_expedition_site ?= flag:blood_battlefield }
+				desc = bm_interpersonal_events.0014.desc_battlefield
+			}
+			triggered_desc = {
+				trigger = { var:bm_expedition_site ?= flag:galdrastafir_cairn }
+				desc = bm_interpersonal_events.0014.desc_cairn
+			}
+			triggered_desc = {
+				trigger = { var:bm_expedition_site ?= flag:plague_hollow }
+				desc = bm_interpersonal_events.0014.desc_hollow
+			}
+			desc = bm_interpersonal_events.0014.desc_abbey
+		}
+	}
+	theme = travel
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	trigger = {
+		is_blood_mage_any_tier_trigger = yes
+		is_imprisoned = no
+		is_incapable = no
+		is_travelling = no
+		is_at_war = no
+		NOT = { has_character_flag = bm_expedition_active }
+	}
+
+	immediate = {
+		add_character_flag = { flag = bm_interpersonal_event_cooldown years = 3 }
+		random_province = {
+			limit = {
+				has_holding = yes
+				NOT = { this = root.location }
+				squared_distance = { target = root.location value >= 12000 }
+				squared_distance = { target = root.location value <= 120000 }
+			}
+			save_scope_as = expedition_province
+		}
+		if = {
+			limit = { NOT = { exists = scope:expedition_province } }
+			random_province = {
+				limit = {
+					has_holding = yes
+					NOT = { this = root.location }
+					squared_distance = { target = root.location value <= 250000 }
+				}
+				save_scope_as = expedition_province
+			}
+		}
+		random_list = {
+			25 = { set_variable = { name = bm_expedition_site value = flag:blood_battlefield } }
+			25 = { set_variable = { name = bm_expedition_site value = flag:galdrastafir_cairn } }
+			25 = { set_variable = { name = bm_expedition_site value = flag:plague_hollow } }
+			25 = { set_variable = { name = bm_expedition_site value = flag:ruined_abbey } }
+		}
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bm_blood_seeker_court_position
+					is_alive = yes
+					is_imprisoned = no
+				}
+			}
+			random_court_position_holder = {
+				type = bm_blood_seeker_court_position
+				limit = { is_alive = yes is_imprisoned = no }
+				save_scope_as = blood_seeker
+			}
+		}
+	}
+
+	# Option A: Ride There Myself
+	option = {
+		name = bm_interpersonal_events.0014.a
+		trigger = {
+			exists = scope:expedition_province
+		}
+		custom_tooltip = bm_interpersonal_events.0014.a_tt
+		add_character_flag = { flag = bm_expedition_active days = 180 }
+		start_travel_plan = {
+			destination = scope:expedition_province
+			players_use_planner = no
+			return_trip = yes
+			on_arrival_destinations = first
+			on_arrival_event = bm_interpersonal_events.0015
+		}
+		trigger_event = {
+			id = bm_interpersonal_events.0017
+			days = 160
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Option B: Dispatch Blood Seeker
+	option = {
+		name = bm_interpersonal_events.0014.b
+		trigger = {
+			exists = scope:blood_seeker
+		}
+		custom_tooltip = bm_interpersonal_events.0014.b_tt
+		add_character_flag = { flag = bm_expedition_active days = 45 }
+		trigger_event = {
+			id = bm_interpersonal_events.0016
+			days = 30
+		}
+		ai_chance = { base = 45 }
+	}
+
+	# Option C: Ignore
+	option = {
+		name = bm_interpersonal_events.0014.c
+		remove_variable = bm_expedition_site
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 15: At the Rumored Site (On-Arrival)
+bm_interpersonal_events.0015 = {
+	type = character_event
+	title = bm_interpersonal_events.0015.t
+	desc = bm_interpersonal_events.0015.desc
+	theme = travel
+	override_icon = {
+		reference = "gfx/interface/icons/bm_blood_magic_icon.dds"
+	}
+	left_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	trigger = {
+		has_character_flag = bm_expedition_active
+		exists = var:bm_expedition_site
+	}
+
+	immediate = {
+		remove_character_flag = bm_expedition_active
+	}
+
+	# Option A: Extract with Arcane Precision (Learning Duel)
+	option = {
+		name = bm_interpersonal_events.0015.a
+		duel = {
+			skill = learning
+			value = 14
+			60 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
+				desc = bm_interpersonal_events.0015.a.success
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0015.a.success_toast
+					left_icon = root
+					add_prestige = 75
+					if = {
+						limit = { has_trait = lifestyle_bm_archmage }
+						random_list = {
+							25 = { add_character_modifier = { modifier = lifeforce_modifier_superior } }
+							75 = { add_character_modifier = { modifier = lifeforce_modifier_major } }
+						}
+					}
+					else = {
+						add_character_modifier = { modifier = lifeforce_modifier_major }
+					}
+					bm_add_blood_mage_xp_effect = { TRACK = ancient XP = 4 }
+				}
+			}
+			40 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
+				desc = bm_interpersonal_events.0015.a.partial
+				send_interface_toast = {
+					type = bm_event_toast_effect_neutral
+					title = bm_interpersonal_events.0015.a.partial_toast
+					left_icon = root
+					add_character_modifier = { modifier = lifeforce_modifier_minor }
+					bm_add_blood_mage_xp_effect = { TRACK = wisdom XP = 2 }
+				}
+			}
+		}
+		remove_variable = bm_expedition_site
+		ai_chance = { base = 50 }
+	}
+
+	# Option B: Seize by Force (Prowess Duel)
+	option = {
+		name = bm_interpersonal_events.0015.b
+		duel = {
+			skill = prowess
+			value = 14
+			55 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
+				desc = bm_interpersonal_events.0015.b.success
+				send_interface_toast = {
+					type = bm_event_toast_effect_good
+					title = bm_interpersonal_events.0015.b.success_toast
+					left_icon = root
+					add_gold = 50
+					add_prestige = 100
+					add_character_modifier = { modifier = lifeforce_modifier_major }
+					bm_add_blood_mage_xp_effect = { TRACK = fury XP = 4 }
+				}
+			}
+			45 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
+				desc = bm_interpersonal_events.0015.b.fail
+				send_interface_toast = {
+					type = bm_event_toast_effect_bad
+					title = bm_interpersonal_events.0015.b.fail_toast
+					left_icon = root
+					increase_wounds_no_death_effect = { REASON = accident }
+					add_stress = 20
+					add_character_modifier = { modifier = lifeforce_modifier_major }
+					bm_add_blood_mage_xp_effect = { TRACK = fury XP = 2 }
+				}
+			}
+		}
+		remove_variable = bm_expedition_site
+		ai_chance = { base = 35 }
+	}
+
+	# Option C: Turn Back
+	option = {
+		name = bm_interpersonal_events.0015.c
+		add_stress = -15
+		remove_variable = bm_expedition_site
+		ai_chance = { base = 15 }
+	}
+}
+
+# Event 16: Blood Seeker Expedition Return (Hidden)
+bm_interpersonal_events.0016 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = bm_expedition_active
+				exists = var:bm_expedition_site
+			}
+			remove_character_flag = bm_expedition_active
+			remove_variable = bm_expedition_site
+			send_interface_toast = {
+				type = bm_event_toast_effect_good
+				title = bm_interpersonal_events.0016.toast
+				left_icon = root
+				add_character_modifier = { modifier = lifeforce_modifier_major }
+				bm_add_blood_mage_xp_effect = { TRACK = ancient XP = 2 }
+			}
+		}
+	}
+}
+
+# Event 17: Expedition Timeout Cleanup (Hidden)
+bm_interpersonal_events.0017 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_character_flag = bm_expedition_active }
+			remove_character_flag = bm_expedition_active
+		}
+		if = {
+			limit = { exists = var:bm_expedition_site }
+			remove_variable = bm_expedition_site
 		}
 	}
 }

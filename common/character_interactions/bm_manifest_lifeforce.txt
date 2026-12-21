@@ -1,5 +1,5 @@
 ﻿bm_manifest_lifeforce_interaction = {
-	category = interaction_category_bm_blood_magic
+	category = interaction_category_friendly
 	icon = bm_manifest_lifeforce_interaction
 	auto_accept = yes
 	common_interaction = yes
@@ -13,20 +13,14 @@
 	is_shown = {
 		scope:actor = scope:recipient
 		scope:actor = {
-			OR = {
-				has_trait = lifestyle_blood_mage
-				has_trait = lifestyle_blood_knight
-			}
+			is_blood_mage_any_tier_trigger = yes
 		}
 	}
 
 	is_valid_showing_failures_only = {
-		custom_description = {
-			text = bm_manifest_lifeforce_requirement_tt
-			scope:actor = {
-				piety_level >= 2
-				piety >= 100
-			}
+		scope:actor = {
+			piety_level >= 2
+			piety >= 100
 		}
 	}
 
@@ -57,6 +51,7 @@
 		flag = manifest_lifeforce_tier1
 		localization = bm_manifest_lifeforce_interaction.tier1
 		current_description = bm_manifest_lifeforce_interaction.tier1_desc
+		can_invalidate_interaction = yes
 		is_shown = {
 			always = yes
 		}
@@ -77,6 +72,7 @@
 		flag = manifest_lifeforce_tier2
 		localization = bm_manifest_lifeforce_interaction.tier2
 		current_description = bm_manifest_lifeforce_interaction.tier2_desc
+		can_invalidate_interaction = yes
 		is_shown = {
 			always = yes
 		}
@@ -97,6 +93,7 @@
 		flag = manifest_lifeforce_tier3
 		localization = bm_manifest_lifeforce_interaction.tier3
 		current_description = bm_manifest_lifeforce_interaction.tier3_desc
+		can_invalidate_interaction = yes
 		is_shown = {
 			always = yes
 		}
@@ -117,6 +114,7 @@
 		flag = manifest_lifeforce_tier4
 		localization = bm_manifest_lifeforce_interaction.tier4
 		current_description = bm_manifest_lifeforce_interaction.tier4_desc
+		can_invalidate_interaction = yes
 		is_shown = {
 			always = yes
 		}
@@ -133,7 +131,6 @@
 	}
 
 	on_accept = {
-		debug_log = "BloodMageInteraction: bm_manifest_lifeforce_interaction"
 		scope:actor = {
 			add_character_flag = {
 				flag = bm_manifest_lifeforce_cooldown
@@ -141,9 +138,10 @@
 			}
 			if = {
 				limit = { scope:manifest_lifeforce_tier1 = yes }
+				debug_log = "BloodMageInteraction: bm_manifest_lifeforce (tier_1) | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')])"
 				add_shared_bm_bk_xp = {
-					TRACK = enlightenment
-					XP = 1
+					TRACK = wisdom
+					XP = 2
 				}
 				duel = {
 					skill = learning
@@ -159,13 +157,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -180,13 +175,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_minor_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_minor }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -201,7 +193,7 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_neutral
+								type = bm_event_toast_effect_neutral
 								title = manifest_lifeforce_minor_failure_tt
 								left_icon = scope:actor
 							}
@@ -218,7 +210,7 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_bad
+								type = bm_event_toast_effect_bad
 								title = manifest_lifeforce_major_failure_tt
 								left_icon = scope:actor
 								temporary_negative_lifeforce_effect_major = yes
@@ -229,10 +221,12 @@
 			}
 			else_if = {
 				limit = { scope:manifest_lifeforce_tier2 = yes }
+				debug_log = "BloodMageInteraction: bm_manifest_lifeforce (tier_2) | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')])"
 				add_shared_bm_bk_xp = {
-					TRACK = enlightenment
-					XP = 1
+					TRACK = wisdom
+					XP = 3
 				}
+				add_character_modifier = { modifier = lifeforce_modifier_minor }
 				duel = {
 					skill = learning
 					value = 0
@@ -247,14 +241,11 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_double_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -269,13 +260,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -290,7 +278,7 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_neutral
+								type = bm_event_toast_effect_neutral
 								title = manifest_lifeforce_minor_failure_tt
 								left_icon = scope:actor
 							}
@@ -307,7 +295,7 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_bad
+								type = bm_event_toast_effect_bad
 								title = manifest_lifeforce_minor_failure_penalty_tt
 								left_icon = scope:actor
 								temporary_negative_lifeforce_effect_minor = yes
@@ -318,11 +306,12 @@
 			}
 			else_if = {
 				limit = { scope:manifest_lifeforce_tier3 = yes }
+				debug_log = "BloodMageInteraction: bm_manifest_lifeforce (tier_3) | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')])"
 				add_shared_bm_bk_xp = {
-					TRACK = enlightenment
-					XP = 2
+					TRACK = wisdom
+					XP = 5
 				}
-				add_character_modifier = { modifier = lifeforce_modifier_minor }
+				add_character_modifier = { modifier = lifeforce_modifier_major }
 				duel = {
 					skill = learning
 					value = 0
@@ -337,14 +326,11 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_double_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -359,13 +345,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -380,13 +363,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_minor_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_minor }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -394,9 +374,10 @@
 			}
 			else_if = {
 				limit = { scope:manifest_lifeforce_tier4 = yes }
+				debug_log = "BloodMageInteraction: bm_manifest_lifeforce (tier_4) | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')])"
 				add_shared_bm_bk_xp = {
-					TRACK = enlightenment
-					XP = 2
+					TRACK = wisdom
+					XP = 7
 				}
 				add_character_modifier = { modifier = lifeforce_modifier_minor }
 				add_character_modifier = { modifier = lifeforce_modifier_major }
@@ -414,13 +395,10 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_superior_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_superior }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -435,14 +413,11 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_double_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
@@ -457,17 +432,17 @@
 						}
 						scope:actor = {
 							send_interface_toast = {
-								type = event_toast_effect_good
+								type = bm_event_toast_effect_good
 								title = manifest_lifeforce_major_success_tt
 								left_icon = scope:actor
 								add_character_modifier = { modifier = lifeforce_modifier_major }
-								hidden_effect = {
-									bm_recount_lifeforce_stacks_effect = yes
-								}
 							}
 						}
 					}
 				}
+			}
+			else = {
+				debug_log = "BloodMageInteraction: bm_manifest_lifeforce (NO OPTION) | Actor: [actor.GetShortUINameNoTooltip] (ID:[actor.GetID], [Select_CString(actor.IsPlayer, 'Player', 'AI')])"
 			}
 		}
 	}
@@ -478,9 +453,31 @@
 	ai_targets = {
 		ai_recipients = self
 	}
-	ai_frequency = 12
+	ai_frequency = 36
 	ai_will_do = {
 		base = 10
+
+		# Score send options
+		modifier = {
+			scope:manifest_lifeforce_tier1 = yes
+			add = 30
+		}
+		modifier = {
+			scope:manifest_lifeforce_tier2 = yes
+			piety >= 250
+			add = 40
+		}
+		modifier = {
+			scope:manifest_lifeforce_tier3 = yes
+			piety >= 500
+			add = 50
+		}
+		modifier = {
+			scope:manifest_lifeforce_tier4 = yes
+			piety >= 1000
+			add = 60
+		}
+
 		modifier = {
 			piety > 500
 			add = 50
@@ -492,6 +489,17 @@
 		modifier = {
 			NOT = { has_character_modifier = lifeforce_modifier_major }
 			add = 50
+		}
+
+		# Absolute veto: must select at least one valid send option
+		modifier = {
+			NOR = {
+				scope:manifest_lifeforce_tier1 = yes
+				scope:manifest_lifeforce_tier2 = yes
+				scope:manifest_lifeforce_tier3 = yes
+				scope:manifest_lifeforce_tier4 = yes
+			}
+			factor = 0
 		}
 	}
 }
